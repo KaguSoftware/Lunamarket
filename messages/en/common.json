@@ -1,0 +1,64 @@
+{
+  "brand": "Lunamarke",
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "categories": "Categories",
+    "brands": "Brands",
+    "search": "Search",
+    "cart": "Cart",
+    "account": "My account",
+    "login": "Sign in",
+    "register": "Create account",
+    "logout": "Sign out",
+    "menu": "Menu",
+    "skipToContent": "Skip to content"
+  },
+  "footer": {
+    "about": "About us",
+    "contact": "Contact",
+    "shipping": "Shipping and delivery",
+    "returns": "Returns and exchanges",
+    "privacy": "Privacy policy",
+    "terms": "Distance sales agreement",
+    "kvkk": "Personal data notice (KVKK)",
+    "securePayment": "Secure payment",
+    "rights": "© {year} Luna Trading. All rights reserved."
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "undo": "Undo",
+    "back": "Back",
+    "close": "Close",
+    "edit": "Edit",
+    "add": "Add",
+    "confirm": "Confirm",
+    "continue": "Continue",
+    "retry": "Try again",
+    "seeAll": "See all",
+    "loadMore": "Show more"
+  },
+  "status": {
+    "loading": "Loading…",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "deleted": "Deleted"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "We couldn't connect. Please check your internet connection.",
+    "required": "This field is required.",
+    "invalidEmail": "Enter a valid email address.",
+    "invalidPhone": "Enter a valid phone number.",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "The page you're looking for may have moved or never existed.",
+    "backHome": "Back to home"
+  },
+  "language": {
+    "label": "Language",
+    "tr": "Türkçe",
+    "en": "English"
+  }
+}

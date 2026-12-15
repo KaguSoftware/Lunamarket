@@ -1,0 +1,64 @@
+{
+  "brand": "Lunamarke",
+  "nav": {
+    "home": "Ana Sayfa",
+    "products": "Ürünler",
+    "categories": "Kategoriler",
+    "brands": "Markalar",
+    "search": "Ara",
+    "cart": "Sepetim",
+    "account": "Hesabım",
+    "login": "Giriş Yap",
+    "register": "Üye Ol",
+    "logout": "Çıkış Yap",
+    "menu": "Menü",
+    "skipToContent": "İçeriğe geç"
+  },
+  "footer": {
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "shipping": "Kargo ve Teslimat",
+    "returns": "İade ve Değişim",
+    "privacy": "Gizlilik Politikası",
+    "terms": "Mesafeli Satış Sözleşmesi",
+    "kvkk": "KVKK Aydınlatma Metni",
+    "securePayment": "Güvenli ödeme",
+    "rights": "© {year} Luna Trading. Tüm hakları saklıdır."
+  },
+  "actions": {
+    "save": "Kaydet",
+    "cancel": "Vazgeç",
+    "delete": "Sil",
+    "undo": "Geri Al",
+    "back": "Geri",
+    "close": "Kapat",
+    "edit": "Düzenle",
+    "add": "Ekle",
+    "confirm": "Onayla",
+    "continue": "Devam Et",
+    "retry": "Tekrar Dene",
+    "seeAll": "Tümünü Gör",
+    "loadMore": "Daha Fazla Göster"
+  },
+  "status": {
+    "loading": "Yükleniyor…",
+    "saving": "Kaydediliyor…",
+    "saved": "Kaydedildi",
+    "deleted": "Silindi"
+  },
+  "errors": {
+    "generic": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "network": "Bağlantı kurulamadı. İnternet bağlantınızı kontrol edin.",
+    "required": "Bu alan zorunludur.",
+    "invalidEmail": "Geçerli bir e-posta adresi girin.",
+    "invalidPhone": "Geçerli bir telefon numarası girin.",
+    "notFoundTitle": "Sayfa bulunamadı",
+    "notFoundText": "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.",
+    "backHome": "Ana sayfaya dön"
+  },
+  "language": {
+    "label": "Dil",
+    "tr": "Türkçe",
+    "en": "English"
+  }
+}
