@@ -1,1 +1,152 @@
-{}
+{
+  "meta": {
+    "title": "Checkout",
+    "resultTitle": "Order result"
+  },
+  "title": "Complete your order",
+  "steps": {
+    "label": "Checkout steps",
+    "progress": "Step {current} of {total}",
+    "contact": "Contact and address",
+    "delivery": "Delivery",
+    "payment": "Payment"
+  },
+  "signIn": {
+    "prompt": "Have an account?",
+    "link": "Sign in with your account",
+    "guest": "You can also order without an account."
+  },
+  "fields": {
+    "email": {
+      "label": "Email",
+      "hint": "We send your order details here.",
+      "error": "Enter a valid email address."
+    },
+    "full_name": {
+      "label": "Full name",
+      "hint": "First and last name of the person receiving the order.",
+      "error": "Enter your first and last name."
+    },
+    "phone": {
+      "label": "Mobile phone",
+      "hint": "For example: 0532 123 45 67",
+      "error": "Enter the phone number like 0532 123 45 67."
+    },
+    "city": {
+      "label": "City",
+      "error": "Enter the city."
+    },
+    "district": {
+      "label": "District",
+      "error": "Enter the district."
+    },
+    "line": {
+      "label": "Street address",
+      "hint": "Neighbourhood, street, building and flat number.",
+      "error": "Enter the street address."
+    },
+    "postal_code": {
+      "label": "Postal code (optional)",
+      "error": "The postal code must be 5 digits."
+    }
+  },
+  "delivery": {
+    "legend": "Delivery method",
+    "standard": "Standard shipping",
+    "standardHint": "Your order is packed with care and delivered to your door by our courier.",
+    "freeOver": "Free shipping on orders of {amount} or more.",
+    "addMore": "Add {amount} more for free shipping."
+  },
+  "review": {
+    "title": "Check your details",
+    "contact": "Contact",
+    "address": "Delivery address",
+    "delivery": "Delivery",
+    "edit": "Change"
+  },
+  "summary": {
+    "title": "Order summary",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "qty": "Qty {count}",
+    "subtotal": "Items",
+    "shipping": "Shipping",
+    "free": "Free",
+    "total": "Total",
+    "loading": "Preparing your cart…",
+    "removed": "Some items are no longer for sale, so we removed them from your cart."
+  },
+  "legal": {
+    "accept": "I have read and accept the <sales>Distance Sales Agreement</sales> and the <info>Pre-Information Form</info>.",
+    "error": "Please accept the agreements to continue."
+  },
+  "trust": {
+    "title": "Your card details are secured by iyzico.",
+    "text": "You enter your card on iyzico's secure page. Those details never reach us."
+  },
+  "actions": {
+    "next": "Continue",
+    "back": "Go back",
+    "pay": "Pay {amount}",
+    "paying": "Taking you to iyzico's secure payment page…"
+  },
+  "empty": {
+    "title": "Your cart is empty",
+    "text": "Add some products to your cart before checking out.",
+    "cta": "Start shopping"
+  },
+  "errors": {
+    "invalid_form": "Some details are missing or wrong. Please fix the marked fields.",
+    "invalid_items": "Something is wrong with your cart. Please check it.",
+    "invalid_email": "Enter a valid email address.",
+    "invalid_address": "The address is incomplete. Please check it.",
+    "product_unavailable": "An item in your cart is no longer for sale. Please check your cart.",
+    "invalid_quantity": "An item has an invalid quantity. Please check your cart.",
+    "insufficient_stock": "We don't have enough stock of an item. Please lower the quantity.",
+    "shipping_mismatch": "The shipping fee changed. Please refresh the page and try again.",
+    "payment_start": "We couldn't open the payment page. You have not been charged. Please try again in a moment.",
+    "unavailable": "Payment is not available right now. Please try again later.",
+    "generic": "Something went wrong. You have not been charged. Please try again."
+  },
+  "result": {
+    "number": "Your order number",
+    "total": "Total",
+    "status": "Status",
+    "demo": "Demo mode: no real payment was taken.",
+    "home": "Continue shopping",
+    "orders": "My orders",
+    "contact": "Contact us: {phone} · {email}",
+    "success": {
+      "title": "Thank you, we have your order",
+      "text": "Your payment is confirmed. We suggest noting down your order number.",
+      "nextTitle": "What happens next?",
+      "next1": "We pack your order and hand it to the courier.",
+      "next2": "You can check your order's status on the My orders page of your account, or by calling us."
+    },
+    "failed": {
+      "title": "Payment not completed",
+      "text": "You have not been charged. Your cart is still here, so you can try again.",
+      "retry": "Try again"
+    },
+    "review": {
+      "title": "We received your payment and will call you",
+      "text": "Your payment reached us, but an item in your order sold out at that very moment. Don't worry: we will contact you soon and either complete your order or refund the full amount."
+    },
+    "pending": {
+      "title": "Your payment isn't confirmed yet",
+      "text": "The payment was not finished or is still waiting for approval. If your card was charged, we will contact you."
+    },
+    "unknown": {
+      "title": "Order not found",
+      "text": "We can't show this order. If you think something is wrong, please contact us."
+    }
+  },
+  "statuses": {
+    "pending_payment": "Awaiting payment",
+    "paid": "Paid",
+    "preparing": "Preparing",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled",
+    "failed": "Payment failed"
+  }
+}

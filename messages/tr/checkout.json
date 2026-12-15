@@ -1,1 +1,152 @@
-{}
+{
+  "meta": {
+    "title": "Ödeme",
+    "resultTitle": "Sipariş sonucu"
+  },
+  "title": "Siparişi tamamla",
+  "steps": {
+    "label": "Ödeme adımları",
+    "progress": "Adım {current} / {total}",
+    "contact": "İletişim ve adres",
+    "delivery": "Teslimat",
+    "payment": "Ödeme"
+  },
+  "signIn": {
+    "prompt": "Hesabınız var mı?",
+    "link": "Hesabınla giriş yap",
+    "guest": "Üye olmadan da sipariş verebilirsiniz."
+  },
+  "fields": {
+    "email": {
+      "label": "E-posta",
+      "hint": "Sipariş bilgileri bu adrese gelir.",
+      "error": "Geçerli bir e-posta adresi yazın."
+    },
+    "full_name": {
+      "label": "Ad soyad",
+      "hint": "Teslim alacak kişinin adı ve soyadı.",
+      "error": "Adınızı ve soyadınızı yazın."
+    },
+    "phone": {
+      "label": "Cep telefonu",
+      "hint": "Örnek: 0532 123 45 67",
+      "error": "Telefon numarasını 0532 123 45 67 gibi yazın."
+    },
+    "city": {
+      "label": "İl",
+      "error": "İli yazın."
+    },
+    "district": {
+      "label": "İlçe",
+      "error": "İlçeyi yazın."
+    },
+    "line": {
+      "label": "Açık adres",
+      "hint": "Mahalle, sokak, bina ve daire numarası.",
+      "error": "Açık adresi yazın."
+    },
+    "postal_code": {
+      "label": "Posta kodu (isteğe bağlı)",
+      "error": "Posta kodu 5 rakam olmalı."
+    }
+  },
+  "delivery": {
+    "legend": "Teslimat şekli",
+    "standard": "Standart kargo",
+    "standardHint": "Siparişiniz özenle paketlenip anlaşmalı kargo ile adresinize gelir.",
+    "freeOver": "{amount} ve üzeri siparişlerde kargo ücretsiz.",
+    "addMore": "Ücretsiz kargo için {amount} değerinde ürün daha ekleyin."
+  },
+  "review": {
+    "title": "Bilgilerinizi kontrol edin",
+    "contact": "İletişim",
+    "address": "Teslimat adresi",
+    "delivery": "Teslimat",
+    "edit": "Değiştir"
+  },
+  "summary": {
+    "title": "Sipariş özeti",
+    "items": "{count} ürün",
+    "qty": "{count} adet",
+    "subtotal": "Ürünler",
+    "shipping": "Kargo",
+    "free": "Ücretsiz",
+    "total": "Toplam",
+    "loading": "Sepetiniz hazırlanıyor…",
+    "removed": "Bazı ürünler artık satışta değil, sepetinizden çıkardık."
+  },
+  "legal": {
+    "accept": "<sales>Mesafeli Satış Sözleşmesi</sales>'ni ve <info>Ön Bilgilendirme Formu</info>'nu okudum, kabul ediyorum.",
+    "error": "Devam etmek için sözleşmeleri kabul edin."
+  },
+  "trust": {
+    "title": "Kart bilgileriniz iyzico güvencesindedir.",
+    "text": "Kart bilgilerinizi iyzico'nun güvenli sayfasına yazarsınız. Bu bilgiler bize hiç gelmez."
+  },
+  "actions": {
+    "next": "Devam et",
+    "back": "Geri dön",
+    "pay": "{amount} öde",
+    "paying": "iyzico'nun güvenli ödeme sayfasına geçiyorsunuz…"
+  },
+  "empty": {
+    "title": "Sepetiniz boş",
+    "text": "Ödeme yapabilmek için önce sepetinize ürün ekleyin.",
+    "cta": "Alışverişe başla"
+  },
+  "errors": {
+    "invalid_form": "Bazı bilgiler eksik ya da hatalı. Lütfen işaretli alanları düzeltin.",
+    "invalid_items": "Sepetinizde bir sorun var. Lütfen sepetinizi kontrol edin.",
+    "invalid_email": "Geçerli bir e-posta adresi yazın.",
+    "invalid_address": "Adres bilgileri eksik. Lütfen kontrol edin.",
+    "product_unavailable": "Sepetinizdeki bir ürün artık satışta değil. Lütfen sepetinizi kontrol edin.",
+    "invalid_quantity": "Bir ürünün adedi geçersiz. Lütfen sepetinizi kontrol edin.",
+    "insufficient_stock": "Bir ürünün stoğu yeterli değil. Lütfen adedi azaltın.",
+    "shipping_mismatch": "Kargo ücreti değişti. Sayfayı yenileyip tekrar deneyin.",
+    "payment_start": "Ödeme sayfası açılamadı. Kartınızdan para çekilmedi. Lütfen biraz sonra tekrar deneyin.",
+    "unavailable": "Ödeme şu an kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+    "generic": "Bir şeyler ters gitti. Kartınızdan para çekilmedi. Lütfen tekrar deneyin."
+  },
+  "result": {
+    "number": "Sipariş numaranız",
+    "total": "Toplam",
+    "status": "Durum",
+    "demo": "Deneme modu: gerçek bir ödeme alınmadı.",
+    "home": "Alışverişe devam et",
+    "orders": "Siparişlerim",
+    "contact": "Bize ulaşın: {phone} · {email}",
+    "success": {
+      "title": "Teşekkürler, siparişiniz alındı",
+      "text": "Ödemeniz onaylandı. Sipariş numaranızı not almanızı öneririz.",
+      "nextTitle": "Bundan sonra ne olacak?",
+      "next1": "Siparişinizi hazırlayıp kargoya veriyoruz.",
+      "next2": "Siparişinizin durumunu hesabınızdaki Siparişlerim sayfasından ya da bizi arayarak öğrenebilirsiniz."
+    },
+    "failed": {
+      "title": "Ödeme tamamlanmadı",
+      "text": "Kartınızdan para çekilmedi. Sepetiniz duruyor, tekrar deneyebilirsiniz.",
+      "retry": "Tekrar dene"
+    },
+    "review": {
+      "title": "Ödemeniz alındı, sizi arayacağız",
+      "text": "Ödemeniz bize ulaştı ama siparişinizdeki bir ürünün stoğu tam o sırada tükendi. Endişelenmeyin: en kısa sürede sizinle iletişime geçip ya ürünü tamamlayacağız ya da paranızın tamamını iade edeceğiz."
+    },
+    "pending": {
+      "title": "Ödemeniz henüz onaylanmadı",
+      "text": "Ödeme işlemi yarım kaldı ya da onay bekliyor. Kartınızdan para çekildiyse sizinle iletişime geçeceğiz."
+    },
+    "unknown": {
+      "title": "Sipariş bulunamadı",
+      "text": "Bu siparişi gösteremiyoruz. Bir sorun olduğunu düşünüyorsanız bize ulaşın."
+    }
+  },
+  "statuses": {
+    "pending_payment": "Ödeme bekleniyor",
+    "paid": "Ödendi",
+    "preparing": "Hazırlanıyor",
+    "shipped": "Kargoda",
+    "delivered": "Teslim edildi",
+    "cancelled": "İptal edildi",
+    "failed": "Ödeme alınamadı"
+  }
+}

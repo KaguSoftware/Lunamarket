@@ -1,0 +1,125 @@
+import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
+import { cookies } from 'next/headers'
+import { Suspense } from 'react'
+import { ClearCart } from '@/components/checkout/clear-cart'
+import { AlertIcon, CheckIcon, InfoIcon, PhoneIcon } from '@/components/icons'
+import { Badge, buttonClass, cn, Skeleton } from '@/components/ui'
+import { Link } from '@/i18n/navigation'
+import { mockOrders } from '@/lib/data/mock'
+import { getSettings } from '@/lib/data/settings'
+import { hasIyzico } from '@/lib/iyzico'
+import { formatTRY } from '@/lib/money'
+import { createServiceSupabase } from '@/lib/supabase/admin'
+import { hasSupabase } from '@/lib/supabase/env'
+import { createServerSupabase } from '@/lib/supabase/server'
+import type { Order } from '@/lib/types'
+import { ORDER_COOKIE } from '../data'
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/odeme/sonuc'>): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'checkout' })
+  return { title: t('meta.resultTitle'), robots: { index: false, follow: false } }
+}
+
+export default function ResultPage({ params, searchParams }: PageProps<'/[locale]/odeme/sonuc'>) {
+  return (
+    <main id="main" className="mx-auto grid w-full max-w-2xl px-4 py-10 sm:py-16">
+      <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>
+        <Result params={params} searchParams={searchParams} />
+      </Suspense>
+    </main>
+  )
+}
+
+type SafeOrder = Pick<Order, 'number' | 'status' | 'total_kurus' | 'user_id' | 'iyzico_payment_id'>
+const PAID: Order['status'][] = ['paid', 'preparing', 'shipped', 'delivered']
+
+// Service client because guests have no RLS access; only these safe columns are ever read.
+async function findOrder(no: string): Promise<SafeOrder | null> {
+  if (!/^LM-\d{1,12}$/.test(no)) return null
+  if (!hasSupabase) return mockOrders.find((o) => o.number === no) ?? null
+  const { data, error } = await createServiceSupabase().from('orders')
+    .select('number, status, total_kurus, user_id, iyzico_payment_id').eq('number', no).maybeSingle()
+  if (error) throw error
+  return data
+}
+
+async function Result({ params, searchParams }: Pick<PageProps<'/[locale]/odeme/sonuc'>, 'params' | 'searchParams'>) {
+  const [{ locale }, sp, jar] = await Promise.all([params, searchParams, cookies()])
+  const t = await getTranslations({ locale, namespace: 'checkout' })
+  const no = typeof sp.no === 'string' ? sp.no : ''
+  const order = await findOrder(no)
+
+  // Order numbers are sequential, so only the browser that placed the order (cookie) or its signed-in owner may see it.
+  let mine = Boolean(order && jar.get(ORDER_COOKIE)?.value === order.number)
+  if (order && !mine && order.user_id && hasSupabase) {
+    const { data: { user } } = await (await createServerSupabase()).auth.getUser()
+    mine = user?.id === order.user_id
+  }
+
+  const state = !order || !mine ? 'unknown'
+    : PAID.includes(order.status) ? 'success'
+    : order.status === 'pending_payment' ? (order.iyzico_payment_id ? 'review' : 'pending')
+    : 'failed'
+  const settings = state === 'review' || state === 'pending' || state === 'unknown' ? await getSettings() : null
+
+  const tone = { success: 'bg-success-soft text-success', review: 'bg-warning-soft text-warning', pending: 'bg-warning-soft text-warning', failed: 'bg-danger-soft text-danger', unknown: 'bg-brand-soft text-brand' }[state]
+  const Icon = state === 'success' ? CheckIcon : state === 'failed' ? AlertIcon : InfoIcon
+
+  return (
+    <section className="grid gap-6 rounded-xl bg-surface p-6 text-center shadow-card sm:p-10" aria-labelledby="result-title">
+      {state === 'success' ? <ClearCart /> : null}
+      <div className={cn('mx-auto grid size-20 place-items-center rounded-full', tone)}>
+        <Icon size={40} strokeWidth={state === 'success' ? 2.5 : 1.75} />
+      </div>
+      <div className="grid gap-2">
+        <h1 id="result-title" className="text-3xl">{t(`result.${state}.title`)}</h1>
+        <p className="text-lg text-muted">{t(`result.${state}.text`)}</p>
+      </div>
+
+      {order && mine ? (
+        <div className="grid gap-4 rounded-lg bg-bg p-5">
+          <div className="grid gap-1">
+            <span className="text-sm font-bold text-muted">{t('result.number')}</span>
+            <span className="font-display text-4xl font-extrabold tracking-wide tabular-nums select-all">{order.number}</span>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <span className="inline-flex items-center gap-2">
+              <span className="text-sm text-muted">{t('result.status')}</span>
+              <Badge tone={state === 'success' ? 'success' : state === 'failed' ? 'danger' : 'warning'}>{t(`statuses.${order.status}`)}</Badge>
+            </span>
+            <span className="inline-flex items-baseline gap-2">
+              <span className="text-sm text-muted">{t('result.total')}</span>
+              <span className="text-price-sm tabular-nums">{formatTRY(order.total_kurus, locale)}</span>
+            </span>
+          </div>
+          {state === 'success' && (!hasSupabase || !hasIyzico) ? <p className="text-sm font-semibold text-warning">{t('result.demo')}</p> : null}
+        </div>
+      ) : null}
+
+      {state === 'success' ? (
+        <div className="grid gap-2 text-start">
+          <h2 className="text-xl">{t('result.success.nextTitle')}</h2>
+          <ol className="grid list-decimal gap-1 ps-6">
+            <li>{t('result.success.next1')}</li>
+            <li>{t('result.success.next2')}</li>
+          </ol>
+        </div>
+      ) : null}
+
+      {settings && (settings.contact_phone || settings.contact_email) ? (
+        <p className="inline-flex items-center justify-center gap-2 font-semibold">
+          <PhoneIcon className="shrink-0 text-brand" />
+          {t('result.contact', { phone: settings.contact_phone, email: settings.contact_email })}
+        </p>
+      ) : null}
+
+      <div className="flex flex-wrap justify-center gap-3">
+        {state === 'failed' || state === 'pending' ? <Link href="/odeme" className={buttonClass({ size: 'lg' })}>{t('result.failed.retry')}</Link> : null}
+        {state === 'success' && order?.user_id ? <Link href="/hesap/siparisler" className={buttonClass({ size: 'lg', variant: 'secondary' })}>{t('result.orders')}</Link> : null}
+        <Link href="/" className={buttonClass({ size: 'lg', variant: state === 'failed' || state === 'pending' ? 'secondary' : 'primary' })}>{t('result.home')}</Link>
+      </div>
+    </section>
+  )
+}
