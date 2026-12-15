@@ -32,5 +32,5 @@ export type ProductFilter = {
 }
 export type ProductWithRelations = Product & { brand: Brand | null; category: Category | null }
 export type OrderFilter = { status?: OrderStatus; q?: string /* order number or email */; limit?: number }
-// pendingOrders = paid or preparing, i.e. orders the owner still has to ship.
-export type DashboardStats = { ordersToday: number; revenueTodayKurus: number; lowStock: number; pendingOrders: number }
+// pendingOrders = paid or preparing, i.e. orders the owner still has to ship. needsAction = paid in iyzico but the order is still pending.
+export type DashboardStats = { ordersToday: number; revenueTodayKurus: number; lowStock: number; pendingOrders: number; needsAction: number }

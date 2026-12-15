@@ -24,7 +24,8 @@ async function toWebp(file: File, max: number, quality: number) {
 export async function uploadImage(file: File, folder: string) {
   if (!hasSupabase) {
     // shortcut: no storage without keys, so mock mode keeps a small data URL in memory instead.
-    const blob = await toWebp(file, 800, 0.7)
+    const blob = await toWebp(file, 600, 0.6)
+    if (blob.size > 300_000) throw new Error('too_large')
     return new Promise<string>((resolve, reject) => {
       const reader = new FileReader()
       reader.onload = () => resolve(String(reader.result))

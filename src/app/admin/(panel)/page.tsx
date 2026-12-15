@@ -20,6 +20,19 @@ export default async function AdminHomePage() {
         <p className="text-xl text-muted">{t('intro')}</p>
       </header>
 
+      {stats.needsAction ? (
+        <Link
+          href="/siparisler?durum=islem"
+          className="flex items-center justify-between gap-4 rounded-xl border-[1.5px] border-danger bg-danger-soft p-5 no-underline shadow-card sm:p-6"
+        >
+          <span className="grid gap-1">
+            <span className="text-2xl font-bold text-danger">{t('needsAction')}</span>
+            <span className="text-lg text-ink">{t('needsActionHint')}</span>
+          </span>
+          <span className="price shrink-0 text-5xl font-extrabold text-danger">{stats.needsAction}</span>
+        </Link>
+      ) : null}
+
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Figure href="/siparisler" label={t('ordersToday')} value={stats.ordersToday} icon={<ReceiptIcon />} see={t('see')} />
         <Figure href="/siparisler" label={t('revenueToday')} value={formatTRY(stats.revenueTodayKurus, locale)} icon={<TruckIcon />} see={t('see')} />

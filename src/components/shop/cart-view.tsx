@@ -141,10 +141,10 @@ export function CartSummary({ view, onNavigate, showViewCart, stickyCta }: { vie
   const locale = useLocale()
   if (view.empty || view.rows.length === 0) return null
   const left = Math.max(view.freeOver - view.subtotal, 0)
-  const progress = view.freeOver ? Math.min(view.subtotal / view.freeOver, 1) : 1
+  const progress = view.freeOver ? Math.min(view.subtotal / view.freeOver, 1) : 0
   return (
     <div className="grid gap-4">
-      <div className="grid gap-2">
+      {view.freeOver ? <div className="grid gap-2">
         <p className={cn('flex items-center gap-2 text-sm font-bold', left ? 'text-ink' : 'text-success')}>
           <TruckIcon size={20} className="shrink-0" />
           {left ? t('freeLeft', { amount: formatTRY(left, locale) }) : t('freeReached')}
@@ -155,7 +155,7 @@ export function CartSummary({ view, onNavigate, showViewCart, stickyCta }: { vie
             style={{ scale: `${progress} 1` }}
           />
         </div>
-      </div>
+      </div> : null}
       <div className="flex items-baseline justify-between gap-3">
         <span className="font-bold">{t('subtotal')}</span>
         <span className="price text-price-sm tabular" aria-live="polite">{formatTRY(view.subtotal, locale)}</span>

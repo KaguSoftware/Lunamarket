@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
+import { headers } from 'next/headers'
+import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { AdminRoot } from '@/components/admin/admin-root'
 import { fontClassName } from '@/styles/fonts'
@@ -16,6 +18,14 @@ export const viewport: Viewport = {
   colorScheme: 'light',
 }
 
+// Defense in depth: the proxy keeps /admin off the shop host, but paths with dots skip it, so check the host here too.
+async function AdminHostGate({ children }: { children: React.ReactNode }) {
+  const host = ((await headers()).get('host') ?? '').toLowerCase()
+  const adminHost = process.env.ADMIN_HOST?.toLowerCase()
+  if (!host.startsWith('admin.') && host !== adminHost) notFound()
+  return children
+}
+
 // The admin locale comes from the admin_locale cookie (see src/i18n/request.ts). Reading a cookie is
 // request-time data, so with Cache Components it must sit inside a Suspense boundary.
 // data-surface="admin" sets the admin base font size (globals.css).
@@ -25,7 +35,9 @@ export default function AdminLayout({ children }: LayoutProps<'/admin'>) {
       <body>
         <Suspense>
           <NextIntlClientProvider>
-            <AdminRoot>{children}</AdminRoot>
+            <AdminHostGate>
+              <AdminRoot>{children}</AdminRoot>
+            </AdminHostGate>
           </NextIntlClientProvider>
         </Suspense>
       </body>

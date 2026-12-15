@@ -4,18 +4,21 @@ import { AdminPage } from '@/components/admin/page'
 import { filters, needsAction, orderState, stateTone } from '@/components/admin/order-status'
 import { ReceiptIcon } from '@/components/icons'
 import { Badge, cn, EmptyState } from '@/components/ui'
-import { getOrdersAdmin } from '@/lib/data/orders'
+import { getNeedsActionOrders, getOrdersAdmin } from '@/lib/data/orders'
 import { formatTRY } from '@/lib/money'
 import { requireAdmin } from '../../_lib/guard'
 
 export default async function OrdersPage({ searchParams }: PageProps<'/admin/siparisler'>) {
   await requireAdmin()
   const durum = (await searchParams).durum
-  const [t, locale, all] = await Promise.all([
+  const [t, locale, recent, stuckOrders] = await Promise.all([
     getTranslations('admin.orders'),
     getLocale(),
     getOrdersAdmin(), // shortcut: newest 200 filtered here; add server-side filters and paging when orders pile up
+    getNeedsActionOrders(), // fetched on their own so the 200 limit never hides a customer who paid
   ])
+  const seen = new Set(recent.map((o) => o.id))
+  const all = [...recent, ...stuckOrders.filter((o) => !seen.has(o.id))].sort((a, b) => b.created_at.localeCompare(a.created_at))
   const key = typeof durum === 'string' && (durum in filters || durum === 'islem') ? durum : ''
   // "Tümü" hides unfinished checkouts and failed payments; paid-but-stuck orders always show.
   const visible = all.filter((o) => (o.status !== 'pending_payment' || needsAction(o)) && o.status !== 'failed')

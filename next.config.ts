@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // Two root layouts (shop and admin) mean no single layout can host a 404, see global-not-found.tsx.
-  experimental: { globalNotFound: true },
+  // bodySizeLimit: mock-mode photo uploads travel as data URLs inside admin Server Actions.
+  experimental: { globalNotFound: true, serverActions: { bodySizeLimit: '4mb' } },
   images: {
     remotePatterns: supabaseUrl
       ? [{ protocol: "https", hostname: new URL(supabaseUrl).hostname, pathname: "/storage/v1/object/public/**" }]

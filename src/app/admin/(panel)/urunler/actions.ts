@@ -14,8 +14,8 @@ const productSchema = z
   .object({
     name: z.object({ tr: text(200).min(1), en: optionalText(200) }),
     description: z.object({ tr: text(5000), en: optionalText(5000) }),
-    price_kurus: z.int().min(1).max(100_000_000),
-    compare_at_kurus: z.int().min(1).max(100_000_000).nullable(),
+    price_kurus: z.int().min(1).max(10_000_000),
+    compare_at_kurus: z.int().min(1).max(10_000_000).nullable(),
     stock: z.int().min(0).max(1_000_000),
     active: z.boolean(),
     brand_id: z.guid().nullable(),

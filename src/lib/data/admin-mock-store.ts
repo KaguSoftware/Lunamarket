@@ -100,6 +100,18 @@ export function setOrderStatus(id: string, to: OrderStatus, from: OrderStatus[])
   return true
 }
 
+/** Mock twin of public.cancel_order: cancels a paid/preparing order and puts its items back in stock. */
+export function cancelOrder(id: string) {
+  const order = mockOrders.find((o) => o.id === id)
+  if (!order || !['paid', 'preparing'].includes(order.status)) return false
+  order.status = 'cancelled'
+  for (const i of order.items) {
+    const p = mockProducts.find((x) => x.id === i.product_id)
+    if (p) p.stock += i.qty
+  }
+  return true
+}
+
 export function saveSettings(input: SiteSettings) {
   Object.assign(mockSettings, input)
 }

@@ -19,7 +19,7 @@ export async function getProductsByIds(ids: string[]): Promise<Product[]> {
 
 // Mirrors the rule inside create_pending_order exactly (it rejects any other value with shipping_mismatch).
 export const shippingFor = (subtotal: number, s: Pick<SiteSettings, 'shipping_flat_kurus' | 'free_shipping_over_kurus'>) =>
-  subtotal >= s.free_shipping_over_kurus ? 0 : s.shipping_flat_kurus
+  s.free_shipping_over_kurus > 0 && subtotal >= s.free_shipping_over_kurus ? 0 : s.shipping_flat_kurus
 
 // Signed-in customers' and guests' last order number, so /odeme/sonuc only reveals an order to whoever placed it.
 export const ORDER_COOKIE = 'lm_last_order'

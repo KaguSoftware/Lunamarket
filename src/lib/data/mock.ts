@@ -572,7 +572,7 @@ const line = (slug: string, qty: number) => {
 }
 const order = (n: number, hours: number, status: Order['status'], items: Order['items'], email: string): Order => {
   const subtotal = items.reduce((s, i) => s + i.price_kurus * i.qty, 0)
-  const shipping = subtotal >= mockSettings.free_shipping_over_kurus ? 0 : mockSettings.shipping_flat_kurus
+  const shipping = mockSettings.free_shipping_over_kurus > 0 && subtotal >= mockSettings.free_shipping_over_kurus ? 0 : mockSettings.shipping_flat_kurus
   return {
     id: `00000000-0000-4000-8000-00000000010${n}`, number: `LM-${10000 + n}`, user_id: n === 1 ? MOCK_USER_ID : null, email, status,
     subtotal_kurus: subtotal, shipping_kurus: shipping, total_kurus: subtotal + shipping, address,

@@ -21,7 +21,15 @@ export async function setOrderStatus(id: string, to: 'preparing' | 'shipped' | '
   if (!parsed.success) return { ok: false, error: 'invalid' }
   const from = allowedFrom[parsed.data.to]
   let changed: boolean
-  if (!hasSupabase) changed = store.setOrderStatus(parsed.data.id, parsed.data.to, from)
+  if (parsed.data.to === 'cancelled') {
+    // Cancelling also puts the items back in stock, in one database transaction (public.cancel_order).
+    if (!hasSupabase) changed = store.cancelOrder(parsed.data.id)
+    else {
+      const { data, error } = await (await createServerSupabase()).rpc('cancel_order', { p_order_id: parsed.data.id })
+      if (error) return { ok: false, error: 'db' }
+      changed = data === true
+    }
+  } else if (!hasSupabase) changed = store.setOrderStatus(parsed.data.id, parsed.data.to, from)
   else {
     // The status filter makes this safe against double clicks and two open tabs: only a valid move updates a row.
     const { data, error } = await (await createServerSupabase())
@@ -29,7 +37,7 @@ export async function setOrderStatus(id: string, to: 'preparing' | 'shipped' | '
     if (error) return { ok: false, error: 'db' }
     changed = data.length > 0
   }
-  // shortcut: cancelling does not put stock back or refund; the owner refunds in iyzico (the dialog says so).
-  refreshShop('orders')
+  // Cancelling does not refund; the owner refunds in iyzico (the dialog says so).
+  refreshShop('orders', 'products')
   return changed ? { ok: true, data: undefined } : { ok: false, error: 'stale' }
 }

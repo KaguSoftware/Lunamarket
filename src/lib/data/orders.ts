@@ -3,7 +3,7 @@ import { hasSupabase } from '@/lib/supabase/env'
 import { createServerSupabase } from '@/lib/supabase/server'
 import type { DashboardStats, Order, OrderFilter, OrderItem, OrderStatus } from '@/lib/types'
 import { mockOrders, mockProducts } from './mock'
-import { searchTerm } from './util'
+import { orderSearchTerm } from './util'
 
 const SELECT = '*, items:order_items(*)'
 const LOW_STOCK = 5 // at or below this many left counts as "low"
@@ -32,7 +32,7 @@ export async function getOrderByNumber(number: string): Promise<Order | null> {
 
 export async function getOrdersAdmin(filter: OrderFilter = {}): Promise<Order[]> {
   const limit = filter.limit ?? 200
-  const q = searchTerm(filter.q)
+  const q = orderSearchTerm(filter.q)
   if (!hasSupabase) {
     return mockOrders
       .filter((o) => (!filter.status || o.status === filter.status) && (!q || `${o.number} ${o.email}`.toLowerCase().includes(q.toLowerCase())))
@@ -46,6 +46,15 @@ export async function getOrdersAdmin(filter: OrderFilter = {}): Promise<Order[]>
   return (data as unknown as Row[]).map(toOrder)
 }
 
+// Paid in iyzico but still pending_payment: always fetched on their own so the 200-row limit never hides them.
+export async function getNeedsActionOrders(): Promise<Order[]> {
+  if (!hasSupabase) return mockOrders.filter((o) => o.status === 'pending_payment' && o.iyzico_payment_id).sort(newestFirst)
+  const { data, error } = await (await createServerSupabase()).from('orders').select(SELECT)
+    .eq('status', 'pending_payment').not('iyzico_payment_id', 'is', null).order('created_at', { ascending: false })
+  if (error) throw error
+  return (data as unknown as Row[]).map(toOrder)
+}
+
 export async function getDashboardStats(): Promise<DashboardStats> {
   const start = todayStart()
   if (!hasSupabase) {
@@ -55,20 +64,23 @@ export async function getDashboardStats(): Promise<DashboardStats> {
       revenueTodayKurus: today.reduce((s, o) => s + o.total_kurus, 0),
       lowStock: mockProducts.filter((p) => p.active && p.stock <= LOW_STOCK).length,
       pendingOrders: mockOrders.filter((o) => o.status === 'paid' || o.status === 'preparing').length,
+      needsAction: mockOrders.filter((o) => o.status === 'pending_payment' && o.iyzico_payment_id).length,
     }
   }
   const sb = await createServerSupabase()
-  const [today, low, pending] = await Promise.all([
+  const [today, low, pending, stuck] = await Promise.all([
     sb.from('orders').select('total_kurus').in('status', REVENUE).gte('created_at', start.toISOString()),
     sb.from('products').select('id', { count: 'exact', head: true }).eq('active', true).lte('stock', LOW_STOCK),
     sb.from('orders').select('id', { count: 'exact', head: true }).in('status', ['paid', 'preparing']),
+    sb.from('orders').select('id', { count: 'exact', head: true }).eq('status', 'pending_payment').not('iyzico_payment_id', 'is', null),
   ])
-  for (const r of [today, low, pending]) if (r.error) throw r.error
+  for (const r of [today, low, pending, stuck]) if (r.error) throw r.error
   const rows = today.data as { total_kurus: number }[] // shortcut: summed in JS, fine for one day of a small shop; use an RPC if volume grows
   return {
     ordersToday: rows.length,
     revenueTodayKurus: rows.reduce((s, o) => s + o.total_kurus, 0),
     lowStock: low.count ?? 0,
     pendingOrders: pending.count ?? 0,
+    needsAction: stuck.count ?? 0,
   }
 }
