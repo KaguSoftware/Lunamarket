@@ -41,7 +41,8 @@ An online shop for a Turkish trading company. Its brands are Luna Trading, Blue 
 - Autosave drafts. Deletes ask for confirmation and can be undone from a toast.
 
 ## Code style
-- Ponytail mindset: the least code that is correct. Reuse what exists before adding anything, and add no speculative abstractions.
+- Follow `docs/ponytail.md`: the least code that is correct. Reuse what exists before adding anything, and add no speculative abstractions. Never cut validation at trust boundaries, security or accessibility.
+- Don't add dependencies without a real reason. Preinstalled: next-intl, @supabase/ssr, @supabase/supabase-js, zod.
 - Server Components by default. Use `"use client"` only for interactivity.
 - Card data never touches our server. Payment success is confirmed server-side with iyzico before an order counts as paid.
 
