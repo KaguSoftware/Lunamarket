@@ -3,7 +3,7 @@ import { KitDemo } from "./kit-demo";
 
 // Internal review page for the design system. Hardcoded demo strings are allowed here only.
 export const metadata: Metadata = {
-  title: "Lunamarke UI kit",
+  title: "Lunamarket UI kit",
   robots: { index: false, follow: false },
 };
 

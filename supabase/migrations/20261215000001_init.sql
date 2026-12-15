@@ -1,4 +1,4 @@
--- Lunamarke initial schema. Postgres 15+, Supabase. Money is integer kuruş.
+-- Lunamarket initial schema. Postgres 15+, Supabase. Money is integer kuruş.
 -- Apply to the cloud project only (supabase db push, or paste into the SQL editor). Never run locally.
 
 -- ---------------------------------------------------------------- enums / sequences

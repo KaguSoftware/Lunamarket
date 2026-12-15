@@ -1,4 +1,4 @@
--- Lunamarke seed data. Generated alongside src/lib/data/mock.ts: keep the two in sync.
+-- Lunamarket seed data. Generated alongside src/lib/data/mock.ts: keep the two in sync.
 -- Ids are fixed so mock and DB agree. Slugs are produced by the DB trigger (never set here).
 -- Safe to re-run: every insert is skipped when the id already exists.
 

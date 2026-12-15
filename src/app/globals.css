@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Lunamarke design tokens. Light mode only: there is no dark theme.
+ * Lunamarket design tokens. Light mode only: there is no dark theme.
  * Every size is in rem, so the root font size sets the whole scale:
  * The shop runs at 16px everywhere; the admin is 16px on phones and 14px on desktop (html[data-surface="admin"]).
  * Default Tailwind colours, radii and shadows are reset so only these tokens exist.

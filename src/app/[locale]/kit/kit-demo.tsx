@@ -55,7 +55,7 @@ export function KitDemo() {
     <ToastProvider labels={{ region: "Bildirimler", dismiss: "Kapat" }}>
       <main className="mx-auto grid max-w-6xl gap-16 px-4 py-12 sm:px-8">
         <header className="grid gap-3">
-          <h1 className="text-5xl">Lunamarke UI kit</h1>
+          <h1 className="text-5xl">Lunamarket UI kit</h1>
           <p className="max-w-[62ch] text-lg text-muted">
             Every primitive and icon, on the eggshell page. Tab through it: each control has a visible focus ring and full keyboard
             support. Türkçe karakter testi: ğ Ğ ı İ ş Ş ç Ç ö Ö ü Ü.

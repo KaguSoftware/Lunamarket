@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Lunamarke
+# Lunamarket
 
 An online shop for a Turkish trading company. Its brands are Luna Trading, Blue Bubble (detergents), Bepurna (canned food) and BioPaw (pet food), and it also sells whey protein, baby products and honey. There is an admin panel for the owner. He is 57 and not technical, so the admin must stay **insanely simple**.
 
@@ -8,7 +8,7 @@ An online shop for a Turkish trading company. Its brands are Luna Trading, Blue 
 - Commit whenever it makes sense: small, clear commits.
 - Don't push often. Push once everything that was asked for is done.
 - **Never add an AI co-author** or any Claude/AI attribution to commits or PRs. No `Co-Authored-By` lines and no "Generated with" footers.
-- Remote: https://github.com/KaguSoftware/Lunamarke.git
+- Remote: https://github.com/KaguSoftware/Lunamarket.git
 
 ## Machine rules
 - **Never run Docker.** That includes `supabase start`, local Postgres and any container. It's too heavy for this machine. Write migrations as SQL in `supabase/migrations/` and apply them to the cloud project only.

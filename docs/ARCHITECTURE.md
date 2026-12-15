@@ -1,4 +1,4 @@
-# Lunamarke architecture contract
+# Lunamarket architecture contract
 
 Every agent reads this before writing code. It fixes names and ownership so that agents working in parallel never collide. If something here is wrong, flag it in your final report rather than silently diverging.
 
