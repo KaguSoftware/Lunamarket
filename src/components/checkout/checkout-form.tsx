@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, useTransition } from 'react'
 import { quoteCart, startCheckout } from '@/app/[locale]/(shop)/odeme/actions'
-import { AlertIcon, BagIcon, CheckIcon, ShieldCheckIcon, TruckIcon } from '@/components/icons'
+import { AlertIcon, BagIcon, CheckIcon, ChevronDownIcon, ShieldCheckIcon, TruckIcon } from '@/components/icons'
 import { Button, buttonClass, Checkbox, cn, EmptyState, Input, RadioGroup, Skeleton } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import { useCart } from '@/lib/cart'
@@ -12,15 +12,18 @@ import { formatTRY } from '@/lib/money'
 import { contactSchema, fieldErrors, type ContactField, type ContactInput, type Quote } from './schema'
 
 const STEPS = ['contact', 'delivery', 'payment'] as const
-const FIELDS: { name: ContactField; auto: string; mode?: 'email' | 'tel' | 'numeric'; wide?: boolean }[] = [
-  { name: 'email', auto: 'email', mode: 'email', wide: true },
-  { name: 'full_name', auto: 'name', wide: true },
+const FIELDS: { name: ContactField; auto: string; mode?: 'email' | 'tel' | 'numeric'; wide?: boolean; caps?: 'none' | 'words' | 'sentences' }[] = [
+  { name: 'email', auto: 'email', mode: 'email', wide: true, caps: 'none' },
+  { name: 'full_name', auto: 'name', wide: true, caps: 'words' },
   { name: 'phone', auto: 'tel', mode: 'tel', wide: true },
-  { name: 'city', auto: 'address-level1' },
-  { name: 'district', auto: 'address-level2' },
-  { name: 'line', auto: 'street-address', wide: true },
+  { name: 'city', auto: 'address-level1', caps: 'words' },
+  { name: 'district', auto: 'address-level2', caps: 'words' },
+  { name: 'line', auto: 'address-line1', wide: true, caps: 'words' },
   { name: 'postal_code', auto: 'postal-code', mode: 'numeric' },
 ]
+// Pinned bars on phones: flush with the card edges, padded for the home indicator. Static again from sm up.
+const stickyBar =
+  'sticky bottom-0 z-10 -mx-5 -mb-5 border-t border-line bg-surface px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-sheet sm:static sm:m-0 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none'
 const HINTS: Partial<Record<ContactField, true>> = { email: true, full_name: true, phone: true, line: true }
 
 export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en'; prefill: Partial<ContactInput>; signedIn: boolean }) {
@@ -68,6 +71,10 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
     }
   }, [itemsKey, locale, remove])
 
+  useEffect(() => {
+    if (formError || quoteFailed) document.getElementById('form-error')?.scrollIntoView({ block: 'center' })
+  }, [formError, quoteFailed])
+
   const goTo = (n: number) => {
     setStep(n)
     setFormError('')
@@ -79,7 +86,9 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
     if (!r.success) {
       const errs = fieldErrors(r.error)
       setErrors(errs)
-      document.getElementById(`f-${FIELDS.find((f) => errs[f.name])?.name}`)?.focus()
+      const el = document.getElementById(`f-${FIELDS.find((f) => errs[f.name])?.name}`)
+      el?.focus({ preventScroll: true })
+      el?.scrollIntoView({ block: 'center' })
       return
     }
     setErrors({})
@@ -87,7 +96,11 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
   }
 
   const pay = () => {
-    if (!accepted) return setAcceptError(true)
+    if (!accepted) {
+      setAcceptError(true)
+      document.getElementById('legal')?.scrollIntoView({ block: 'center' })
+      return
+    }
     setFormError('')
     startTransition(async () => {
       const r = await startCheckout({ locale, items: cart.items, contact, shipping: 'standard', accepted: true })
@@ -121,19 +134,19 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-10">
-      <div className="grid gap-6">
+    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-10">
+      <div className="grid gap-5 sm:gap-6">
         <Progress step={step} onPick={goTo} />
 
         {formError || quoteFailed ? (
-          <p role="alert" className="flex items-start gap-2 rounded-lg bg-danger-soft px-4 py-3 font-semibold text-danger">
+          <p id="form-error" role="alert" className="scroll-mt-32 flex items-start gap-2 rounded-lg bg-danger-soft px-4 py-3 font-semibold text-danger">
             <AlertIcon className="mt-0.5 shrink-0" />
             {formError || t('errors.generic')}
           </p>
         ) : null}
 
-        <section className="grid gap-6 rounded-xl bg-surface p-5 shadow-card sm:p-8" aria-labelledby="step-title">
-          <h2 id="step-title" ref={heading} tabIndex={-1} className="text-2xl outline-none">
+        <section className="grid gap-5 rounded-xl bg-surface p-5 shadow-card sm:gap-6 sm:p-8 [&_input]:scroll-mb-32" aria-labelledby="step-title">
+          <h2 id="step-title" ref={heading} tabIndex={-1} className="text-xl outline-none sm:text-2xl">
             <span className="block text-sm font-bold tracking-wide text-muted uppercase">{t('steps.progress', { current: step, total: STEPS.length })}</span>
             {step === 3 ? t('review.title') : t(`steps.${STEPS[step - 1]}`)}
           </h2>
@@ -149,7 +162,7 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
               ) : null}
               <form
                 noValidate
-                className="grid gap-5 sm:grid-cols-2"
+                className="grid gap-4 sm:grid-cols-2 sm:gap-5"
                 onSubmit={(e) => {
                   e.preventDefault()
                   nextFromContact()
@@ -166,6 +179,10 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
                     required={f.name !== 'postal_code'}
                     autoComplete={f.auto}
                     inputMode={f.mode}
+                    autoCapitalize={f.caps ?? 'off'}
+                    autoCorrect={f.caps === 'none' || f.name === 'postal_code' ? 'off' : undefined}
+                    spellCheck={f.name === 'line' || f.name === 'full_name' ? undefined : false}
+                    enterKeyHint={f.name === 'postal_code' ? 'done' : 'next'}
                     type={f.name === 'email' ? 'email' : f.name === 'phone' ? 'tel' : 'text'}
                     maxLength={f.name === 'postal_code' ? 5 : 250}
                     value={contact[f.name] ?? ''}
@@ -173,7 +190,9 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
                     fieldClassName={f.wide ? 'sm:col-span-2' : undefined}
                   />
                 ))}
-                <Button type="submit" size="lg" className="sm:col-span-2 sm:justify-self-end">{t('actions.next')}</Button>
+                <div className={cn(stickyBar, 'grid sm:col-span-2 sm:justify-items-end')}>
+                  <Button type="submit" size="lg" className="w-full sm:w-auto">{t('actions.next')}</Button>
+                </div>
               </form>
             </>
           ) : null}
@@ -214,7 +233,7 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
                 </Review>
               </dl>
 
-              <div className="grid gap-1">
+              <div id="legal" className="grid scroll-mt-32 gap-1">
                 <Checkbox
                   checked={accepted}
                   onChange={(e) => {
@@ -235,17 +254,18 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
                 ) : null}
               </div>
 
-              <div className="grid gap-4 border-t border-line pt-6">
+              <TrustCue title={t('trust.title')} text={t('trust.text')} />
+              <Button variant="ghost" onClick={() => goTo(2)} className="justify-self-start">{t('actions.back')}</Button>
+
+              <div className={cn(stickyBar, 'grid gap-2 sm:gap-4 sm:border-t sm:border-line sm:pt-6')}>
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-lg font-bold">{t('summary.total')}</span>
-                  <span className="text-price-lg tabular-nums">{quote ? money(quote.total) : '…'}</span>
+                  <span className="text-base font-bold sm:text-lg">{t('summary.total')}</span>
+                  <span className="text-price-sm tabular-nums sm:text-price-lg">{quote ? money(quote.total) : '…'}</span>
                 </div>
                 <Button size="lg" className="w-full" onClick={pay} loading={pending || leaving} disabled={!quote}>
                   {quote ? t('actions.pay', { amount: money(quote.total) }) : t('summary.loading')}
                 </Button>
-                <p aria-live="polite" className="min-h-[1lh] text-center text-sm text-muted">{leaving ? t('actions.paying') : ''}</p>
-                <TrustCue title={t('trust.title')} text={t('trust.text')} />
-                <Button variant="ghost" onClick={() => goTo(2)} className="justify-self-start">{t('actions.back')}</Button>
+                <p aria-live="polite" className="text-center text-sm text-muted empty:hidden">{leaving ? t('actions.paying') : ''}</p>
               </div>
             </>
           ) : null}
@@ -296,9 +316,9 @@ function Progress({ step, onPick }: { step: number; onPick: (n: number) => void 
 
 function StepNav({ onBack, onNext, back, next }: { onBack: () => void; onNext: () => void; back: string; next: string }) {
   return (
-    <div className="flex flex-wrap-reverse items-center justify-between gap-3">
-      <Button variant="ghost" size="lg" onClick={onBack}>{back}</Button>
-      <Button size="lg" onClick={onNext}>{next}</Button>
+    <div className={cn(stickyBar, 'flex items-center justify-between gap-3')}>
+      <Button variant="secondary" size="lg" onClick={onBack}>{back}</Button>
+      <Button size="lg" onClick={onNext} className="flex-1 sm:flex-none">{next}</Button>
     </div>
   )
 }
@@ -336,13 +356,28 @@ function FreeShippingNote({ quote, money }: { quote: Quote | null | undefined; m
 
 function Summary({ quote, money, removed }: { quote: Quote | null | undefined; money: (k: number) => string; removed: boolean }) {
   const t = useTranslations('checkout')
+  const [open, setOpen] = useState(false)
   const count = quote?.lines.reduce((s, l) => s + l.qty, 0) ?? 0
+  // Phones: a collapsed "Sipariş özeti ₺…" bar above the form (order-first). lg+: always open, sticky beside it.
   return (
-    <aside aria-labelledby="summary-title" aria-busy={quote === undefined} className="grid gap-4 rounded-xl bg-surface p-5 shadow-card sm:p-6 lg:sticky lg:top-6">
-      <h2 id="summary-title" className="flex items-baseline justify-between gap-2 text-xl">
+    <aside aria-labelledby="summary-title" aria-busy={quote === undefined} className="grid gap-4 rounded-xl bg-surface p-4 shadow-card max-lg:order-first sm:p-6 lg:sticky lg:top-6 lg:p-6">
+      <h2 id="summary-title" className="text-xl max-lg:hidden lg:flex lg:items-baseline lg:justify-between lg:gap-2">
         {t('summary.title')}
         {quote ? <span className="text-sm font-normal text-muted">{t('summary.items', { count })}</span> : null}
       </h2>
+      <button
+        type="button"
+        aria-expanded={open || removed}
+        aria-controls="summary-body"
+        onClick={() => setOpen((o) => !o)}
+        className="-m-4 flex min-h-14 items-center gap-3 rounded-xl p-4 text-start font-display text-base font-bold select-none active:bg-sunken sm:-m-6 sm:p-6 lg:hidden"
+      >
+        <BagIcon className="shrink-0 text-brand" />
+        <span className="flex-1 whitespace-nowrap">{t('summary.title')}</span>
+        {quote ? <span className="text-price-sm tabular-nums">{money(quote.total)}</span> : null}
+        <ChevronDownIcon className={cn('shrink-0 text-muted transition-transform', (open || removed) && 'rotate-180')} />
+      </button>
+      <div id="summary-body" className={cn('grid gap-4 max-lg:border-t max-lg:border-line max-lg:pt-4', !open && !removed && 'max-lg:hidden')}>
       {removed ? <p className="rounded-md bg-warning-soft px-3 py-2 text-sm text-warning">{t('summary.removed')}</p> : null}
       {quote ? (
         <>
@@ -379,6 +414,7 @@ function Summary({ quote, money, removed }: { quote: Quote | null | undefined; m
           <Skeleton className="h-24" />
         </div>
       )}
+      </div>
     </aside>
   )
 }

@@ -30,12 +30,12 @@ export default async function LegalPage({ params }: Props) {
     <div className="mx-auto grid max-w-6xl gap-12 px-4 pt-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_16rem] lg:px-8 lg:pt-10">
       <article className="min-w-0">
         <Breadcrumbs items={[{ label: t('legalPage.breadcrumb') }, { label: doc.title }]} />
-        <h1 className="mb-6 text-4xl">{doc.title}</h1>
+        <h1 className="mb-6 text-3xl sm:text-4xl">{doc.title}</h1>
         <ReviewNote title={t('legal.reviewNote')} text={t('legal.placeholderNote')} />
-        <div className="mt-10 grid max-w-[68ch] gap-9">
+        <div className="mt-8 grid max-w-[68ch] gap-8 sm:mt-10 sm:gap-9">
           {doc.sections.map((s, i) => (
             <section key={i} className="grid gap-3">
-              <h2 className="text-2xl">{s.h}</h2>
+              <h2 className="text-xl sm:text-2xl">{s.h}</h2>
               {s.p.map((para, j) => (
                 <p key={j} className="leading-relaxed text-ink/90"><WithPlaceholders text={para} /></p>
               ))}
@@ -51,7 +51,7 @@ export default async function LegalPage({ params }: Props) {
               <Link
                 href={`/yasal/${s}`}
                 aria-current={s === slug ? 'page' : undefined}
-                className="flex min-h-11 items-center rounded-md px-3 no-underline hover:bg-sunken aria-[current=page]:bg-brand-soft aria-[current=page]:font-bold aria-[current=page]:text-brand"
+                className="flex min-h-12 items-center rounded-md px-3 no-underline hover:bg-sunken aria-[current=page]:bg-brand-soft aria-[current=page]:font-bold aria-[current=page]:text-brand"
               >
                 {t(`legalNav.${s}`)}
               </Link>

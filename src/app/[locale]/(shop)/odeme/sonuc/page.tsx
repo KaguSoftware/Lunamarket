@@ -68,7 +68,7 @@ async function Result({ params, searchParams }: Pick<PageProps<'/[locale]/odeme/
   const Icon = state === 'success' ? CheckIcon : state === 'failed' ? AlertIcon : InfoIcon
 
   return (
-    <section className="grid gap-6 rounded-xl bg-surface p-6 text-center shadow-card sm:p-10" aria-labelledby="result-title">
+    <section className="grid gap-6 rounded-xl bg-surface p-5 text-center shadow-card sm:p-10" aria-labelledby="result-title">
       {state === 'success' ? <ClearCart /> : null}
       <div className={cn('mx-auto grid size-20 place-items-center rounded-full', tone)}>
         <Icon size={40} strokeWidth={state === 'success' ? 2.5 : 1.75} />
@@ -82,7 +82,7 @@ async function Result({ params, searchParams }: Pick<PageProps<'/[locale]/odeme/
         <div className="grid gap-4 rounded-lg bg-bg p-5">
           <div className="grid gap-1">
             <span className="text-sm font-bold text-muted">{t('result.number')}</span>
-            <span className="font-display text-4xl font-extrabold tracking-wide tabular-nums select-all">{order.number}</span>
+            <span className="font-display text-3xl font-extrabold sm:text-4xl tracking-wide tabular-nums select-all">{order.number}</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <span className="inline-flex items-center gap-2">
@@ -115,9 +115,9 @@ async function Result({ params, searchParams }: Pick<PageProps<'/[locale]/odeme/
         </p>
       ) : null}
 
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="grid gap-3 sm:flex sm:flex-wrap sm:justify-center">
         {state === 'failed' || state === 'pending' ? <Link href="/odeme" className={buttonClass({ size: 'lg' })}>{t('result.failed.retry')}</Link> : null}
-        {state === 'success' && order?.user_id ? <Link href="/hesap/siparisler" className={buttonClass({ size: 'lg', variant: 'secondary' })}>{t('result.orders')}</Link> : null}
+        {state === 'success' && order?.user_id ? <Link href="/hesap" className={buttonClass({ size: 'lg', variant: 'secondary' })}>{t('result.orders')}</Link> : null}
         <Link href="/" className={buttonClass({ size: 'lg', variant: state === 'failed' || state === 'pending' ? 'secondary' : 'primary' })}>{t('result.home')}</Link>
       </div>
     </section>

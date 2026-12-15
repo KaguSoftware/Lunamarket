@@ -12,7 +12,7 @@ export default async function CartPage() {
   const t = await getTranslations('shop.cart')
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:px-8 lg:pt-10">
-      <h1 className="mb-8 text-4xl sm:text-5xl">{t('title')}</h1>
+      <h1 className="mb-5 text-3xl sm:mb-8 sm:text-5xl">{t('title')}</h1>
       <CartPageView />
     </div>
   )

@@ -31,7 +31,7 @@ export default async function OrdersPage({ params }: PageProps<'/[locale]/hesap'
         <ul className="grid gap-4">
           {orders.map((o) => (
             <li key={o.id}>
-              <Link href={`/hesap/siparisler/${o.number}`} className="grid gap-4 rounded-xl bg-surface p-5 shadow-card transition-shadow hover:shadow-pop">
+              <Link href={`/hesap/siparisler/${o.number}`} className="grid gap-4 rounded-xl bg-surface p-4 shadow-card transition-shadow active:bg-sunken hover:shadow-pop sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="grid">
                     <span className="text-xl font-bold">{o.number}</span>
@@ -40,11 +40,11 @@ export default async function OrdersPage({ params }: PageProps<'/[locale]/hesap'
                   <StatusBadge status={o.status} locale={locale} />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
                     {o.items.slice(0, 4).map((i, n) => <Thumb key={n} item={i} />)}
                     {o.items.length > 4 ? <span className="font-bold text-muted">{t('orders.moreItems', { count: o.items.length - 4 })}</span> : null}
                   </div>
-                  <span className="text-price-sm font-bold">{formatTRY(o.total_kurus, locale)}</span>
+                  <span className="text-price-sm font-bold whitespace-nowrap">{formatTRY(o.total_kurus, locale)}</span>
                 </div>
               </Link>
             </li>

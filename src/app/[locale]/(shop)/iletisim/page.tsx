@@ -17,7 +17,7 @@ export default async function ContactPage() {
   const t = await getTranslations('shop')
   return (
     <div className="mx-auto max-w-4xl px-4 pt-6 sm:px-6 lg:pt-10">
-      <h1 className="text-4xl sm:text-5xl">{t('contact.title')}</h1>
+      <h1 className="text-3xl sm:text-5xl">{t('contact.title')}</h1>
       <p className="mt-3 max-w-2xl text-lg text-muted">{t('contact.lead')}</p>
       <Suspense fallback={<Skeleton className="mt-8 h-64 rounded-xl" />}>
         <Details />
@@ -32,7 +32,7 @@ export default async function ContactPage() {
 async function Details() {
   const [t, s] = await Promise.all([getTranslations('shop.contactPage'), getSettings()])
   const rows = [
-    { icon: <PhoneIcon />, label: t('phone'), value: <a href={`tel:${s.contact_phone.replace(/\s/g, '')}`} dir="ltr" className="tabular font-bold text-brand">{s.contact_phone}</a> },
+    { icon: <PhoneIcon />, label: t('phone'), value: <a href={`tel:${s.contact_phone.replace(/\s/g, '')}`} dir="ltr" className="tabular inline-flex min-h-12 items-center font-bold text-brand">{s.contact_phone}</a> },
     { icon: <MailIcon />, label: t('email'), value: <a href={`mailto:${s.contact_email}`} className="font-bold text-brand [overflow-wrap:anywhere]">{s.contact_email}</a> },
     { icon: <InfoIcon />, label: t('hours'), value: t('hoursValue') },
     { icon: <MapPinIcon />, label: t('address'), value: <WithPlaceholders text={t('addressValue')} /> },
@@ -40,7 +40,7 @@ async function Details() {
   return (
     <dl className="mt-8 grid gap-px overflow-hidden rounded-xl bg-line shadow-card sm:grid-cols-2">
       {rows.map((r) => (
-        <div key={r.label} className="flex gap-4 bg-surface p-6">
+        <div key={r.label} className="flex gap-4 bg-surface p-5 sm:p-6">
           <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-soft text-brand [&>svg]:size-6">{r.icon}</span>
           <div className="grid content-center gap-0.5">
             <dt className="text-sm text-muted">{r.label}</dt>

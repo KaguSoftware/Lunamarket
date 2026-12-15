@@ -24,13 +24,13 @@ export default async function FaqPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6 lg:pt-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <h1 className="text-4xl sm:text-5xl">{faq.title}</h1>
+      <h1 className="text-3xl sm:text-5xl">{faq.title}</h1>
       <p className="mt-3 text-lg text-muted">{faq.description}</p>
       {/* Native <details>: keyboard and screen reader support for free, styled fully (marker hidden in globals.css). */}
       <div className="mt-8 grid gap-3">
         {faq.items.map((item, i) => (
           <details key={i} name="sss" className="group rounded-lg bg-surface shadow-card open:shadow-pop">
-            <summary className="flex min-h-16 cursor-pointer items-center justify-between gap-4 rounded-lg px-5 py-3 text-lg font-bold">
+            <summary className="flex min-h-16 cursor-pointer select-none active:bg-sunken items-center justify-between gap-4 rounded-lg px-5 py-3 text-base font-bold sm:text-lg">
               {item.q}
               <ChevronDownIcon className="shrink-0 text-muted transition-transform duration-(--duration-base) group-open:rotate-180" />
             </summary>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { AlertIcon, CheckIcon, EyeIcon, EyeOffIcon, InfoIcon } from '@/components/icons'
 import { IconButton, Input, type InputProps } from '@/components/ui'
@@ -57,3 +57,15 @@ export function HiddenFields({ locale, next }: { locale: string; next?: string }
 }
 
 export const Stack = ({ children }: { children: ReactNode }) => <div className="grid gap-5">{children}</div>
+
+/** After a failed submit: focus the first invalid input (or the error banner) and scroll it into view. */
+export function useFocusFirstError(state: FormState) {
+  const ref = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    if (!state.errors && !state.message) return
+    const el = ref.current?.querySelector<HTMLElement>('[aria-invalid=true], [role=alert]')
+    if (el?.matches('input, textarea')) el.focus({ preventScroll: true })
+    el?.scrollIntoView({ block: 'center' })
+  }, [state])
+  return ref
+}

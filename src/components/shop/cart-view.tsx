@@ -103,8 +103,8 @@ export function CartLines({ view, onNavigate, className }: { view: CartView; onN
   return (
     <ul className={cn('grid divide-y divide-line', className)}>
       {view.rows.map(({ item, line }) => (
-        <li key={line.id} className="flex gap-4 py-4 first:pt-0">
-          <Link href={`/urun/${line.slug}`} onClick={onNavigate} tabIndex={-1} aria-hidden className="relative size-20 shrink-0 overflow-hidden rounded-sm">
+        <li key={line.id} className="flex gap-3 py-4 first:pt-0 sm:gap-4">
+          <Link href={`/urun/${line.slug}`} onClick={onNavigate} tabIndex={-1} aria-hidden className="relative size-16 shrink-0 sm:size-20 overflow-hidden rounded-sm">
             <ProductImage src={line.image ?? undefined} alt="" sizes="80px" />
           </Link>
           <div className="grid min-w-0 flex-1 gap-2">
@@ -114,7 +114,7 @@ export function CartLines({ view, onNavigate, className }: { view: CartView; onN
               </Link>
               <p className="price shrink-0 text-price-sm">{formatTRY(line.price * item.qty, locale)}</p>
             </div>
-            <div className="flex items-end justify-between gap-2">
+            <div className="flex items-center justify-between gap-1">
               <NumberStepper
                 label={<span className="sr-only">{tp('quantity')}</span>}
                 value={item.qty}
@@ -122,9 +122,9 @@ export function CartLines({ view, onNavigate, className }: { view: CartView; onN
                 max={Math.max(1, Math.min(line.stock, 99))}
                 onValueChange={(n) => view.cart.setQty(item.productId, n)}
                 labels={{ decrease: tp('decrease'), increase: tp('increase') }}
-                className="w-44"
+                className="w-36 sm:w-44"
               />
-              <IconButton aria-label={t('remove', { name: line.name })} onClick={() => removeLine(item, line.name)} className="text-muted hover:text-danger">
+              <IconButton aria-label={t('remove', { name: line.name })} onClick={() => removeLine(item, line.name)} className="shrink-0 text-muted hover:text-danger">
                 <TrashIcon />
               </IconButton>
             </div>
@@ -136,7 +136,7 @@ export function CartLines({ view, onNavigate, className }: { view: CartView; onN
 }
 
 /** Free-shipping progress, subtotal and the checkout button. */
-export function CartSummary({ view, onNavigate, showViewCart }: { view: CartView; onNavigate?: () => void; showViewCart?: boolean }) {
+export function CartSummary({ view, onNavigate, showViewCart, stickyCta }: { view: CartView; onNavigate?: () => void; showViewCart?: boolean; stickyCta?: boolean }) {
   const t = useTranslations('shop.cart')
   const locale = useLocale()
   if (view.empty || view.rows.length === 0) return null
@@ -161,7 +161,7 @@ export function CartSummary({ view, onNavigate, showViewCart }: { view: CartView
         <span className="price text-price-sm tabular" aria-live="polite">{formatTRY(view.subtotal, locale)}</span>
       </div>
       <p className="-mt-2 text-sm text-muted">{t('shippingNote')}</p>
-      <Link href="/odeme" onClick={onNavigate} className={buttonClass({ size: 'lg', className: 'w-full' })}>
+      <Link href="/odeme" onClick={onNavigate} className={buttonClass({ size: 'lg', className: cn('w-full', stickyCta && 'max-lg:hidden') })}>
         {t('checkout')}
       </Link>
       {showViewCart ? (
