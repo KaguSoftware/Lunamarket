@@ -1,0 +1,73 @@
+import 'server-only'
+import { hasSupabase } from '@/lib/supabase/env'
+import { createServerSupabase } from '@/lib/supabase/server'
+import type { Product, ProductFilter, ProductImage, ProductWithRelations } from '@/lib/types'
+import { mockBrands, mockCategories, mockProducts } from './mock'
+import { searchTerm } from './util'
+
+type Row = Omit<ProductWithRelations, 'images'> & { images: ProductImage[] | null }
+const toProduct = (r: Row): ProductWithRelations => ({ ...r, images: [...(r.images ?? [])].sort((a, b) => a.position - b.position) })
+const withRelations = (p: Product): ProductWithRelations => ({
+  ...p,
+  brand: mockBrands.find((b) => b.id === p.brand_id) ?? null,
+  category: mockCategories.find((c) => c.id === p.category_id) ?? null,
+})
+
+function mockList(f: ProductFilter, includeInactive: boolean) {
+  const q = searchTerm(f.q).toLowerCase()
+  const list = mockProducts
+    .map(withRelations)
+    .filter((p) => (includeInactive || p.active) && (!f.inStock || p.stock > 0))
+    .filter((p) => !f.categorySlug || p.category?.slug === f.categorySlug)
+    .filter((p) => !f.brandSlug || p.brand?.slug === f.brandSlug)
+    .filter((p) => !q || [p.name.tr, p.name.en].some((n) => n?.toLowerCase().includes(q)))
+  const by = f.sort === 'price_asc' ? (a: Product, b: Product) => a.price_kurus - b.price_kurus
+    : f.sort === 'price_desc' ? (a: Product, b: Product) => b.price_kurus - a.price_kurus
+    : (a: Product, b: Product) => b.created_at.localeCompare(a.created_at)
+  return list.sort(by)
+}
+
+async function dbList(f: ProductFilter, includeInactive: boolean) {
+  const sb = await createServerSupabase()
+  // !inner makes the slug filters below drop non-matching products instead of nulling the relation.
+  const select = `*, images:product_images(*), brand:brands${f.brandSlug ? '!inner' : ''}(*), category:categories${f.categorySlug ? '!inner' : ''}(*)`
+  let query = sb.from('products').select(select)
+  if (!includeInactive) query = query.eq('active', true)
+  if (f.inStock) query = query.gt('stock', 0)
+  if (f.categorySlug) query = query.eq('category.slug', f.categorySlug)
+  if (f.brandSlug) query = query.eq('brand.slug', f.brandSlug)
+  const q = searchTerm(f.q)
+  if (q) query = query.or(`name->>tr.ilike.%${q}%,name->>en.ilike.%${q}%`)
+  query = f.sort === 'price_asc' ? query.order('price_kurus') : f.sort === 'price_desc' ? query.order('price_kurus', { ascending: false }) : query.order('created_at', { ascending: false })
+  const { data, error } = await query
+  if (error) throw error
+  return (data as unknown as Row[]).map(toProduct)
+}
+
+export async function getProducts(filter: ProductFilter = {}): Promise<ProductWithRelations[]> {
+  return hasSupabase ? dbList(filter, false) : mockList(filter, false)
+}
+
+export async function getProductBySlug(slug: string): Promise<ProductWithRelations | null> {
+  if (!hasSupabase) return mockList({}, false).find((p) => p.slug === slug) ?? null
+  const { data, error } = await (await createServerSupabase())
+    .from('products').select('*, images:product_images(*), brand:brands(*), category:categories(*)')
+    .eq('slug', slug).eq('active', true).maybeSingle()
+  if (error) throw error
+  return data ? toProduct(data as unknown as Row) : null
+}
+
+// Admin variants include inactive products. Row-level security still applies, so they only return
+// inactive rows to a signed-in admin; the admin pages must also guard access on the server.
+export async function getAllProductsAdmin(filter: ProductFilter = {}): Promise<ProductWithRelations[]> {
+  return hasSupabase ? dbList(filter, true) : mockList(filter, true)
+}
+
+export async function getProductByIdAdmin(id: string): Promise<ProductWithRelations | null> {
+  if (!hasSupabase) return mockList({}, true).find((p) => p.id === id) ?? null
+  const { data, error } = await (await createServerSupabase())
+    .from('products').select('*, images:product_images(*), brand:brands(*), category:categories(*)')
+    .eq('id', id).maybeSingle()
+  if (error) throw error
+  return data ? toProduct(data as unknown as Row) : null
+}

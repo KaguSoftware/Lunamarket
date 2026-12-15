@@ -1,0 +1,36 @@
+// Domain types: single source of truth (see docs/ARCHITECTURE.md). Money is integer kuruş.
+export type Locale = 'tr' | 'en'
+export type Localized = { tr: string; en?: string } // fa later
+export type Brand = { id: string; slug: string; name: string; logo_url: string | null }
+export type Category = { id: string; slug: string; name: Localized; image_url: string | null; position: number }
+export type ProductImage = { id: string; url: string; position: number; alt: string | null }
+export type Product = {
+  id: string; slug: string; name: Localized; description: Localized
+  price_kurus: number; compare_at_kurus: number | null; stock: number; active: boolean
+  brand_id: string | null; category_id: string | null; images: ProductImage[]; created_at: string
+}
+export type OrderStatus = 'pending_payment' | 'paid' | 'preparing' | 'shipped' | 'delivered' | 'cancelled' | 'failed'
+export type Address = { full_name: string; phone: string; city: string; district: string; line: string; postal_code?: string }
+export type OrderItem = { product_id: string; name: string; price_kurus: number; qty: number; image_url: string | null }
+export type Order = {
+  id: string; number: string; user_id: string | null; email: string; status: OrderStatus
+  subtotal_kurus: number; shipping_kurus: number; total_kurus: number
+  address: Address; items: OrderItem[]; iyzico_token: string | null; iyzico_payment_id: string | null; created_at: string
+}
+export type Profile = { id: string; full_name: string | null; phone: string | null; role: 'customer' | 'admin' }
+export type SiteSettings = {
+  bb_enabled: boolean; bb_discount_percent: number; bb_text: Localized
+  contact_phone: string; contact_email: string; shipping_flat_kurus: number; free_shipping_over_kurus: number
+}
+
+// Added by the data layer.
+export type ProductFilter = {
+  categorySlug?: string; brandSlug?: string
+  q?: string // matches name tr/en, case-insensitive
+  sort?: 'new' | 'price_asc' | 'price_desc'
+  inStock?: boolean
+}
+export type ProductWithRelations = Product & { brand: Brand | null; category: Category | null }
+export type OrderFilter = { status?: OrderStatus; q?: string /* order number or email */; limit?: number }
+// pendingOrders = paid or preparing, i.e. orders the owner still has to ship.
+export type DashboardStats = { ordersToday: number; revenueTodayKurus: number; lowStock: number; pendingOrders: number }
