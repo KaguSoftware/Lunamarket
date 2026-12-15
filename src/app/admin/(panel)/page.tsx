@@ -14,7 +14,7 @@ export default async function AdminHomePage() {
   const greeting = hour < 12 ? t('morning') : hour < 18 ? t('day') : t('evening')
 
   return (
-    <main className="mx-auto grid w-full max-w-6xl grid-cols-1 content-start gap-10 px-5 py-8 sm:px-8 lg:py-12">
+    <main className="@container mx-auto grid w-full max-w-6xl grid-cols-1 content-start gap-10 px-5 py-8 sm:px-8 lg:py-12">
       <header className="grid gap-2">
         <h1 className="text-5xl">{greeting}</h1>
         <p className="text-xl text-muted">{t('intro')}</p>
@@ -33,7 +33,7 @@ export default async function AdminHomePage() {
         </Link>
       ) : null}
 
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 @min-[60rem]:grid-cols-4">
         <Figure href="/siparisler" label={t('ordersToday')} value={stats.ordersToday} icon={<ReceiptIcon />} see={t('see')} />
         <Figure href="/siparisler" label={t('revenueToday')} value={formatTRY(stats.revenueTodayKurus, locale)} icon={<TruckIcon />} see={t('see')} />
         <Figure
@@ -85,7 +85,7 @@ function Figure({
   href: string
   label: string
   hint?: string
-  value: ReactNode
+  value: string | number
   icon: ReactNode
   see: string
   tone?: 'brand' | 'danger'
@@ -93,10 +93,10 @@ function Figure({
   return (
     <Link
       href={href}
-      className="group grid content-between gap-6 rounded-xl border-[1.5px] border-line bg-surface p-6 no-underline shadow-card transition-colors hover:border-brand"
+      className="group @container grid min-w-0 content-between gap-6 rounded-xl border-[1.5px] border-line bg-surface p-6 no-underline shadow-card transition-colors hover:border-brand"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="grid gap-0.5">
+        <div className="grid min-w-0 gap-0.5">
           <span className="text-lg font-bold">{label}</span>
           {hint ? <span className="text-sm text-muted">{hint}</span> : null}
         </div>
@@ -110,7 +110,13 @@ function Figure({
         </span>
       </div>
       <div className="grid gap-2">
-        <span className={cn('price text-5xl font-extrabold', tone === 'danger' && 'text-danger')}>{value}</span>
+        {/* shrinks to fit the card: ~0.6em per character of this display face */}
+        <span
+          className={cn('price whitespace-nowrap leading-none font-extrabold', tone === 'danger' && 'text-danger')}
+          style={{ fontSize: `min(3rem, ${(100 / (String(value).length * 0.6)).toFixed(1)}cqi)` }}
+        >
+          {value}
+        </span>
         <span className="flex items-center gap-1 font-bold text-brand group-hover:underline">
           {see}
           <ChevronRightIcon size={20} />
