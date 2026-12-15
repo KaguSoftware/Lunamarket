@@ -80,14 +80,14 @@ async function Product({ params }: Pick<Props, 'params'>) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8 lg:pt-10">
         <Breadcrumbs items={[...(p.category ? [{ label: categoryName!, href: `/kategori/${p.category.slug}` }] : []), { label: card.name }]} />
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
           <Gallery name={card.name} images={card.images} dim={soldOut} />
 
-          <div className="grid content-start gap-6">
+          <div className="grid content-start gap-5 sm:gap-6">
             <div className="grid gap-3">
               {p.brand ? (
                 <Link href={`/marka/${p.brand.slug}`} aria-label={t('product.brandLink', { brand: p.brand.name })} className="w-fit rounded-lg ring-1 ring-line transition-shadow hover:shadow-card">
-                  <BrandLogo brand={p.brand} className="aspect-3/2 w-24" />
+                  <BrandLogo brand={p.brand} className="aspect-3/2 w-20 sm:w-24" />
                 </Link>
               ) : null}
               <h1 className="text-3xl [overflow-wrap:anywhere] sm:text-4xl">{card.name}</h1>
@@ -119,7 +119,7 @@ async function Product({ params }: Pick<Props, 'params'>) {
               </p>
             ) : null}
 
-            <BuyBox id={p.id} name={card.name} stock={p.stock} />
+            <BuyBox id={p.id} name={card.name} stock={p.stock} price={p.price_kurus} />
 
             <ul className="grid gap-px overflow-hidden rounded-lg bg-line ring-1 ring-line">
               <Info icon={<TruckIcon />} title={t('product.delivery')} text={t('product.deliveryText', { threshold: formatTRY(settings.free_shipping_over_kurus, locale) })} />
@@ -133,7 +133,7 @@ async function Product({ params }: Pick<Props, 'params'>) {
           </div>
         </div>
 
-        <section aria-labelledby="aciklama" className="mt-14 max-w-3xl">
+        <section aria-labelledby="aciklama" className="mt-10 max-w-3xl sm:mt-14">
           <h2 id="aciklama" className="mb-3 text-2xl">{t('product.description')}</h2>
           <p className="text-lg leading-relaxed whitespace-pre-line">{loc(p.description, locale)}</p>
         </section>

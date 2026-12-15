@@ -13,8 +13,8 @@ export function ProductRow({ products, label }: { products: CardProduct[]; label
       variant="below"
       label={label}
       labels={{ prev: t('prevItems'), next: t('nextItems'), slide: (index, total) => t('itemOf', { index, total }) }}
-      slideClassName="basis-[72%] sm:basis-[45%] lg:basis-[31%] xl:basis-[23.5%]"
-      trackClassName="gap-4 py-2 -my-2 px-1 -mx-1"
+      slideClassName="basis-[64%] min-[30rem]:basis-[44%] md:basis-[31%] xl:basis-[23.5%]"
+      trackClassName="gap-3 py-2 -my-2 px-1 -mx-1 sm:gap-4"
     >
       {products.map((p) => (
         <ProductCard key={p.id} product={p} />

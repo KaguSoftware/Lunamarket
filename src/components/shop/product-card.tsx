@@ -48,7 +48,8 @@ export function ProductCard({ product: p, priority }: { product: CardProduct; pr
         </div>
       ) : null}
 
-      <div className="flex flex-1 flex-col gap-1 p-4 pt-3.5">
+      {/* Narrow cards (two-up on a phone) tighten their padding so the button label never clips. */}
+      <div className="flex flex-1 flex-col gap-1 p-3 pt-3 @[13rem]:p-4 @[13rem]:pt-3.5">
         {p.brand ? <p className="truncate text-xs font-bold text-muted">{p.brand}</p> : null}
         <h3 className="line-clamp-2 min-h-[2lh] font-sans text-base leading-snug font-semibold [overflow-wrap:anywhere]">
           <Link href={href} className="no-underline decoration-2 hover:underline">
@@ -68,14 +69,14 @@ export function ProductCard({ product: p, priority }: { product: CardProduct; pr
           {!soldOut && p.stock <= 5 ? t('lowStock', { count: p.stock }) : null}
         </p>
         <Button
-          className="mt-auto w-full"
+          className="mt-auto w-full @max-[13rem]:px-2!"
           disabled={soldOut}
           onClick={() => addToCart(p.id, p.name)}
           aria-label={soldOut ? undefined : `${t('addToCart')}: ${p.name}`}
         >
           {soldOut ? t('soldOut') : (
             <>
-              <BagIcon size={20} />
+              <BagIcon size={20} className="@max-[11rem]:hidden" />
               {t('addToCart')}
             </>
           )}

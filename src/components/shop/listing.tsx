@@ -56,13 +56,14 @@ export async function Listing({
     <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8 lg:pt-10">
       {breadcrumb}
       <div className="grid gap-2">
-        <h1 className="text-4xl sm:text-5xl">{title}</h1>
+        <h1 className="text-4xl [overflow-wrap:anywhere] sm:text-5xl">{title}</h1>
         {intro}
       </div>
 
       {chips?.length ? (
-        <nav aria-label={chipsLabel} className="-mx-4 mt-6 sm:mx-0">
-          <ul className="scrollbar-none flex gap-2 overflow-x-auto px-4 py-1 sm:flex-wrap sm:px-0">
+        <nav aria-label={chipsLabel} className="-mx-4 mt-5 sm:mx-0 sm:mt-6">
+          {/* Phones: one swipeable line whose end edge fades, so it reads as "more this way". */}
+          <ul className="scrollbar-none flex gap-2 overflow-x-auto px-4 py-1 max-sm:[mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] max-sm:rtl:[mask-image:linear-gradient(to_left,#000_calc(100%-2.5rem),transparent)] sm:flex-wrap sm:px-0">
             {chips.map((c) => (
               <li key={c.href} className="shrink-0">
                 <Link
@@ -82,9 +83,9 @@ export async function Listing({
         </nav>
       ) : null}
 
-      <div className="mt-6 mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line pb-4">
+      <div className="mt-5 mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line pb-4 sm:mt-6">
         <p className="tabular font-bold text-muted" aria-live="polite">{t('count', { count: products.length })}</p>
-        <ListingControls sort={sort ?? 'new'} inStock={!!inStock} />
+        <ListingControls sort={sort ?? 'new'} inStock={!!inStock} count={products.length} />
       </div>
 
       {products.length ? (

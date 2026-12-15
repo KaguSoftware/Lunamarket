@@ -166,9 +166,10 @@ export function Carousel({ children, label, labels, variant = "overlay", slideCl
           {dots}
         </>
       ) : n > 1 ? (
-        <div className="mt-3 flex items-center justify-between gap-3">
+        <div className="mt-3 flex items-center justify-between gap-3 pointer-coarse:justify-center">
           {dots}
-          <div className="flex gap-2">
+          {/* Touch screens swipe; arrows there are just two more things to mis-tap. */}
+          <div className="flex gap-2 pointer-coarse:hidden">
             {arrow("prev")}
             {arrow("next")}
           </div>

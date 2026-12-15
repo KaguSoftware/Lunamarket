@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { CheckIcon, GlobeIcon, MenuIcon, UserIcon } from '@/components/icons'
 import { Drawer, IconButton, Menu } from '@/components/ui'
@@ -19,14 +19,14 @@ export function LanguageMenu() {
       variant="ghost"
       align="end"
       aria-label={th('language', { current: t(locale) })}
-      className="gap-1.5 px-3"
+      className="gap-1! px-2.5! sm:gap-1.5! sm:px-3!"
       items={locales.map((l) => ({
         label: t(l),
         icon: l === locale ? <CheckIcon /> : <span className="block size-5" />,
         onSelect: () => router.replace(pathname + window.location.search, { locale: l, scroll: false }),
       }))}
     >
-      <GlobeIcon size={22} />
+      <GlobeIcon size={20} />
       <span className="text-sm uppercase">{locale}</span>
     </Menu>
   )
@@ -40,7 +40,7 @@ export function MobileMenu({ categories, help }: { categories: NavLink[]; help: 
   const tc = useTranslations('common')
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
-  const item = 'flex min-h-12 items-center rounded-md px-3 text-lg font-semibold no-underline hover:bg-sunken'
+  const item = 'flex min-h-12 items-center rounded-md px-3 text-lg font-semibold no-underline transition-colors hover:bg-sunken active:bg-sunken'
   return (
     <>
       <IconButton aria-label={t('menu')} onClick={() => setOpen(true)} className="-ms-2 lg:hidden">
@@ -72,4 +72,10 @@ export function MobileMenu({ categories, help }: { categories: NavLink[]; help: 
       </Drawer>
     </>
   )
+}
+
+/** The phone search row; checkout puts its own sticky order summary in that spot instead. */
+export function PhoneSearchSlot({ children }: { children: ReactNode }) {
+  const pathname = usePathname()
+  return pathname === '/odeme' || pathname.startsWith('/odeme/') ? null : children
 }

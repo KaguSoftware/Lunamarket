@@ -141,6 +141,7 @@
     color-scheme: light;
     font-size: 100%; /* 16px shop, phone and desktop */
     scrollbar-gutter: stable;
+    scroll-padding-top: 8rem; /* anchors and the skip link land below the sticky shop header */
     scrollbar-width: thin;
     scrollbar-color: var(--color-line-strong) transparent;
     -webkit-text-size-adjust: 100%;

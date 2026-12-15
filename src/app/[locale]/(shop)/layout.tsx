@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Suspense } from 'react'
 import { getTranslations } from 'next-intl/server'
 import { ToastProvider } from '@/components/ui'
@@ -19,14 +19,24 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
+// Edge to edge under the notch (fixed bars pad themselves with env(safe-area-inset-*)); the keyboard resizes the layout on Android.
+// Zoom stays enabled: inputs are 16px, so iOS has no reason to zoom on focus.
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  interactiveWidget: 'resizes-content',
+  themeColor: '#f7f3ea',
+  colorScheme: 'light',
+}
+
 // Catalog and settings come from Supabase (request-time cookies) once keys exist, so they stream in Suspense.
 async function Header() {
   const [categories, settings] = await Promise.all([getCategories(), getSettings()])
   return (
     <>
       <BbStrip settings={settings} />
-      <SiteHeader categories={categories} />
-      {settings.bb_enabled ? <BbFloat /> : null}
+      <SiteHeader categories={categories} float={settings.bb_enabled ? <BbFloat /> : null} />
     </>
   )
 }
@@ -39,9 +49,10 @@ async function Footer() {
 function HeaderFallback() {
   return (
     <div className="border-b border-line">
-      <div className="mx-auto flex h-18 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-7xl items-center px-4 sm:h-18 sm:px-6 lg:px-8">
         <Wordmark className="ms-10 lg:ms-0" />
       </div>
+      <div className="h-14 md:hidden" />
     </div>
   )
 }
@@ -49,8 +60,10 @@ function HeaderFallback() {
 export default async function ShopLayout({ children }: LayoutProps<'/[locale]'>) {
   const t = await getTranslations('shop.toast')
   return (
-    <ToastProvider labels={{ region: t('region'), dismiss: t('dismiss') }}>
-      <div className="flex min-h-svh flex-col">
+    // touch-manipulation: no double-tap-zoom wait on controls. On the product page (phones) the fixed buy bar needs room
+    // below the footer, and toasts lift above the bar while it is showing.
+    <div className="flex min-h-svh flex-col [&_:is(a,button,summary,label,[role=button])]:touch-manipulation has-[[data-buybar]]:max-lg:pb-[calc(5rem+env(safe-area-inset-bottom))] has-[[data-buybar]:not([inert])]:max-lg:[--toast-offset:calc(5.5rem+env(safe-area-inset-bottom))]">
+      <ToastProvider labels={{ region: t('region'), dismiss: t('dismiss') }}>
         <Suspense fallback={<HeaderFallback />}>
           <Header />
         </Suspense>
@@ -60,7 +73,7 @@ export default async function ShopLayout({ children }: LayoutProps<'/[locale]'>)
         <Suspense>
           <Footer />
         </Suspense>
-      </div>
-    </ToastProvider>
+      </ToastProvider>
+    </div>
   )
 }

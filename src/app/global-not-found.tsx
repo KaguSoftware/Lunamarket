@@ -1,11 +1,13 @@
 import Link from 'next/link'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { buttonClass } from '@/components/ui'
 import { GlobalPage } from '@/components/shop/global-page'
 import { fontClassName } from '@/styles/fonts'
 import tr from '../../messages/tr/shop.json'
 import en from '../../messages/en/shop.json'
 import './globals.css'
+
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#f7f3ea', colorScheme: 'light' }
 
 export const metadata: Metadata = { title: `${tr.notFound.title} · Lunamarket`, robots: { index: false } }
 

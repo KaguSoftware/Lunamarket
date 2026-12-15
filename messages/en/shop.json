@@ -125,7 +125,9 @@
     "categoryDescription": "Shop {name} at Lunamarket. Fast shipping and secure payment with iyzico.",
     "brandDescription": "Every {name} product at Lunamarket.",
     "brandTitle": "{name} products",
-    "filters": "Filters"
+    "filters": "Filters",
+    "filterButton": "Filter",
+    "showResults": "{count, plural, =0 {No products} one {Show # product} other {Show # products}}"
   },
   "search": {
     "title": "Search",

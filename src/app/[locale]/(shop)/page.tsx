@@ -44,13 +44,14 @@ async function Home() {
 
   return (
     <>
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-8 pb-4 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:px-8 lg:pt-16">
+      <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 pt-6 pb-4 sm:gap-10 sm:px-6 md:pt-14 lg:grid-cols-[1fr_1.15fr] lg:gap-14 lg:px-8 lg:pt-16">
         <div className="grid max-w-xl justify-items-start gap-5">
           <h1 className="text-4xl leading-[1.02] font-extrabold sm:text-5xl lg:text-[3.75rem]">{t('home.heroTitle')}</h1>
-          <p className="text-lg text-muted sm:text-xl sm:leading-relaxed">{t('home.heroText')}</p>
-          <div className="mt-2 flex flex-wrap gap-3">
-            <Link href="#kategoriler" className={buttonClass({ size: 'lg' })}>{t('home.heroCta')}</Link>
-            <Link href="#yeni" className={buttonClass({ size: 'lg', variant: 'secondary' })}>{t('home.heroSecondary')}</Link>
+          <p className="text-muted sm:text-xl sm:leading-relaxed">{t('home.heroText')}</p>
+          {/* Phones: the two buttons share one row at the md size instead of stacking as two giant slabs. */}
+          <div className="mt-2 flex w-full flex-wrap gap-3 sm:w-auto">
+            <Link href="#kategoriler" className={buttonClass({ size: 'lg', className: 'max-sm:h-12 max-sm:flex-1 max-sm:px-4 max-sm:text-base' })}>{t('home.heroCta')}</Link>
+            <Link href="#yeni" className={buttonClass({ size: 'lg', variant: 'secondary', className: 'max-sm:h-12 max-sm:flex-1 max-sm:px-4 max-sm:text-base' })}>{t('home.heroSecondary')}</Link>
           </div>
         </div>
         <div className="relative">
@@ -80,12 +81,12 @@ async function Home() {
             const count = products.filter((p) => p.category_id === c.id).length
             return (
               <li key={c.id}>
-                <Link href={`/kategori/${c.slug}`} className="group grid gap-3 rounded-xl bg-surface p-3 pb-4 no-underline shadow-card transition-shadow hover:shadow-pop">
+                <Link href={`/kategori/${c.slug}`} className="group grid gap-3 rounded-xl bg-surface p-2.5 pb-3.5 no-underline shadow-card transition-[box-shadow,scale] duration-(--duration-fast) hover:shadow-pop active:scale-[0.98] sm:p-3 sm:pb-4">
                   <span className="relative block aspect-square overflow-hidden rounded-lg">
                     <ProductImage src={c.image_url ?? undefined} alt="" sizes="(min-width: 1024px) 180px, 45vw" className="transition-transform duration-(--duration-slow) motion-safe:group-hover:scale-[1.04]" />
                   </span>
                   <span className="grid gap-0.5 px-1">
-                    <span className="font-display text-lg leading-tight font-bold">{loc(c.name, locale)}</span>
+                    <span className="font-display text-base leading-tight font-bold [overflow-wrap:anywhere] sm:text-lg">{loc(c.name, locale)}</span>
                     <span className="text-sm text-muted">{t('home.categoryCount', { count })}</span>
                   </span>
                 </Link>
@@ -112,13 +113,13 @@ async function Home() {
       </Section>
 
       {settings.bb_enabled ? (
-        <section id="bb" aria-labelledby="bb-title" className="scroll-mt-32 mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section id="bb" aria-labelledby="bb-title" className="mx-auto mt-14 max-w-7xl scroll-mt-36 px-4 sm:mt-20 sm:px-6 lg:px-8">
           <div className="grid items-center gap-6 rounded-xl bg-gold-soft p-6 text-gold-ink sm:grid-cols-[auto_1fr] sm:gap-10 sm:p-10">
-            <div className="grid size-28 place-items-center sm:size-40"><BBCoin size={160} label={t('bb.alt')} className="scale-70 sm:scale-100" /></div>
+            <BBCoin size={160} label={t('bb.alt')} className="max-sm:size-28!" />
             <div className="grid justify-items-start gap-3">
               <Badge tone="gold" className="bg-gold! text-ink!">{t('bb.soon')}</Badge>
-              <h2 id="bb-title" className="text-3xl text-ink">{loc(settings.bb_text, locale) || t('bb.title')}</h2>
-              <p className="max-w-2xl text-lg">{t('bb.text')}</p>
+              <h2 id="bb-title" className="text-2xl text-ink sm:text-3xl">{loc(settings.bb_text, locale) || t('bb.title')}</h2>
+              <p className="max-w-2xl sm:text-lg">{t('bb.text')}</p>
             </div>
           </div>
         </section>
@@ -127,12 +128,12 @@ async function Home() {
       <Section title={t('home.trustTitle')}>
         <ul className="grid gap-px overflow-hidden rounded-xl bg-line shadow-card md:grid-cols-3">
           {([['shipping', TruckIcon], ['payment', ShieldCheckIcon], ['returns', UndoIcon]] as const).map(([key, Icon]) => (
-            <li key={key} className="flex gap-4 bg-surface p-6 sm:p-7">
+            <li key={key} className="flex gap-4 bg-surface p-5 sm:p-7">
               <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-soft text-brand">
                 <Icon size={26} />
               </span>
               <span className="grid gap-1">
-                <span className="font-display text-xl font-bold">{t(`home.trust.${key}.title`)}</span>
+                <span className="font-display text-lg font-bold sm:text-xl">{t(`home.trust.${key}.title`)}</span>
                 <span className="text-muted">{t(`home.trust.${key}.text`)}</span>
               </span>
             </li>

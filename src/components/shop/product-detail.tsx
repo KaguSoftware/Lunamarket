@@ -1,13 +1,14 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { BagIcon } from '@/components/icons'
 import { Button, Carousel, NumberStepper, cn } from '@/components/ui'
+import { formatTRY } from '@/lib/money'
 import { ProductImage } from './product-image'
 import { useAddToCart } from './use-add-to-cart'
 
-const SIZES = '(min-width: 1024px) 640px, 100vw'
+const SIZES = '(min-width: 1024px) 640px, (min-width: 768px) 50vw, 100vw'
 
 /** Large swipeable photo plus a thumbnail strip that jumps to a photo. */
 export function Gallery({ name, images, dim }: { name: string; images: { url: string; alt: string }[]; dim?: boolean }) {
@@ -40,8 +41,9 @@ export function Gallery({ name, images, dim }: { name: string; images: { url: st
   )
 
   return (
-    <div ref={root} className="grid gap-3">
-      <div className={cn('overflow-hidden rounded-xl bg-sunken shadow-card', dim && 'opacity-60 grayscale-[60%]')}>
+    <div ref={root} className="grid content-start gap-3">
+      {/* Phones: full-bleed, edge to edge like a native product page. */}
+      <div className={cn('overflow-hidden bg-sunken max-sm:-mx-4 sm:rounded-xl sm:shadow-card', dim && 'opacity-60 grayscale-[60%]')}>
         {images.length > 1 ? (
           <Carousel
             label={t('photos', { name })}
@@ -54,7 +56,7 @@ export function Gallery({ name, images, dim }: { name: string; images: { url: st
         )}
       </div>
       {images.length > 1 ? (
-        <ul aria-label={t('thumbs')} className="scrollbar-none flex gap-2 overflow-x-auto p-1">
+        <ul aria-label={t('thumbs')} className="scrollbar-none flex gap-2 overflow-x-auto p-1 max-sm:hidden">
           {images.map((img, i) => (
             <li key={img.url + i} className="shrink-0">
               <button
@@ -77,11 +79,25 @@ export function Gallery({ name, images, dim }: { name: string; images: { url: st
   )
 }
 
-/** Quantity and add to cart. Quantity is capped at the stock on hand. */
-export function BuyBox({ id, name, stock }: { id: string; name: string; stock: number }) {
+/**
+ * Quantity and add to cart. Quantity is capped at the stock on hand.
+ * Below lg a bar pinned to the bottom (price, chosen quantity, add button) takes over whenever this box is off screen,
+ * so the main action is always under the thumb.
+ */
+export function BuyBox({ id, name, stock, price }: { id: string; name: string; stock: number; price: number }) {
   const t = useTranslations('shop.product')
+  const locale = useLocale()
   const addToCart = useAddToCart()
   const [qty, setQty] = useState(1)
+  const box = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(true)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   const max = Math.max(1, Math.min(stock, 99))
   if (stock <= 0)
     return (
@@ -89,22 +105,47 @@ export function BuyBox({ id, name, stock }: { id: string; name: string; stock: n
         {t('soldOut')}
       </Button>
     )
+  const add = () => addToCart(id, name, qty)
   return (
-    <div className="flex flex-wrap items-end gap-3">
-      <NumberStepper
-        label={t('quantity')}
-        hint={stock <= 5 ? t('maxStock', { count: stock }) : undefined}
-        value={qty}
-        min={1}
-        max={max}
-        onValueChange={setQty}
-        labels={{ decrease: t('decrease'), increase: t('increase') }}
-        className="w-48"
-      />
-      <Button size="lg" className="min-w-0 flex-1 sm:flex-none sm:px-10" onClick={() => addToCart(id, name, qty)}>
-        <BagIcon size={22} />
-        {t('addToCart')}
-      </Button>
-    </div>
+    <>
+      <div ref={box} className="flex flex-wrap items-end gap-3">
+        <NumberStepper
+          label={t('quantity')}
+          hint={stock <= 5 ? t('maxStock', { count: stock }) : undefined}
+          value={qty}
+          min={1}
+          max={max}
+          onValueChange={setQty}
+          labels={{ decrease: t('decrease'), increase: t('increase') }}
+          className="w-44 sm:w-48"
+        />
+        <Button size="lg" className="min-w-0 flex-1 sm:flex-none sm:px-10" onClick={add}>
+          <BagIcon size={22} />
+          {t('addToCart')}
+        </Button>
+      </div>
+      <div
+        data-buybar
+        inert={inView}
+        className={cn(
+          'fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface shadow-sheet transition-[translate,opacity] duration-(--duration-slow) ease-out lg:hidden',
+          inView && 'pointer-events-none translate-y-full opacity-0',
+        )}
+      >
+        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6">
+          <div className="grid min-w-0 flex-1 leading-none">
+            <span className="price truncate text-price-sm">{formatTRY(price * qty, locale)}</span>
+            <span className="mt-1 truncate text-xs font-bold text-muted">
+              {qty} {t('unit')}
+              {qty > 1 ? <span className="tabular font-normal"> × {formatTRY(price, locale)}</span> : null}
+            </span>
+          </div>
+          <Button className="shrink-0 px-6!" onClick={add}>
+            <BagIcon size={20} />
+            {t('addToCart')}
+          </Button>
+        </div>
+      </div>
+    </>
   )
 }

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { MailIcon, PhoneIcon, ShieldCheckIcon } from '@/components/icons'
+import { ChevronDownIcon, MailIcon, PhoneIcon, ShieldCheckIcon } from '@/components/icons'
 import { Link } from '@/i18n/navigation'
 import type { Brand, Category, SiteSettings } from '@/lib/types'
 import { Wordmark } from './site-header'
@@ -10,14 +10,24 @@ export const LEGAL_SLUGS = ['mesafeli-satis', 'on-bilgilendirme', 'kvkk', 'iade'
 
 // Module scope: reading the clock during render would block prerendering. Refreshes on each deploy.
 const YEAR = new Date().getFullYear()
-const link = 'inline-flex min-h-11 items-center text-ink/80 no-underline hover:text-ink hover:underline md:min-h-9'
+const link = 'inline-flex min-h-11 items-center py-1 leading-snug text-ink/80 no-underline hover:text-ink hover:underline active:text-brand md:min-h-9'
 
+/** Phones: a tap-to-open row (the footer would otherwise be a screen and a half of links). md+: a plain column. */
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="grid content-start gap-2">
-      <h2 className="font-sans text-base font-bold">{title}</h2>
-      <ul className="grid">{children}</ul>
-    </div>
+    <>
+      <details className="group border-b border-line md:hidden">
+        <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 font-bold select-none active:text-brand">
+          {title}
+          <ChevronDownIcon size={22} className="shrink-0 text-muted transition-transform duration-(--duration-base) group-open:rotate-180" />
+        </summary>
+        <ul className="grid pb-3">{children}</ul>
+      </details>
+      <div className="grid content-start gap-2 max-md:hidden">
+        <h2 className="font-sans text-base font-bold">{title}</h2>
+        <ul className="grid">{children}</ul>
+      </div>
+    </>
   )
 }
 
@@ -39,8 +49,8 @@ export async function SiteFooter({ categories, brands, settings }: { categories:
   const tc = await getTranslations('common')
   const locale = await getLocale()
   return (
-    <footer className="mt-24 border-t border-line bg-surface">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.3fr_2fr] lg:px-8">
+    <footer className="mt-16 border-t border-line bg-surface sm:mt-24">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 md:gap-12 md:py-14 lg:grid-cols-[1.3fr_2fr] lg:px-8">
         <div className="grid content-start gap-5">
           <Wordmark />
           <p className="max-w-sm text-muted">{t('footer.tagline')}</p>
@@ -57,7 +67,7 @@ export async function SiteFooter({ categories, brands, settings }: { categories:
             </ul>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+        <div className="grid border-t border-line md:grid-cols-4 md:gap-x-6 md:gap-y-10 md:border-t-0">
           <Column title={t('footer.categories')}>
             {categories.map((c) => (
               <li key={c.id}><Link href={`/kategori/${c.slug}`} className={link}>{loc(c.name, locale)}</Link></li>

@@ -35,9 +35,10 @@ async function Search({ params, searchParams }: Pick<Props, 'params' | 'searchPa
   const [products, categories] = await Promise.all([q ? getProducts({ q }) : Promise.resolve([]), getCategories()])
   return (
     <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8 lg:pt-10">
-      <h1 className="text-4xl sm:text-5xl">{q ? t('resultsFor', { q }) : t('title')}</h1>
-      <SearchForm defaultValue={q} autoFocus={!q} className="mt-5 max-w-2xl" />
-      <div className="mt-8">
+      <h1 className="text-3xl [overflow-wrap:anywhere] sm:text-5xl">{q ? t('resultsFor', { q }) : t('title')}</h1>
+      {/* Phones already have the search field pinned in the header right above. */}
+      <SearchForm defaultValue={q} autoFocus={!q} className="mt-5 max-w-2xl max-md:hidden" />
+      <div className="mt-6 md:mt-8">
         {!q ? (
           <div className="grid gap-4">
             <p className="text-lg text-muted">{t('prompt')}</p>
