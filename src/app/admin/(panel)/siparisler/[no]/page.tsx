@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { CopyButton, OrderControls } from '@/components/admin/order-controls'
-import { orderState, stateTone } from '@/components/admin/order-status'
+import { isTestPayment, orderState, stateTone } from '@/components/admin/order-status'
 import { AdminPage } from '@/components/admin/page'
 import { AlertIcon, CheckIcon, ImageIcon, MailIcon, MapPinIcon, PhoneIcon } from '@/components/icons'
 import { Badge, cn } from '@/components/ui'
@@ -47,6 +47,7 @@ export default async function OrderPage({ params }: PageProps<'/admin/siparisler
             <Badge tone={stateTone[state]} className="text-base">
               {state === 'needsAction' ? t('needsAction') : t(`status.${state}`)}
             </Badge>
+            {isTestPayment(order) ? <Badge tone="warning" className="text-base">TEST</Badge> : null}
           </span>
         }
       >

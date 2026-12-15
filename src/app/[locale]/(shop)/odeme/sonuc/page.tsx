@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { revalidateTag } from 'next/cache'
 import { cookies } from 'next/headers'
+import { after } from 'next/server'
 import { Suspense } from 'react'
 import { ClearCart } from '@/components/checkout/clear-cart'
 import { AlertIcon, CheckIcon, InfoIcon, PhoneIcon } from '@/components/icons'
@@ -10,6 +12,7 @@ import { mockOrders } from '@/lib/data/mock'
 import { getSettings } from '@/lib/data/settings'
 import { hasIyzico } from '@/lib/iyzico'
 import { formatTRY } from '@/lib/money'
+import { reconcileByToken } from '@/lib/payments/reconcile'
 import { createServiceSupabase } from '@/lib/supabase/admin'
 import { hasSupabase } from '@/lib/supabase/env'
 import { createServerSupabase } from '@/lib/supabase/server'
@@ -32,7 +35,7 @@ export default function ResultPage({ params, searchParams }: PageProps<'/[locale
   )
 }
 
-type SafeOrder = Pick<Order, 'number' | 'status' | 'total_kurus' | 'user_id' | 'iyzico_payment_id'>
+type SafeOrder = Pick<Order, 'number' | 'status' | 'total_kurus' | 'user_id' | 'iyzico_payment_id' | 'iyzico_token'>
 const PAID: Order['status'][] = ['paid', 'preparing', 'shipped', 'delivered']
 
 // Service client because guests have no RLS access; only these safe columns are ever read.
@@ -40,7 +43,7 @@ async function findOrder(no: string): Promise<SafeOrder | null> {
   if (!/^LM-\d{1,12}$/.test(no)) return null
   if (!hasSupabase) return mockOrders.find((o) => o.number === no) ?? null
   const { data, error } = await createServiceSupabase().from('orders')
-    .select('number, status, total_kurus, user_id, iyzico_payment_id').eq('number', no).maybeSingle()
+    .select('number, status, total_kurus, user_id, iyzico_payment_id, iyzico_token').eq('number', no).maybeSingle()
   if (error) throw error
   return data
 }
@@ -49,13 +52,24 @@ async function Result({ params, searchParams }: Pick<PageProps<'/[locale]/odeme/
   const [{ locale }, sp, jar] = await Promise.all([params, searchParams, cookies()])
   const t = await getTranslations({ locale, namespace: 'checkout' })
   const no = typeof sp.no === 'string' ? sp.no : ''
-  const order = await findOrder(no)
+  let order = await findOrder(no)
 
   // Order numbers are sequential, so only the browser that placed the order (cookie) or its signed-in owner may see it.
   let mine = Boolean(order && jar.get(ORDER_COOKIE)?.value === order.number)
   if (order && !mine && order.user_id && hasSupabase) {
     const { data: { user } } = await (await createServerSupabase()).auth.getUser()
     mine = user?.id === order.user_id
+  }
+
+  // The callback may never have arrived (tab closed, network) or ended undecided: ask iyzico once more now.
+  if (order && mine && order.status === 'pending_payment' && !order.iyzico_payment_id && order.iyzico_token && hasSupabase && hasIyzico) {
+    const r = await reconcileByToken(order.iyzico_token, locale === 'en' ? 'en' : 'tr').catch((e) => {
+      console.error('[iyzico] result page reconcile error', e)
+      return null
+    })
+    // Rendering can't invalidate tags; after() runs once the response is sent, where revalidateTag is allowed.
+    if (r?.paidNow) after(() => revalidateTag('products', { expire: 0 }))
+    if (r) order = await findOrder(no)
   }
 
   const state = !order || !mine ? 'unknown'

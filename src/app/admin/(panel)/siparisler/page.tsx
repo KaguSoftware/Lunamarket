@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { AdminPage } from '@/components/admin/page'
-import { filters, needsAction, orderState, stateTone } from '@/components/admin/order-status'
+import { filters, isTestPayment, needsAction, orderState, stateTone } from '@/components/admin/order-status'
 import { ReceiptIcon } from '@/components/icons'
 import { Badge, cn, EmptyState } from '@/components/ui'
 import { getNeedsActionOrders, getOrdersAdmin } from '@/lib/data/orders'
@@ -76,6 +76,7 @@ export default async function OrdersPage({ searchParams }: PageProps<'/admin/sip
                       <Badge tone={stateTone[state]} className="text-sm">
                         {state === 'needsAction' ? t('needsAction') : t(`status.${state}`)}
                       </Badge>
+                      {isTestPayment(o) ? <Badge tone="warning" className="text-sm">TEST</Badge> : null}
                     </span>
                     <span className="truncate text-lg">{o.address.full_name}</span>
                     <span className="text-muted">

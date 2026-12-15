@@ -4,6 +4,9 @@ import type { Order } from '@/lib/types'
 // "pending_payment" with a payment id means the customer paid but the order couldn't complete (see checkout).
 export const needsAction = (o: Pick<Order, 'status' | 'iyzico_payment_id'>) => o.status === 'pending_payment' && !!o.iyzico_payment_id
 
+// Paid with iyzico test keys (see reconcile.ts): no real money moved.
+export const isTestPayment = (o: Pick<Order, 'iyzico_payment_id'>) => !!o.iyzico_payment_id?.startsWith('sandbox:')
+
 /** What the owner sees: the status, or "needsAction" for paid-but-stuck orders. */
 export const orderState = (o: Pick<Order, 'status' | 'iyzico_payment_id'>) => (needsAction(o) ? 'needsAction' : o.status)
 
