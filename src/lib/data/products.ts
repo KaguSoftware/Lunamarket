@@ -1,5 +1,7 @@
 import 'server-only'
+import { cacheLife, cacheTag } from 'next/cache'
 import { hasSupabase } from '@/lib/supabase/env'
+import { createPublicSupabase } from '@/lib/supabase/public'
 import { createServerSupabase } from '@/lib/supabase/server'
 import type { Product, ProductFilter, ProductImage, ProductWithRelations } from '@/lib/types'
 import { mockBrands, mockCategories, mockProducts } from './mock'
@@ -27,8 +29,19 @@ function mockList(f: ProductFilter, includeInactive: boolean) {
   return list.sort(by)
 }
 
+const SELECT = '*, images:product_images(*), brand:brands(*), category:categories(*)'
+
+// Public reads are cached and keyed by their (serializable) arguments. Admin writes call
+// refreshShop('products' | 'categories' | 'brands'), which updateTag()s these entries; lists embed
+// brand and category rows, so they carry those tags too. 'hours' is only the fallback lifetime.
+function tagCatalog() {
+  cacheTag('products', 'categories', 'brands')
+  cacheLife('hours')
+}
+
+// The public (cookie-less) client for cached shop reads, the session client for admin reads so RLS sees the admin.
 async function dbList(f: ProductFilter, includeInactive: boolean) {
-  const sb = await createServerSupabase()
+  const sb = includeInactive ? await createServerSupabase() : createPublicSupabase()
   // !inner makes the slug filters below drop non-matching products instead of nulling the relation.
   const select = `*, images:product_images(*), brand:brands${f.brandSlug ? '!inner' : ''}(*), category:categories${f.categorySlug ? '!inner' : ''}(*)`
   let query = sb.from('products').select(select)
@@ -45,13 +58,17 @@ async function dbList(f: ProductFilter, includeInactive: boolean) {
 }
 
 export async function getProducts(filter: ProductFilter = {}): Promise<ProductWithRelations[]> {
+  'use cache'
+  tagCatalog()
   return hasSupabase ? dbList(filter, false) : mockList(filter, false)
 }
 
 export async function getProductBySlug(slug: string): Promise<ProductWithRelations | null> {
+  'use cache'
+  tagCatalog()
   if (!hasSupabase) return mockList({}, false).find((p) => p.slug === slug) ?? null
-  const { data, error } = await (await createServerSupabase())
-    .from('products').select('*, images:product_images(*), brand:brands(*), category:categories(*)')
+  const { data, error } = await createPublicSupabase()
+    .from('products').select(SELECT)
     .eq('slug', slug).eq('active', true).maybeSingle()
   if (error) throw error
   return data ? toProduct(data as unknown as Row) : null
@@ -66,7 +83,7 @@ export async function getAllProductsAdmin(filter: ProductFilter = {}): Promise<P
 export async function getProductByIdAdmin(id: string): Promise<ProductWithRelations | null> {
   if (!hasSupabase) return mockList({}, true).find((p) => p.id === id) ?? null
   const { data, error } = await (await createServerSupabase())
-    .from('products').select('*, images:product_images(*), brand:brands(*), category:categories(*)')
+    .from('products').select(SELECT)
     .eq('id', id).maybeSingle()
   if (error) throw error
   return data ? toProduct(data as unknown as Row) : null
