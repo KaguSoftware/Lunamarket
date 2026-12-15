@@ -28,7 +28,8 @@ export function buttonClass({
 }: { variant?: ButtonVariant; size?: ButtonSize; square?: boolean; round?: boolean; className?: string } = {}) {
   return cn(
     "relative inline-flex shrink-0 select-none items-center justify-center gap-2 whitespace-nowrap border-[1.5px] font-bold no-underline",
-    "transition-[background-color,border-color,color,scale] duration-(--duration-fast) active:scale-[0.97]",
+    // will-change keeps the button on its own layer so icons scale as one bitmap instead of re-snapping strokes mid-press.
+    "transition-[background-color,border-color,color,scale] duration-(--duration-fast) will-change-[scale] active:scale-[0.97]",
     "disabled:pointer-events-none disabled:opacity-55 aria-disabled:opacity-55",
     round ? "rounded-full" : "rounded-md",
     square ? squares[size] : sizes[size],

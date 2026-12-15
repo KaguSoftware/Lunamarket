@@ -78,7 +78,8 @@ export function Carousel({ children, label, labels, variant = "overlay", slideCl
   };
 
   const overlay = variant === "overlay";
-  const arrow = (dir: "prev" | "next") => (
+  const arrow = (dir: "prev" | "next") => {
+    const btn = (
     <IconButton
       aria-label={labels[dir]}
       aria-controls={`${id}-track`}
@@ -87,14 +88,18 @@ export function Carousel({ children, label, labels, variant = "overlay", slideCl
       size="sm"
       disabled={dir === "prev" ? atStart : atEnd}
       onClick={() => go(dir === "prev" ? first - step : first + step)}
-      className={cn(
-        overlay && "absolute top-1/2 -translate-y-1/2 border-transparent! bg-surface/90 shadow-pop disabled:opacity-0 pointer-coarse:hidden",
-        overlay && (dir === "prev" ? "start-3" : "end-3"),
-      )}
+      className={cn(overlay && "border-transparent! bg-surface/90 shadow-pop disabled:opacity-0")}
     >
       {dir === "prev" ? <ChevronLeftIcon /> : <ChevronRightIcon />}
     </IconButton>
-  );
+    );
+    // The button's base class is position:relative, so the overlay position lives on a wrapper.
+    return overlay ? (
+      <div className={cn("absolute top-1/2 -translate-y-1/2 pointer-coarse:hidden", dir === "prev" ? "start-3" : "end-3")}>{btn}</div>
+    ) : (
+      btn
+    );
+  };
 
   const dots =
     n > 1 ? (
