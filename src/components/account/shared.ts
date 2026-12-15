@@ -68,10 +68,11 @@ export const addressSchema = z.object({
 export const fromForm = (fd: FormData) =>
   Object.fromEntries([...fd.entries()].map(([k, v]) => [k, typeof v === 'string' ? v : '']))
 
-/** Same-site paths only: blocks //evil.com, https://evil.com and backslash tricks. */
+/** Same-site paths only: blocks //evil.com, https://evil.com, backslashes and control/whitespace tricks (URL parsing drops tabs, so "/\t/evil.com" would escape). */
 export function safePath(v: unknown, fallback = '/hesap'): string {
-  if (typeof v !== 'string' || !v.startsWith('/') || v.startsWith('//') || /[\\\r\n]/.test(v)) return fallback
-  return v
+  if (typeof v !== 'string' || !v.startsWith('/') || /[\\\u0000-\u001f\u007f\s]/.test(v)) return fallback
+  const u = new URL(v, 'http://x')
+  return u.origin === 'http://x' ? u.pathname + u.search : fallback
 }
 /** Like safePath but drops a leading locale segment, because next-intl re-adds it. */
 export const safeNext = (v: unknown, fallback = '/hesap') =>
