@@ -112,8 +112,11 @@ create table public.addresses (
   city text not null,
   district text not null,
   line text not null,
-  postal_code text
+  postal_code text,
+  is_default boolean not null default false
 );
+-- at most one default address per user
+create unique index addresses_one_default_idx on public.addresses (user_id) where is_default;
 
 create table public.orders (
   id uuid primary key default gen_random_uuid(),

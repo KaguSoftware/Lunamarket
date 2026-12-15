@@ -1,0 +1,39 @@
+import { Suspense } from 'react'
+import { getTranslations } from 'next-intl/server'
+import { Link, redirect } from '@/i18n/navigation'
+import { AuthShell } from '@/components/account/auth-shell'
+import { LoginForm } from '@/components/account/auth-forms'
+import { getSessionUser } from '@/components/account/auth'
+import { safeNext } from '@/components/account/shared'
+
+export default function LoginPage({ params, searchParams }: PageProps<'/[locale]/giris'>) {
+  return (
+    <Suspense>
+      <Login params={params} searchParams={searchParams} />
+    </Suspense>
+  )
+}
+
+async function Login({ params, searchParams }: Pick<PageProps<'/[locale]/giris'>, 'params' | 'searchParams'>) {
+  const [{ locale }, sp] = await Promise.all([params, searchParams])
+  const next = safeNext(sp.next)
+  const user = await getSessionUser()
+  if (user && !user.mock) redirect({ href: next, locale })
+  const t = await getTranslations({ locale, namespace: 'account.auth' })
+  return (
+    <AuthShell
+      title={t('login.title')}
+      subtitle={sp.error === 'link' ? t('linkProblem') : t('login.subtitle')}
+      footer={
+        <>
+          {t('login.noAccount')}{' '}
+          <Link href={next === '/hesap' ? '/kayit' : `/kayit?next=${encodeURIComponent(next)}`} className="font-bold text-brand underline-offset-4 hover:underline">
+            {t('login.register')}
+          </Link>
+        </>
+      }
+    >
+      <LoginForm next={next} />
+    </AuthShell>
+  )
+}

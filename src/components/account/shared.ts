@@ -1,0 +1,78 @@
+import { z } from 'zod'
+
+// What every account Server Action returns to its form. Messages are already translated.
+export type FormState = {
+  ok?: boolean
+  message?: string // success text or error banner
+  notice?: boolean // true: the "database not connected" notice
+  errors?: Record<string, string>
+  values?: Record<string, string> // echoed back so a failed submit keeps what was typed (never passwords)
+}
+
+export type AccountAddress = {
+  id: string
+  label: string | null
+  full_name: string
+  phone: string
+  city: string
+  district: string
+  line: string
+  postal_code: string | null
+  is_default: boolean
+}
+
+// zod messages are translation keys under account.errors
+const email = z.string().trim().toLowerCase().email('emailInvalid').max(254, 'tooLong')
+const password = z
+  .string()
+  .min(8, 'passwordRules')
+  .max(72, 'passwordRules') // bcrypt silently truncates beyond 72 bytes
+  .regex(/\p{L}/u, 'passwordRules')
+  .regex(/\d/, 'passwordRules')
+const name = z.string().trim().min(2, 'nameShort').max(80, 'tooLong')
+// shortcut: loose phone check (digits plus + ( ) - and spaces, 10-15 digits); use libphonenumber if international numbers matter
+const phone = z
+  .string()
+  .trim()
+  .regex(/^\+?[\d\s()-]+$/, 'phoneInvalid')
+  .refine((v) => v.replace(/\D/g, '').length >= 10 && v.replace(/\D/g, '').length <= 15, 'phoneInvalid')
+const text = (max: number) => z.string().trim().min(1, 'required').max(max, 'tooLong')
+
+export const loginSchema = z.object({ email, password: z.string().min(1, 'required').max(72, 'tooLong') })
+export const registerSchema = z.object({
+  fullName: name,
+  email,
+  password,
+  consent: z.literal('on', 'consentRequired'),
+})
+export const forgotSchema = z.object({ email })
+export const resetSchema = z
+  .object({ password, confirm: z.string() })
+  .refine((v) => v.password === v.confirm, { path: ['confirm'], message: 'passwordMismatch' })
+export const profileSchema = z.object({
+  fullName: name,
+  phone: z.union([z.literal(''), phone]),
+})
+export const addressSchema = z.object({
+  id: z.union([z.literal(''), z.uuid()]).optional(),
+  label: z.string().trim().max(40, 'tooLong'),
+  fullName: name,
+  phone,
+  city: text(60),
+  district: text(60),
+  line: text(250),
+  postalCode: z.union([z.literal(''), z.string().regex(/^\d{5}$/, 'postalInvalid')]),
+})
+
+/** FormData -> plain strings (files and missing fields become ''). */
+export const fromForm = (fd: FormData) =>
+  Object.fromEntries([...fd.entries()].map(([k, v]) => [k, typeof v === 'string' ? v : '']))
+
+/** Same-site paths only: blocks //evil.com, https://evil.com and backslash tricks. */
+export function safePath(v: unknown, fallback = '/hesap'): string {
+  if (typeof v !== 'string' || !v.startsWith('/') || v.startsWith('//') || /[\\\r\n]/.test(v)) return fallback
+  return v
+}
+/** Like safePath but drops a leading locale segment, because next-intl re-adds it. */
+export const safeNext = (v: unknown, fallback = '/hesap') =>
+  safePath(v, fallback).replace(/^\/(tr|en)(?=\/|$|\?)/, '') || fallback
