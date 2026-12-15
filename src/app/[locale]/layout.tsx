@@ -2,6 +2,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { dirOf, locales } from '@/i18n/config'
+import { TranslateGuard } from '@/components/translate-guard'
 import { fontClassName } from '@/styles/fonts'
 import '../globals.css'
 
@@ -17,6 +18,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const messages = { ...omit(m, 'admin'), shop: omit(m.shop as Record<string, unknown>, 'legal', 'faq') }
   return (
     <html lang={locale} dir={dirOf(locale)} className={fontClassName}>
+      <head>
+        <TranslateGuard />
+      </head>
       <body>
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>

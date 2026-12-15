@@ -4,6 +4,7 @@ import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { AdminRoot } from '@/components/admin/admin-root'
+import { TranslateGuard } from '@/components/translate-guard'
 import { fontClassName } from '@/styles/fonts'
 import '../globals.css'
 
@@ -31,7 +32,12 @@ async function AdminHostGate({ children }: { children: React.ReactNode }) {
 // data-surface="admin" sets the admin base font size (globals.css).
 export default function AdminLayout({ children }: LayoutProps<'/admin'>) {
   return (
-    <html lang="tr" data-surface="admin" className={fontClassName}>
+    // translate="no": a browser translator rewrites the text under React and the editor crashes on the next keystroke.
+    // The admin has its own Turkish/English switch in Ayarlar.
+    <html lang="tr" data-surface="admin" translate="no" className={fontClassName}>
+      <head>
+        <TranslateGuard />
+      </head>
       <body>
         <Suspense>
           <NextIntlClientProvider>
