@@ -1,1 +1,549 @@
-{}
+{
+  "meta": {
+    "title": "Lunamarket: honey, protein, baby, cleaning and pet food",
+    "description": "Honey, whey protein, baby products, Blue Bubble detergents, Bepurna canned food and BioPaw pet food from Luna Trading. Fast shipping, secure payment with iyzico."
+  },
+  "header": {
+    "home": "Lunamarket home",
+    "search": "Search products",
+    "searchPlaceholder": "Honey, protein, detergent…",
+    "searchSubmit": "Search",
+    "account": "My account",
+    "cart": "My cart",
+    "cartCount": "My cart, {count, plural, =0 {empty} one {# item} other {# items}}",
+    "menu": "Open menu",
+    "menuTitle": "Menu",
+    "language": "Language: {current}",
+    "allCategories": "All categories",
+    "categoriesNav": "Categories"
+  },
+  "bb": {
+    "soon": "Coming soon",
+    "alt": "BB Token",
+    "title": "Exclusive discounts for BB Token holders",
+    "text": "BB Token holders will soon get an extra discount on every order. This isn’t active yet; we’ll announce it here when it is.",
+    "note": "BB Token discounts coming soon",
+    "hide": "Hide the BB Token badge"
+  },
+  "footer": {
+    "categories": "Categories",
+    "help": "Help",
+    "legal": "Legal",
+    "contact": "Contact",
+    "faq": "Frequently asked questions",
+    "returns": "Returns and withdrawal",
+    "contactPage": "Contact page",
+    "secured": "Payment secured by iyzico",
+    "securedText": "Your card details never reach us; iyzico’s secure form handles them.",
+    "brands": "Our brands",
+    "tagline": "Everyday essentials for your home, from brands you trust."
+  },
+  "legalNav": {
+    "mesafeli-satis": "Distance sales agreement",
+    "on-bilgilendirme": "Pre-information form",
+    "kvkk": "Privacy notice (KVKK)",
+    "iade": "Returns and withdrawal",
+    "gizlilik": "Privacy policy",
+    "cerez": "Cookie policy"
+  },
+  "home": {
+    "heroTitle": "Everyday home essentials, on one shelf.",
+    "heroText": "From highland honey to baby shampoo, natural detergent to cat food. Products picked by Luna Trading, delivered to your door fast.",
+    "heroCta": "Start shopping",
+    "heroSecondary": "New arrivals",
+    "categoriesTitle": "Categories",
+    "brandsTitle": "Our brands",
+    "brandsText": "Tap a logo to see all of that brand’s products.",
+    "newTitle": "New arrivals",
+    "seeAll": "See all",
+    "trustTitle": "Why Lunamarket?",
+    "trust": {
+      "shipping": {
+        "title": "Fast shipping",
+        "text": "Your order ships the same day or the next business day."
+      },
+      "payment": {
+        "title": "Secure payment with iyzico",
+        "text": "Pay with 3D Secure; we never store your card details."
+      },
+      "returns": {
+        "title": "Easy returns",
+        "text": "Return within 14 days, no reason needed."
+      }
+    },
+    "categoryCount": "{count, plural, =0 {Coming soon} one {# product} other {# products}}"
+  },
+  "product": {
+    "addToCart": "Add to cart",
+    "soldOut": "Sold out",
+    "added": "Added to cart",
+    "goToCart": "Go to cart",
+    "photos": "Photos of {name}",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "photoOf": "Photo {index} of {total}",
+    "noImage": "No photo",
+    "discount": "{percent}% off",
+    "oldPrice": "Old price",
+    "lowStock": "Only {count} left",
+    "quantity": "Quantity",
+    "decrease": "Decrease by one",
+    "increase": "Increase by one",
+    "unit": "pcs",
+    "description": "Description",
+    "delivery": "Delivery",
+    "deliveryText": "Orders ship within 1–3 business days. Free shipping on orders of {threshold} or more.",
+    "returns": "Returns",
+    "returnsText": "You can return unopened products within 14 days of delivery.",
+    "returnsLink": "Return terms",
+    "related": "More in this category",
+    "brandLink": "All {brand} products",
+    "inStock": "In stock",
+    "maxStock": "Only {count} in stock.",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "thumbs": "Choose photo",
+    "discountShort": "−{percent}%",
+    "prevItems": "Previous products",
+    "nextItems": "Next products",
+    "itemOf": "Product {index} of {total}"
+  },
+  "listing": {
+    "count": "{count, plural, =0 {No products} one {# product} other {# products}}",
+    "sort": "Sort",
+    "sortNew": "Newest",
+    "sortPriceAsc": "Price: low to high",
+    "sortPriceDesc": "Price: high to low",
+    "inStock": "In stock only",
+    "allBrands": "All brands",
+    "allCategories": "All",
+    "filterBrand": "Brand",
+    "filterCategory": "Category",
+    "emptyTitle": "No products match",
+    "emptyText": "Clear the filters to see every product.",
+    "clear": "Clear filters",
+    "categoryDescription": "Shop {name} at Lunamarket. Fast shipping and secure payment with iyzico.",
+    "brandDescription": "Every {name} product at Lunamarket.",
+    "brandTitle": "{name} products",
+    "filters": "Filters"
+  },
+  "search": {
+    "title": "Search",
+    "resultsFor": "Results for “{q}”",
+    "label": "What are you looking for?",
+    "placeholder": "Type a product name",
+    "submit": "Search",
+    "emptyTitle": "We couldn’t find anything for “{q}”",
+    "emptyText": "Check the spelling or try a shorter word. You can also browse the categories.",
+    "prompt": "Type the product you’re looking for.",
+    "description": "Search products at Lunamarket."
+  },
+  "cart": {
+    "title": "My cart",
+    "empty": "Your cart is empty",
+    "emptyText": "Add products you like and they’ll show up here.",
+    "startShopping": "Start shopping",
+    "subtotal": "Subtotal",
+    "checkout": "Proceed to checkout",
+    "viewCart": "View cart",
+    "remove": "Remove {name}",
+    "removed": "{name} removed from cart",
+    "undo": "Undo",
+    "freeLeft": "{amount} more for free shipping",
+    "freeReached": "Free shipping!",
+    "shippingNote": "Shipping is calculated at checkout.",
+    "unavailable": "A product that’s no longer on sale was removed from your cart.",
+    "loading": "Loading cart",
+    "items": "{count, plural, =0 {No items} one {# item} other {# items}}",
+    "description": "The products in your cart.",
+    "error": "We couldn’t load your cart. Please try again.",
+    "retry": "Try again"
+  },
+  "toast": {
+    "region": "Notifications",
+    "dismiss": "Close"
+  },
+  "notFound": {
+    "title": "We couldn’t find this page",
+    "text": "The link may be old, or the product is no longer on sale. You can find what you need below.",
+    "home": "Back to home",
+    "categories": "Browse categories",
+    "productTitle": "This product isn’t here anymore"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "text": "There was a problem loading this page. Trying again usually fixes it.",
+    "retry": "Try again",
+    "home": "Back to home",
+    "code": "Error code: {digest}"
+  },
+  "legalPage": {
+    "breadcrumb": "Legal",
+    "others": "Other legal documents"
+  },
+  "contactPage": {
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Opening hours",
+    "hoursValue": "Weekdays 09.00–18.00",
+    "addressValue": "[ADDRESS]",
+    "faqLink": "Your answer may be here: Frequently asked questions"
+  },
+  "legal": {
+    "reviewNote": "This text is a general template and must be reviewed and approved by the company's lawyer before launch.",
+    "placeholderNote": "Highlighted [BRACKETED] fields must be filled in with company details.",
+    "docs": {
+      "mesafeli-satis": {
+        "title": "Distance sales agreement",
+        "description": "The distance sales agreement setting out the rights and obligations of the buyer and seller for orders placed on Lunamarket.",
+        "sections": [
+          {
+            "h": "Parties",
+            "p": [
+              "Seller: [COMPANY TITLE], Address: [ADDRESS], MERSIS No: [MERSIS NO], Tax Office and No: [TAX OFFICE AND NO], Phone: [PHONE], Email: [EMAIL], KEP Address: [KEP ADDRESS].",
+              "Buyer: the natural or legal person who places an order on the Lunamarket website and provides their name, address and contact details during the order."
+            ]
+          },
+          {
+            "h": "Subject of the agreement",
+            "p": [
+              "This agreement governs the rights and obligations of the parties regarding the sale and delivery of products ordered electronically by the buyer on the Lunamarket website.",
+              "The agreement has been prepared in accordance with Consumer Protection Law No. 6502 and the Distance Contracts Regulation."
+            ]
+          },
+          {
+            "h": "Product, price and payment",
+            "p": [
+              "The type, quantity, sale price, shipping fee and payment method of the products are shown in the order summary and in the order confirmation email sent to the buyer. Prices include VAT.",
+              "Payments are taken by credit or debit card through the infrastructure of iyzico, a licensed payment institution. Card details are neither seen nor stored by the seller."
+            ]
+          },
+          {
+            "h": "Delivery",
+            "p": [
+              "Products are shipped by a contracted cargo company to the delivery address in Turkey that the buyer specifies when ordering.",
+              "Delivery is made within the time stated on the product page or during checkout, counted from order confirmation and never exceeding the statutory 30 days. If the package is damaged on delivery, the buyer should have the courier draw up a damage report."
+            ]
+          },
+          {
+            "h": "Right of withdrawal",
+            "p": [
+              "The buyer has the right to withdraw from the agreement within 14 days of receiving the product, without giving any reason and without paying any penalty.",
+              "How to exercise the right of withdrawal, its exceptions and the refund process are explained in detail on the Returns and Right of Withdrawal page."
+            ]
+          },
+          {
+            "h": "Obligations of the seller and the buyer",
+            "p": [
+              "The seller is obliged to deliver the product intact, complete and in line with the specifications stated in the order. If the product cannot be supplied, the buyer is informed and the amount paid is refunded within 14 days.",
+              "The buyer confirms that the information provided during the order is accurate and up to date."
+            ]
+          },
+          {
+            "h": "Dispute resolution",
+            "p": [
+              "For disputes arising from this agreement, the Consumer Arbitration Committees at the buyer's or seller's place of residence have jurisdiction within the monetary limits announced each year by the Ministry of Trade, and Consumer Courts have jurisdiction above those limits.",
+              "By confirming the order, the buyer declares that they have read and accepted all terms of this agreement. The agreement takes effect when the order is confirmed."
+            ]
+          }
+        ]
+      },
+      "on-bilgilendirme": {
+        "title": "Preliminary information form",
+        "description": "What you need to know about the seller, products, payment, delivery and right of withdrawal before placing an order.",
+        "sections": [
+          {
+            "h": "Seller information",
+            "p": [
+              "Title: [COMPANY TITLE], Address: [ADDRESS], MERSIS No: [MERSIS NO], Tax Office and No: [TAX OFFICE AND NO], Phone: [PHONE], Email: [EMAIL], KEP Address: [KEP ADDRESS]."
+            ]
+          },
+          {
+            "h": "Main characteristics and price of the product",
+            "p": [
+              "The main characteristics of the products in your order are shown on the product pages, and the total sale price including taxes is shown in the cart and at checkout.",
+              "Advertised prices and promotions remain valid until they are updated or changed."
+            ]
+          },
+          {
+            "h": "Payment and delivery",
+            "p": [
+              "Payments are made by credit or debit card through the iyzico secure payment infrastructure. Any shipping fee is shown separately at checkout.",
+              "Products are shipped by cargo to your delivery address in Turkey. Delivery time cannot exceed the statutory 30 days."
+            ]
+          },
+          {
+            "h": "Right of withdrawal",
+            "p": [
+              "You may exercise your right of withdrawal within 14 days of receiving the product, without giving any reason and without paying any penalty.",
+              "You can send your withdrawal notice to [EMAIL] or through the order page in your account. Your payment is refunded to the original payment method within 14 days of receipt of the notice."
+            ]
+          },
+          {
+            "h": "Cases where the right of withdrawal does not apply",
+            "p": [
+              "Under the Distance Contracts Regulation, the right of withdrawal does not apply to perishable goods or goods that may pass their expiry date, nor to goods whose packaging, tape, seal or package has been opened after delivery and which are unsuitable for return for health and hygiene reasons.",
+              "This includes, for example, opened honey, food supplements and protein powders, canned food, pet food and hygiene products."
+            ]
+          },
+          {
+            "h": "Complaints and applications",
+            "p": [
+              "You can send us your requests and complaints by calling [PHONE] or writing to [EMAIL].",
+              "You may also apply to Consumer Arbitration Committees within the monetary limits, or to Consumer Courts above those limits."
+            ]
+          }
+        ]
+      },
+      "kvkk": {
+        "title": "Privacy notice under Law No. 6698",
+        "description": "Information on how your personal data is processed under Personal Data Protection Law No. 6698 (KVKK).",
+        "sections": [
+          {
+            "h": "Data controller",
+            "p": [
+              "Under Personal Data Protection Law No. 6698 (KVKK), your personal data is processed by [COMPANY TITLE] ([ADDRESS]) as data controller, within the scope described below."
+            ]
+          },
+          {
+            "h": "Personal data processed",
+            "p": [
+              "Identity data (first and last name), contact data (phone, email, delivery and billing address), customer transaction data (order, return and request records), transaction security data (IP address, session logs) and, where required for invoicing, Turkish ID number or tax details.",
+              "Your card details are neither processed nor stored by us; payments are handled directly by iyzico."
+            ]
+          },
+          {
+            "h": "Purposes of processing",
+            "p": [
+              "Your personal data is processed to receive your orders, complete payment, deliver products, issue invoices, handle returns and withdrawals, respond to customer service requests, meet legal obligations and ensure transaction security.",
+              "With your explicit consent, it may also be processed to inform you about promotions and announcements."
+            ]
+          },
+          {
+            "h": "Legal grounds and collection method",
+            "p": [
+              "Your data is collected electronically through our website, email and phone channels.",
+              "Processing relies on the legal grounds in Article 5 of the KVKK, namely the establishment or performance of a contract, compliance with a legal obligation, the establishment, exercise or protection of a right, and legitimate interest; sending commercial electronic messages relies on your explicit consent."
+            ]
+          },
+          {
+            "h": "Transfer of personal data",
+            "p": [
+              "Limited to the purposes above, your data may be transferred to cargo companies, the payment institution iyzico, our e-Archive invoice service provider, hosting and IT service suppliers and, upon request, authorized public institutions.",
+              "Where our service providers' servers are located abroad, transfers are made in accordance with the conditions in Article 9 of the KVKK."
+            ]
+          },
+          {
+            "h": "Your rights",
+            "p": [
+              "Under Article 11 of the KVKK, you have the right to learn whether your personal data is processed, to request information if it is, to learn the purpose of processing and whether it is used accordingly, to know the third parties to whom it is transferred, to request correction if it is incomplete or inaccurate, and to request its deletion or destruction when the legal conditions are met.",
+              "You also have the right to request that these actions be notified to third parties to whom the data was transferred, to object to an outcome against you arising solely from automated analysis, and to claim compensation for damage caused by unlawful processing."
+            ]
+          },
+          {
+            "h": "Applications",
+            "p": [
+              "You can send requests regarding your rights in writing to [ADDRESS], to our KEP address [KEP ADDRESS], or from the email address registered with us to [EMAIL].",
+              "Your application will be concluded free of charge within 30 days at the latest, depending on its nature."
+            ]
+          }
+        ]
+      },
+      "iade": {
+        "title": "Returns and right of withdrawal",
+        "description": "Information on the 14-day right of withdrawal, the return process and non-returnable products for Lunamarket orders.",
+        "sections": [
+          {
+            "h": "14-day right of withdrawal",
+            "p": [
+              "Under Consumer Protection Law No. 6502 and the Distance Contracts Regulation, you may exercise your right of withdrawal within 14 days of receiving the product, without giving any reason and without paying any penalty.",
+              "For orders where several products are delivered separately, the period starts on the day the last product is received."
+            ]
+          },
+          {
+            "h": "How to give notice of withdrawal",
+            "p": [
+              "You can submit your withdrawal request from the order page in your account or by writing to [EMAIL] with your order number.",
+              "It is enough to give notice before the 14-day period ends. Once we receive your request, we will send you the details for returning the product."
+            ]
+          },
+          {
+            "h": "Sending the product back",
+            "p": [
+              "Within 10 days of your withdrawal notice, you need to send the product, together with its invoice and, if possible, its original packaging, through the contracted cargo company we tell you about. In that case, we cover the return shipping fee.",
+              "The buyer is responsible for changes and deterioration caused by using the product beyond normal use."
+            ]
+          },
+          {
+            "h": "Refunds",
+            "p": [
+              "Within 14 days at the latest of receiving your withdrawal notice, the full amount collected, including delivery costs, is refunded to your original payment method.",
+              "The time it takes for the amount to appear on your card account may vary depending on your bank."
+            ]
+          },
+          {
+            "h": "Non-returnable products",
+            "p": [
+              "The right of withdrawal does not apply to perishable goods or goods that may pass their expiry date, nor to goods whose packaging, tape, seal or package has been opened after delivery and which are unsuitable for return for health and hygiene reasons.",
+              "This includes, for example, opened honey, protein powder, canned food, pet food, baby care products and detergents. You may still exercise your right of withdrawal for unopened products."
+            ]
+          },
+          {
+            "h": "Damaged or defective products",
+            "p": [
+              "If the package arrives damaged, please have the courier draw up a damage report before accepting it.",
+              "If the product turns out to be damaged, incomplete or defective, simply write to [EMAIL] with photos. Within your statutory rights, we will replace or repair the product free of charge or refund its price."
+            ]
+          }
+        ]
+      },
+      "gizlilik": {
+        "title": "Privacy policy",
+        "description": "The privacy policy explaining how Lunamarket collects, uses and protects your information when you use the website.",
+        "sections": [
+          {
+            "h": "Scope",
+            "p": [
+              "This policy explains how your information is handled when you visit or shop on the Lunamarket website operated by [COMPANY TITLE].",
+              "Detailed information on the processing of your personal data is available in the Privacy Notice under Law No. 6698."
+            ]
+          },
+          {
+            "h": "Information we collect",
+            "p": [
+              "When you place an order or create an account, we receive your name, email, phone and address. You can also shop as a guest without signing up.",
+              "Technical data such as IP address, browser type and session information may also be recorded so that the site works securely and correctly."
+            ]
+          },
+          {
+            "h": "How we use your information",
+            "p": [
+              "We use your information to prepare and deliver your order, issue your invoice, answer your questions, manage your return requests and meet our legal obligations.",
+              "We do not sell your information and do not use it for marketing without your permission."
+            ]
+          },
+          {
+            "h": "Payment security",
+            "p": [
+              "Payments are taken through the secure infrastructure of iyzico, a licensed payment institution, with 3D Secure verification.",
+              "Your card details never reach our servers and are neither seen nor stored by us."
+            ]
+          },
+          {
+            "h": "Sharing information",
+            "p": [
+              "We share your information only as far as needed to provide the service, with cargo companies, the payment institution, the e-invoice service provider and technical infrastructure suppliers.",
+              "Information may also be shared with authorized public institutions where required by law."
+            ]
+          },
+          {
+            "h": "Retention and security",
+            "p": [
+              "We keep your information for the periods set out in the relevant legislation or for as long as the purpose of processing requires. When that period ends, the data is deleted, destroyed or anonymized.",
+              "We apply technical and administrative measures such as encrypted connections (SSL) and access restrictions to protect your data against unauthorized access."
+            ]
+          },
+          {
+            "h": "Changes and contact",
+            "p": [
+              "We may update this policy from time to time; the current version is always available on this page.",
+              "For any questions, you can reach us at [EMAIL] or [PHONE]."
+            ]
+          }
+        ]
+      },
+      "cerez": {
+        "title": "Cookie policy",
+        "description": "The cookie policy explaining how Lunamarket uses only the cookies strictly necessary for the site to work.",
+        "sections": [
+          {
+            "h": "What is a cookie",
+            "p": [
+              "Cookies are small text files saved to your browser when you visit a website. They let the site recognize you during your session and work correctly."
+            ]
+          },
+          {
+            "h": "Cookies we use",
+            "p": [
+              "Lunamarket uses only cookies that are strictly necessary for the site to work. These are a session cookie that keeps you securely signed in to your account and a language cookie that remembers your language preference.",
+              "Because these cookies are essential for the site's basic functions, they are used without requiring your explicit consent under the KVKK."
+            ]
+          },
+          {
+            "h": "Local storage",
+            "p": [
+              "The products in your cart are kept in your browser's local storage (localStorage) rather than in a cookie. This information is stored only on your own device and keeps your cart intact as you move between pages.",
+              "Clearing your browser data also resets your cart."
+            ]
+          },
+          {
+            "h": "Advertising and tracking cookies",
+            "p": [
+              "We do not currently use advertising, targeting or third-party tracking cookies.",
+              "If we start using analytics or marketing cookies in the future, we will enable them only after obtaining your explicit consent and will update this policy."
+            ]
+          },
+          {
+            "h": "How to manage cookies",
+            "p": [
+              "You can delete or block cookies in your browser settings. However, if you block necessary cookies, some features such as signing in and language preference may not work properly.",
+              "For questions about cookies, you can write to us at [EMAIL]."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "description": "Answers to the most common questions about ordering, payment, shipping, returns and invoices at Lunamarket.",
+    "items": [
+      {
+        "q": "When will my order arrive, and how much is shipping?",
+        "a": "Orders are usually handed to the cargo company within 1–3 business days and reach your address within a few business days depending on your region. A flat shipping fee applies across Turkey and is clearly shown at checkout; shipping is free for orders above a certain amount."
+      },
+      {
+        "q": "How can I pay, and are my card details safe?",
+        "a": "You pay by credit or debit card through the secure infrastructure of iyzico, a licensed payment institution. Your card details never reach us and are neither seen nor stored by us."
+      },
+      {
+        "q": "What is 3D Secure?",
+        "a": "3D Secure is an extra security step that lets you confirm the payment with a one-time code your bank sends to your phone. This way your card cannot be used without your approval."
+      },
+      {
+        "q": "Can I order without an account?",
+        "a": "Yes, you can also order as a guest. If you create an account, you can track all your orders in one place and won't need to re-enter your details next time."
+      },
+      {
+        "q": "How can I track my order?",
+        "a": "Sign in to your account and go to My Orders to see your order status and cargo tracking number. For guest orders, tracking information is sent to your email address."
+      },
+      {
+        "q": "Can I return a product?",
+        "a": "You can exercise your right of withdrawal within 14 days of receiving the product. However, opened food, supplements, pet food and hygiene products cannot be returned for health and hygiene reasons. Details are on our Returns and Right of Withdrawal page."
+      },
+      {
+        "q": "My product arrived damaged. What should I do?",
+        "a": "If the package is damaged, have the courier draw up a report before accepting it. If the product turns out damaged or incomplete, write to us with photos; we will replace it free of charge or refund its price."
+      },
+      {
+        "q": "How is my invoice sent?",
+        "a": "An e-Archive invoice is issued for every order and sent to your email address. You can also find it in the order details in your account."
+      },
+      {
+        "q": "Can I get a discount with BB Token?",
+        "a": "BB Token discounts are coming soon. We will let you know through our website and email announcements as soon as they are available."
+      },
+      {
+        "q": "How can I reach you?",
+        "a": "You can reach us at [PHONE] on weekdays from 09.00 to 18.00, or at [EMAIL] at any time. You can also use the form on our contact page."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Get in touch with Lunamarket for questions, orders and suggestions.",
+    "lead": "Feel free to write to us about your order, our products or anything else on your mind. We are happy to help on weekdays from 09.00 to 18.00."
+  }
+}

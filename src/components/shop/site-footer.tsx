@@ -1,0 +1,105 @@
+import Image from 'next/image'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { MailIcon, PhoneIcon, ShieldCheckIcon } from '@/components/icons'
+import { Link } from '@/i18n/navigation'
+import type { Brand, Category, SiteSettings } from '@/lib/types'
+import { Wordmark } from './site-header'
+import { loc } from './lib'
+
+export const LEGAL_SLUGS = ['mesafeli-satis', 'on-bilgilendirme', 'kvkk', 'iade', 'gizlilik', 'cerez'] as const
+
+// Module scope: reading the clock during render would block prerendering. Refreshes on each deploy.
+const YEAR = new Date().getFullYear()
+const link = 'inline-flex min-h-11 items-center text-ink/80 no-underline hover:text-ink hover:underline md:min-h-9'
+
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="grid content-start gap-2">
+      <h2 className="font-sans text-base font-bold">{title}</h2>
+      <ul className="grid">{children}</ul>
+    </div>
+  )
+}
+
+/** Brand logos on white tiles: the client files have white backgrounds, so the tile makes them read as intended. */
+export function BrandLogo({ brand, className }: { brand: Brand; className?: string }) {
+  return (
+    <span className={`relative block overflow-hidden rounded-lg bg-white ${className ?? ''}`}>
+      {brand.logo_url ? (
+        <Image src={brand.logo_url} alt={brand.name} fill sizes="200px" className="object-contain p-[12%]" />
+      ) : (
+        <span className="grid size-full place-items-center px-2 text-center font-display font-bold text-brand">{brand.name}</span>
+      )}
+    </span>
+  )
+}
+
+export async function SiteFooter({ categories, brands, settings }: { categories: Category[]; brands: Brand[]; settings: SiteSettings }) {
+  const t = await getTranslations('shop')
+  const tc = await getTranslations('common')
+  const locale = await getLocale()
+  return (
+    <footer className="mt-24 border-t border-line bg-surface">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.3fr_2fr] lg:px-8">
+        <div className="grid content-start gap-5">
+          <Wordmark />
+          <p className="max-w-sm text-muted">{t('footer.tagline')}</p>
+          <div>
+            <h2 className="sr-only">{t('footer.brands')}</h2>
+            <ul className="grid max-w-sm grid-cols-4 gap-2">
+              {brands.map((b) => (
+                <li key={b.id}>
+                  <Link href={`/marka/${b.slug}`} className="block rounded-lg ring-1 ring-line transition-shadow hover:shadow-card">
+                    <BrandLogo brand={b} className="aspect-4/3" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+          <Column title={t('footer.categories')}>
+            {categories.map((c) => (
+              <li key={c.id}><Link href={`/kategori/${c.slug}`} className={link}>{loc(c.name, locale)}</Link></li>
+            ))}
+          </Column>
+          <Column title={t('footer.help')}>
+            <li><Link href="/sss" className={link}>{t('footer.faq')}</Link></li>
+            <li><Link href="/yasal/iade" className={link}>{t('footer.returns')}</Link></li>
+            <li><Link href="/iletisim" className={link}>{t('footer.contactPage')}</Link></li>
+            <li><Link href="/hesap" className={link}>{tc('nav.account')}</Link></li>
+          </Column>
+          <Column title={t('footer.legal')}>
+            {LEGAL_SLUGS.map((s) => (
+              <li key={s}><Link href={`/yasal/${s}`} className={link}>{t(`legalNav.${s}`)}</Link></li>
+            ))}
+          </Column>
+          <Column title={t('footer.contact')}>
+            <li>
+              <a href={`tel:${settings.contact_phone.replace(/\s/g, '')}`} className={`${link} tabular gap-2`} dir="ltr">
+                <PhoneIcon size={18} className="shrink-0" />
+                {settings.contact_phone}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${settings.contact_email}`} className={`${link} gap-2 [overflow-wrap:anywhere]`}>
+                <MailIcon size={18} className="shrink-0" />
+                {settings.contact_email}
+              </a>
+            </li>
+          </Column>
+        </div>
+      </div>
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-sm text-muted sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+          <p className="flex items-center gap-2 font-bold text-ink">
+            <ShieldCheckIcon size={22} className="shrink-0 text-success" />
+            {t('footer.secured')}
+            <span className="sr-only">. {t('footer.securedText')}</span>
+          </p>
+          <p>{tc('footer.rights', { year: YEAR })}</p>
+        </div>
+      </div>
+    </footer>
+  )
+}

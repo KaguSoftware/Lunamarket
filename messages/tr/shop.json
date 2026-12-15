@@ -1,1 +1,549 @@
-{}
+{
+  "meta": {
+    "title": "Lunamarket: bal, protein, bebek, temizlik ve mama ürünleri",
+    "description": "Luna Trading güvencesiyle bal, whey protein, bebek ürünleri, Blue Bubble deterjanları, Bepurna konserveleri ve BioPaw mamaları. Hızlı kargo, iyzico ile güvenli ödeme."
+  },
+  "header": {
+    "home": "Lunamarket ana sayfa",
+    "search": "Ürün ara",
+    "searchPlaceholder": "Bal, protein, deterjan…",
+    "searchSubmit": "Ara",
+    "account": "Hesabım",
+    "cart": "Sepetim",
+    "cartCount": "Sepetim, {count, plural, =0 {boş} other {# ürün}}",
+    "menu": "Menüyü aç",
+    "menuTitle": "Menü",
+    "language": "Dil: {current}",
+    "allCategories": "Tüm kategoriler",
+    "categoriesNav": "Kategoriler"
+  },
+  "bb": {
+    "soon": "Yakında",
+    "alt": "BB Token",
+    "title": "BB Token sahiplerine özel indirim",
+    "text": "BB Token sahipleri yakında her alışverişte ek indirim kazanacak. Bu özellik henüz aktif değil; açıldığında burada duyuracağız.",
+    "note": "BB Token indirimleri yakında",
+    "hide": "BB Token simgesini gizle"
+  },
+  "footer": {
+    "categories": "Kategoriler",
+    "help": "Yardım",
+    "legal": "Yasal",
+    "contact": "İletişim",
+    "faq": "Sıkça sorulan sorular",
+    "returns": "İade ve cayma hakkı",
+    "contactPage": "İletişim sayfası",
+    "secured": "Ödeme güvencesi: iyzico",
+    "securedText": "Kart bilgileriniz bize ulaşmaz, iyzico’nun güvenli formunda işlenir.",
+    "brands": "Markalarımız",
+    "tagline": "Evinizin her günkü ihtiyaçları, güvendiğiniz markalardan."
+  },
+  "legalNav": {
+    "mesafeli-satis": "Mesafeli satış sözleşmesi",
+    "on-bilgilendirme": "Ön bilgilendirme formu",
+    "kvkk": "KVKK aydınlatma metni",
+    "iade": "İade ve cayma hakkı",
+    "gizlilik": "Gizlilik politikası",
+    "cerez": "Çerez politikası"
+  },
+  "home": {
+    "heroTitle": "Evin her günkü ihtiyacı, tek rafta.",
+    "heroText": "Yayla balından bebek şampuanına, doğal deterjandan kedi mamasına. Luna Trading’in seçtiği ürünler, kapınıza hızla gelsin.",
+    "heroCta": "Alışverişe başla",
+    "heroSecondary": "Yeni gelenler",
+    "categoriesTitle": "Kategoriler",
+    "brandsTitle": "Markalarımız",
+    "brandsText": "Her markanın tüm ürünlerini görmek için logosuna dokunun.",
+    "newTitle": "Yeni gelenler",
+    "seeAll": "Tümünü gör",
+    "trustTitle": "Neden Lunamarket?",
+    "trust": {
+      "shipping": {
+        "title": "Hızlı kargo",
+        "text": "Siparişiniz aynı gün ya da ertesi iş günü kargoda."
+      },
+      "payment": {
+        "title": "iyzico ile güvenli ödeme",
+        "text": "3D Secure ile ödeyin; kart bilgileriniz bizde saklanmaz."
+      },
+      "returns": {
+        "title": "Kolay iade",
+        "text": "14 gün içinde, gerekçe göstermeden iade edebilirsiniz."
+      }
+    },
+    "categoryCount": "{count, plural, =0 {Yakında} other {# ürün}}"
+  },
+  "product": {
+    "addToCart": "Sepete ekle",
+    "soldOut": "Tükendi",
+    "added": "Sepete eklendi",
+    "goToCart": "Sepete git",
+    "photos": "{name} fotoğrafları",
+    "prevPhoto": "Önceki fotoğraf",
+    "nextPhoto": "Sonraki fotoğraf",
+    "photoOf": "Fotoğraf {index} / {total}",
+    "noImage": "Fotoğraf yok",
+    "discount": "%{percent} indirim",
+    "oldPrice": "Eski fiyat",
+    "lowStock": "Son {count} ürün",
+    "quantity": "Adet",
+    "decrease": "Bir azalt",
+    "increase": "Bir artır",
+    "unit": "adet",
+    "description": "Ürün açıklaması",
+    "delivery": "Teslimat",
+    "deliveryText": "Siparişleriniz 1–3 iş günü içinde kargoya verilir. {threshold} ve üzeri siparişlerde kargo ücretsiz.",
+    "returns": "İade",
+    "returnsText": "Açılmamış ürünleri teslimden itibaren 14 gün içinde iade edebilirsiniz.",
+    "returnsLink": "İade koşulları",
+    "related": "Bu kategoride",
+    "brandLink": "{brand} ürünlerinin tümü",
+    "inStock": "Stokta var",
+    "maxStock": "Stokta en fazla {count} adet var.",
+    "breadcrumb": "Sayfa konumu",
+    "home": "Ana sayfa",
+    "thumbs": "Fotoğraf seç",
+    "discountShort": "−%{percent}",
+    "prevItems": "Önceki ürünler",
+    "nextItems": "Sonraki ürünler",
+    "itemOf": "Ürün {index} / {total}"
+  },
+  "listing": {
+    "count": "{count, plural, =0 {Ürün yok} one {# ürün} other {# ürün}}",
+    "sort": "Sırala",
+    "sortNew": "En yeniler",
+    "sortPriceAsc": "Fiyat: düşükten yükseğe",
+    "sortPriceDesc": "Fiyat: yüksekten düşüğe",
+    "inStock": "Yalnızca stokta olanlar",
+    "allBrands": "Tüm markalar",
+    "allCategories": "Tümü",
+    "filterBrand": "Marka",
+    "filterCategory": "Kategori",
+    "emptyTitle": "Bu seçime uyan ürün yok",
+    "emptyText": "Filtreleri kaldırıp tüm ürünlere bakabilirsiniz.",
+    "clear": "Filtreleri temizle",
+    "categoryDescription": "{name} ürünleri Lunamarket’te. Hızlı kargo ve iyzico ile güvenli ödeme.",
+    "brandDescription": "{name} ürünlerinin tümü Lunamarket’te.",
+    "brandTitle": "{name} ürünleri",
+    "filters": "Filtreler"
+  },
+  "search": {
+    "title": "Arama",
+    "resultsFor": "“{q}” için sonuçlar",
+    "label": "Ne arıyorsunuz?",
+    "placeholder": "Ürün adı yazın",
+    "submit": "Ara",
+    "emptyTitle": "“{q}” için ürün bulamadık",
+    "emptyText": "Yazımı kontrol edin ya da daha kısa bir kelime deneyin. Kategorilere de göz atabilirsiniz.",
+    "prompt": "Aramak istediğiniz ürünü yazın.",
+    "description": "Lunamarket’te ürün arayın."
+  },
+  "cart": {
+    "title": "Sepetim",
+    "empty": "Sepetiniz boş",
+    "emptyText": "Beğendiğiniz ürünleri sepete ekleyin, burada görünsünler.",
+    "startShopping": "Alışverişe başla",
+    "subtotal": "Ara toplam",
+    "checkout": "Ödemeye geç",
+    "viewCart": "Sepeti görüntüle",
+    "remove": "{name} ürününü kaldır",
+    "removed": "{name} sepetten çıkarıldı",
+    "undo": "Geri al",
+    "freeLeft": "Ücretsiz kargoya {amount} kaldı",
+    "freeReached": "Kargo bedava!",
+    "shippingNote": "Kargo ücreti ödeme adımında hesaplanır.",
+    "unavailable": "Artık satışta olmayan bir ürün sepetinizden çıkarıldı.",
+    "loading": "Sepet yükleniyor",
+    "items": "{count, plural, =0 {Ürün yok} other {# ürün}}",
+    "description": "Sepetinizdeki ürünler.",
+    "error": "Sepet bilgileri alınamadı. Lütfen tekrar deneyin.",
+    "retry": "Tekrar dene"
+  },
+  "toast": {
+    "region": "Bildirimler",
+    "dismiss": "Kapat"
+  },
+  "notFound": {
+    "title": "Bu sayfayı bulamadık",
+    "text": "Bağlantı eski olabilir ya da ürün artık satışta değil. Aradığınızı aşağıdan bulabilirsiniz.",
+    "home": "Ana sayfaya dön",
+    "categories": "Kategorilere göz atın",
+    "productTitle": "Bu ürün artık burada değil"
+  },
+  "error": {
+    "title": "Bir aksilik oldu",
+    "text": "Sayfa yüklenirken bir sorun çıktı. Tekrar denemek çoğu zaman yeterli olur.",
+    "retry": "Tekrar dene",
+    "home": "Ana sayfaya dön",
+    "code": "Hata kodu: {digest}"
+  },
+  "legalPage": {
+    "breadcrumb": "Yasal",
+    "others": "Diğer yasal metinler"
+  },
+  "contactPage": {
+    "phone": "Telefon",
+    "email": "E-posta",
+    "address": "Adres",
+    "hours": "Çalışma saatleri",
+    "hoursValue": "Hafta içi 09.00–18.00",
+    "addressValue": "[ADRES]",
+    "faqLink": "Sorunuzun cevabı belki burada: Sıkça sorulan sorular"
+  },
+  "legal": {
+    "reviewNote": "Bu metin genel bir şablondur ve yayına alınmadan önce şirketin hukuk danışmanı tarafından incelenip onaylanmalıdır.",
+    "placeholderNote": "Köşeli parantez içindeki [VURGULU] alanlar şirket bilgileriyle doldurulmalıdır.",
+    "docs": {
+      "mesafeli-satis": {
+        "title": "Mesafeli satış sözleşmesi",
+        "description": "Lunamarket üzerinden verilen siparişlerde alıcı ile satıcının hak ve yükümlülüklerini düzenleyen mesafeli satış sözleşmesi.",
+        "sections": [
+          {
+            "h": "Taraflar",
+            "p": [
+              "Satıcı: [ŞİRKET UNVANI], Adres: [ADRES], MERSİS No: [MERSİS NO], Vergi Dairesi ve No: [VERGİ DAİRESİ VE NO], Telefon: [TELEFON], E-posta: [E-POSTA], KEP Adresi: [KEP ADRESİ].",
+              "Alıcı: Lunamarket internet sitesi üzerinden sipariş veren ve sipariş sırasında ad, soyad, adres ve iletişim bilgilerini beyan eden gerçek veya tüzel kişidir."
+            ]
+          },
+          {
+            "h": "Sözleşmenin konusu",
+            "p": [
+              "Bu sözleşme, alıcının Lunamarket internet sitesi üzerinden elektronik ortamda sipariş verdiği ürünlerin satışı ve teslimi ile ilgili olarak tarafların hak ve yükümlülüklerini düzenler.",
+              "Sözleşme, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği hükümlerine uygun olarak hazırlanmıştır."
+            ]
+          },
+          {
+            "h": "Ürün, fiyat ve ödeme",
+            "p": [
+              "Sözleşme konusu ürünlerin türü, miktarı, satış fiyatı, kargo ücreti ve ödeme şekli sipariş özetinde ve alıcıya gönderilen sipariş onay e-postasında yer alır. Fiyatlara KDV dahildir.",
+              "Ödemeler, lisanslı ödeme kuruluşu iyzico altyapısı üzerinden kredi kartı veya banka kartı ile alınır. Kart bilgileri satıcı tarafından görülmez ve saklanmaz."
+            ]
+          },
+          {
+            "h": "Teslimat",
+            "p": [
+              "Ürünler, alıcının sipariş sırasında belirttiği Türkiye içindeki teslimat adresine anlaşmalı kargo firması aracılığıyla gönderilir.",
+              "Teslimat, yasal 30 günlük süreyi aşmamak kaydıyla, siparişin onaylanmasından itibaren ürün sayfasında veya sipariş sürecinde belirtilen sürede yapılır. Alıcı, teslim sırasında pakette hasar görürse kargo görevlisine tutanak tutturmalıdır."
+            ]
+          },
+          {
+            "h": "Cayma hakkı",
+            "p": [
+              "Alıcı, ürünü teslim aldığı günden itibaren 14 gün içinde herhangi bir gerekçe göstermeden ve cezai şart ödemeden sözleşmeden cayma hakkına sahiptir.",
+              "Cayma hakkının kullanılması, istisnaları ve geri ödeme süreci İade ve Cayma Hakkı sayfasında ayrıntılı olarak açıklanmıştır."
+            ]
+          },
+          {
+            "h": "Satıcının ve alıcının yükümlülükleri",
+            "p": [
+              "Satıcı, ürünü siparişte belirtilen niteliklere uygun, sağlam ve eksiksiz olarak teslim etmekle yükümlüdür. Ürünün tedarik edilememesi halinde alıcı bilgilendirilir ve ödenen tutar 14 gün içinde iade edilir.",
+              "Alıcı, sipariş sırasında verdiği bilgilerin doğru ve güncel olduğunu kabul eder."
+            ]
+          },
+          {
+            "h": "Uyuşmazlıkların çözümü",
+            "p": [
+              "Bu sözleşmeden doğan uyuşmazlıklarda, Ticaret Bakanlığınca her yıl ilan edilen parasal sınırlar dahilinde alıcının veya satıcının yerleşim yerindeki Tüketici Hakem Heyetleri, bu sınırları aşan durumlarda Tüketici Mahkemeleri yetkilidir.",
+              "Alıcı, siparişi onaylamakla bu sözleşmenin tüm koşullarını okuduğunu ve kabul ettiğini beyan eder. Sözleşme, siparişin onaylandığı anda yürürlüğe girer."
+            ]
+          }
+        ]
+      },
+      "on-bilgilendirme": {
+        "title": "Ön bilgilendirme formu",
+        "description": "Sipariş vermeden önce satıcı, ürün, ödeme, teslimat ve cayma hakkı hakkında bilmeniz gerekenler.",
+        "sections": [
+          {
+            "h": "Satıcı bilgileri",
+            "p": [
+              "Unvan: [ŞİRKET UNVANI], Adres: [ADRES], MERSİS No: [MERSİS NO], Vergi Dairesi ve No: [VERGİ DAİRESİ VE NO], Telefon: [TELEFON], E-posta: [E-POSTA], KEP Adresi: [KEP ADRESİ]."
+            ]
+          },
+          {
+            "h": "Ürünün temel nitelikleri ve fiyatı",
+            "p": [
+              "Siparişinizdeki ürünlerin temel nitelikleri ürün sayfalarında, vergiler dahil toplam satış fiyatı ise sepet ve ödeme adımında gösterilir.",
+              "İlan edilen fiyatlar ve kampanyalar, güncellenene veya değiştirilene kadar geçerlidir."
+            ]
+          },
+          {
+            "h": "Ödeme ve teslimat",
+            "p": [
+              "Ödemeler iyzico güvenli ödeme altyapısı üzerinden kredi kartı veya banka kartı ile yapılır. Kargo ücreti, varsa, ödeme adımında ayrıca gösterilir.",
+              "Ürünler Türkiye içindeki teslimat adresinize kargo ile gönderilir. Teslimat süresi yasal 30 günlük süreyi aşamaz."
+            ]
+          },
+          {
+            "h": "Cayma hakkı",
+            "p": [
+              "Ürünü teslim aldığınız günden itibaren 14 gün içinde herhangi bir gerekçe göstermeden ve cezai şart ödemeden cayma hakkınızı kullanabilirsiniz.",
+              "Cayma bildiriminizi [E-POSTA] adresine veya hesabınızdaki sipariş sayfası üzerinden iletebilirsiniz. Bildirimin ulaşmasından itibaren 14 gün içinde ödemeniz, ödeme yaptığınız yönteme iade edilir."
+            ]
+          },
+          {
+            "h": "Cayma hakkının kullanılamayacağı durumlar",
+            "p": [
+              "Mesafeli Sözleşmeler Yönetmeliği uyarınca; çabuk bozulabilen veya son kullanma tarihi geçebilecek ürünler ile teslimden sonra ambalajı, bandı, mührü veya paketi açılmış olup sağlık ve hijyen açısından iadesi uygun olmayan ürünlerde cayma hakkı kullanılamaz.",
+              "Bu kapsama örneğin ambalajı açılmış bal, gıda takviyesi ve protein tozları, konserve gıdalar, evcil hayvan mamaları ve hijyen ürünleri girer."
+            ]
+          },
+          {
+            "h": "Şikâyet ve başvuru yolları",
+            "p": [
+              "Talep ve şikâyetlerinizi [TELEFON] numarasından veya [E-POSTA] adresinden bize iletebilirsiniz.",
+              "Ayrıca parasal sınırlar dahilinde Tüketici Hakem Heyetlerine, bu sınırları aşan durumlarda Tüketici Mahkemelerine başvurabilirsiniz."
+            ]
+          }
+        ]
+      },
+      "kvkk": {
+        "title": "KVKK aydınlatma metni",
+        "description": "Kişisel verilerinizin 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında nasıl işlendiğine ilişkin aydınlatma metni.",
+        "sections": [
+          {
+            "h": "Veri sorumlusu",
+            "p": [
+              "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca kişisel verileriniz, veri sorumlusu sıfatıyla [ŞİRKET UNVANI] ([ADRES]) tarafından aşağıda açıklanan kapsamda işlenmektedir."
+            ]
+          },
+          {
+            "h": "İşlenen kişisel veriler",
+            "p": [
+              "Kimlik bilgileri (ad, soyad), iletişim bilgileri (telefon, e-posta, teslimat ve fatura adresi), müşteri işlem bilgileri (sipariş, iade ve talep kayıtları), işlem güvenliği bilgileri (IP adresi, oturum kayıtları) ve fatura için gerekli olduğunda T.C. kimlik numarası veya vergi bilgileri.",
+              "Kart bilgileriniz tarafımızca işlenmez ve saklanmaz; ödeme işlemleri doğrudan iyzico tarafından gerçekleştirilir."
+            ]
+          },
+          {
+            "h": "İşleme amaçları",
+            "p": [
+              "Kişisel verileriniz; siparişlerinizin alınması, ödemenin tamamlanması, ürünlerin teslim edilmesi, faturalandırma, iade ve cayma süreçlerinin yürütülmesi, müşteri hizmetleri taleplerinin yanıtlanması, yasal yükümlülüklerin yerine getirilmesi ve işlem güvenliğinin sağlanması amaçlarıyla işlenir.",
+              "Açık rızanız olması halinde, kampanya ve duyurulardan haberdar edilmeniz amacıyla da işlenebilir."
+            ]
+          },
+          {
+            "h": "Hukuki sebepler ve toplama yöntemi",
+            "p": [
+              "Verileriniz internet sitemiz, e-posta ve telefon kanalları aracılığıyla elektronik ortamda toplanır.",
+              "İşleme faaliyetleri, KVKK'nın 5. maddesinde yer alan sözleşmenin kurulması veya ifası, hukuki yükümlülüğün yerine getirilmesi, bir hakkın tesisi, kullanılması veya korunması ve meşru menfaat hukuki sebeplerine, ticari elektronik ileti gönderimi için ise açık rızanıza dayanır."
+            ]
+          },
+          {
+            "h": "Kişisel verilerin aktarılması",
+            "p": [
+              "Verileriniz, yukarıdaki amaçlarla sınırlı olarak kargo firmalarına, ödeme kuruluşu iyzico'ya, e-Arşiv fatura hizmet sağlayıcısına, barındırma ve bilişim hizmeti aldığımız tedarikçilere ve talep halinde yetkili kamu kurum ve kuruluşlarına aktarılabilir.",
+              "Hizmet sağlayıcılarımızın sunucularının yurt dışında bulunması halinde aktarım, KVKK'nın 9. maddesindeki şartlara uygun olarak yapılır."
+            ]
+          },
+          {
+            "h": "Haklarınız",
+            "p": [
+              "KVKK'nın 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini isteme haklarına sahipsiniz.",
+              "Ayrıca bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz sonucu aleyhinize bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız halinde zararın giderilmesini talep etme haklarınız da bulunmaktadır."
+            ]
+          },
+          {
+            "h": "Başvuru",
+            "p": [
+              "Haklarınıza ilişkin taleplerinizi yazılı olarak [ADRES] adresine, [KEP ADRESİ] KEP adresine veya sistemimizde kayıtlı e-posta adresinizden [E-POSTA] adresine iletebilirsiniz.",
+              "Başvurunuz, niteliğine göre en geç 30 gün içinde ücretsiz olarak sonuçlandırılır."
+            ]
+          }
+        ]
+      },
+      "iade": {
+        "title": "İade ve cayma hakkı",
+        "description": "Lunamarket siparişlerinde 14 günlük cayma hakkı, iade süreci ve iade edilemeyen ürünler hakkında bilgiler.",
+        "sections": [
+          {
+            "h": "14 günlük cayma hakkı",
+            "p": [
+              "6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, ürünü teslim aldığınız günden itibaren 14 gün içinde herhangi bir gerekçe göstermeden ve cezai şart ödemeden cayma hakkınızı kullanabilirsiniz.",
+              "Birden fazla ürünün ayrı ayrı teslim edildiği siparişlerde süre, son ürünün teslim alındığı gün başlar."
+            ]
+          },
+          {
+            "h": "Cayma bildirimi nasıl yapılır",
+            "p": [
+              "Cayma talebinizi hesabınızdaki sipariş sayfasından ya da sipariş numaranızı belirterek [E-POSTA] adresine yazarak iletebilirsiniz.",
+              "Bildiriminizi 14 günlük süre dolmadan yapmanız yeterlidir. Talebiniz bize ulaştığında size iade gönderimiyle ilgili bilgileri ileteceğiz."
+            ]
+          },
+          {
+            "h": "Ürünün geri gönderilmesi",
+            "p": [
+              "Cayma bildiriminizden itibaren 10 gün içinde ürünü, faturası ve mümkünse orijinal ambalajıyla birlikte size bildirdiğimiz anlaşmalı kargo firması aracılığıyla göndermeniz gerekir. Bu durumda iade kargo ücreti tarafımızca karşılanır.",
+              "Ürünün olağan kullanımı dışında kullanılması nedeniyle oluşan değişiklik ve bozulmalardan alıcı sorumludur."
+            ]
+          },
+          {
+            "h": "Geri ödeme",
+            "p": [
+              "Cayma bildiriminizin bize ulaşmasından itibaren en geç 14 gün içinde, teslimat masrafları dahil tahsil edilen tüm tutar ödeme yaptığınız yönteme iade edilir.",
+              "Tutarın kart hesabınıza yansıma süresi bankanıza bağlı olarak değişebilir."
+            ]
+          },
+          {
+            "h": "İade edilemeyen ürünler",
+            "p": [
+              "Çabuk bozulabilen veya son kullanma tarihi geçebilecek ürünler ile teslimden sonra ambalajı, bandı, mührü veya paketi açılmış olup sağlık ve hijyen açısından iadesi uygun olmayan ürünlerde cayma hakkı kullanılamaz.",
+              "Örneğin ambalajı açılmış bal, protein tozu, konserve gıda, evcil hayvan maması, bebek bakım ürünleri ve deterjanlar bu kapsamdadır. Ambalajı açılmamış ürünlerde cayma hakkınızı kullanabilirsiniz."
+            ]
+          },
+          {
+            "h": "Hasarlı veya ayıplı ürün",
+            "p": [
+              "Kargo paketi hasarlı ulaştıysa lütfen teslim almadan önce kargo görevlisine hasar tespit tutanağı tutturun.",
+              "Ürün hasarlı, eksik veya ayıplı çıkarsa fotoğraflarıyla birlikte [E-POSTA] adresine yazmanız yeterlidir. Kanundan doğan seçimlik haklarınız çerçevesinde ürünü ücretsiz olarak değiştirir, onarır veya bedelini iade ederiz."
+            ]
+          }
+        ]
+      },
+      "gizlilik": {
+        "title": "Gizlilik politikası",
+        "description": "Lunamarket'in internet sitesini kullanırken bilgilerinizi nasıl topladığını, kullandığını ve koruduğunu açıklayan gizlilik politikası.",
+        "sections": [
+          {
+            "h": "Kapsam",
+            "p": [
+              "Bu politika, [ŞİRKET UNVANI] tarafından işletilen Lunamarket internet sitesini ziyaret ettiğinizde veya alışveriş yaptığınızda bilgilerinizin nasıl ele alındığını açıklar.",
+              "Kişisel verilerinizin işlenmesine ilişkin ayrıntılı bilgiye KVKK Aydınlatma Metni'nden ulaşabilirsiniz."
+            ]
+          },
+          {
+            "h": "Topladığımız bilgiler",
+            "p": [
+              "Sipariş verdiğinizde veya hesap oluşturduğunuzda ad, soyad, e-posta, telefon ve adres bilgilerinizi alırız. Üye olmadan misafir olarak da alışveriş yapabilirsiniz.",
+              "Sitenin güvenli ve doğru çalışması için IP adresi, tarayıcı türü ve oturum bilgileri gibi teknik veriler de kaydedilebilir."
+            ]
+          },
+          {
+            "h": "Bilgilerinizi nasıl kullanırız",
+            "p": [
+              "Bilgilerinizi siparişinizi hazırlamak ve teslim etmek, faturanızı düzenlemek, sorularınızı yanıtlamak, iade taleplerinizi yönetmek ve yasal yükümlülüklerimizi yerine getirmek için kullanırız.",
+              "Bilgilerinizi satmayız ve izniniz olmadan pazarlama amacıyla kullanmayız."
+            ]
+          },
+          {
+            "h": "Ödeme güvenliği",
+            "p": [
+              "Ödemeler, lisanslı ödeme kuruluşu iyzico'nun güvenli altyapısı üzerinden ve 3D Secure doğrulamasıyla alınır.",
+              "Kart bilgileriniz sunucularımıza ulaşmaz, tarafımızca görülmez ve saklanmaz."
+            ]
+          },
+          {
+            "h": "Bilgilerin paylaşılması",
+            "p": [
+              "Bilgilerinizi yalnızca hizmeti sunabilmek için gerekli olduğu ölçüde kargo firmaları, ödeme kuruluşu, e-fatura hizmet sağlayıcısı ve teknik altyapı tedarikçileriyle paylaşırız.",
+              "Yasal bir zorunluluk bulunduğunda yetkili kamu kurumlarıyla da paylaşım yapılabilir."
+            ]
+          },
+          {
+            "h": "Saklama ve güvenlik",
+            "p": [
+              "Bilgilerinizi, ilgili mevzuatta öngörülen süreler boyunca veya işleme amacının gerektirdiği süre kadar saklarız. Süre dolduğunda veriler silinir, yok edilir veya anonim hale getirilir.",
+              "Verilerinizi yetkisiz erişime karşı korumak için şifreli bağlantı (SSL) ve erişim kısıtlaması gibi teknik ve idari tedbirler uygularız."
+            ]
+          },
+          {
+            "h": "Değişiklikler ve iletişim",
+            "p": [
+              "Bu politikayı zaman zaman güncelleyebiliriz; güncel metin her zaman bu sayfada yer alır.",
+              "Sorularınız için [E-POSTA] adresinden veya [TELEFON] numarasından bize ulaşabilirsiniz."
+            ]
+          }
+        ]
+      },
+      "cerez": {
+        "title": "Çerez politikası",
+        "description": "Lunamarket'in yalnızca sitenin çalışması için zorunlu çerezleri nasıl kullandığını açıklayan çerez politikası.",
+        "sections": [
+          {
+            "h": "Çerez nedir",
+            "p": [
+              "Çerezler, bir internet sitesini ziyaret ettiğinizde tarayıcınıza kaydedilen küçük metin dosyalarıdır. Sitenin sizi oturum boyunca tanımasını ve doğru çalışmasını sağlarlar."
+            ]
+          },
+          {
+            "h": "Kullandığımız çerezler",
+            "p": [
+              "Lunamarket yalnızca sitenin çalışması için kesinlikle gerekli olan çerezleri kullanır. Bunlar, hesabınıza giriş yaptığınızda oturumunuzu güvenli şekilde sürdüren oturum çerezi ile seçtiğiniz dil tercihini hatırlayan dil çerezidir.",
+              "Bu çerezler sitenin temel işlevleri için zorunlu olduğundan, KVKK kapsamında açık rızanız aranmaksızın kullanılır."
+            ]
+          },
+          {
+            "h": "Yerel depolama",
+            "p": [
+              "Sepetinizdeki ürünler çerez yerine tarayıcınızın yerel depolama alanında (localStorage) tutulur. Bu bilgi yalnızca kendi cihazınızda saklanır ve sepetinizin sayfalar arasında korunmasını sağlar.",
+              "Tarayıcı verilerinizi temizlediğinizde sepetiniz de sıfırlanır."
+            ]
+          },
+          {
+            "h": "Reklam ve takip çerezleri",
+            "p": [
+              "Şu anda reklam, hedefleme veya üçüncü taraf takip çerezleri kullanmıyoruz.",
+              "İleride analiz veya pazarlama çerezleri kullanmaya başlarsak, bunları yalnızca açık rızanızı aldıktan sonra etkinleştirir ve bu politikayı güncelleriz."
+            ]
+          },
+          {
+            "h": "Çerezleri nasıl yönetebilirsiniz",
+            "p": [
+              "Tarayıcınızın ayarlarından çerezleri silebilir veya engelleyebilirsiniz. Ancak zorunlu çerezleri engellemeniz halinde giriş yapma ve dil tercihi gibi bazı işlevler düzgün çalışmayabilir.",
+              "Çerezlerle ilgili sorularınız için [E-POSTA] adresinden bize yazabilirsiniz."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "faq": {
+    "title": "Sıkça sorulan sorular",
+    "description": "Lunamarket'te sipariş, ödeme, kargo, iade ve fatura hakkında en çok merak edilen soruların yanıtları.",
+    "items": [
+      {
+        "q": "Siparişim ne zaman ulaşır, kargo ücreti ne kadar?",
+        "a": "Siparişleriniz genellikle 1–3 iş günü içinde kargoya verilir ve bulunduğunuz bölgeye göre birkaç iş günü içinde adresinize ulaşır. Türkiye'nin her yerine sabit bir kargo ücreti uygulanır ve ödeme adımında açıkça gösterilir; belirli bir tutarın üzerindeki siparişlerde kargo ücretsizdir."
+      },
+      {
+        "q": "Ödememi nasıl yapabilirim, kart bilgilerim güvende mi?",
+        "a": "Ödemelerinizi kredi kartı veya banka kartıyla, lisanslı ödeme kuruluşu iyzico'nun güvenli altyapısı üzerinden yaparsınız. Kart bilgileriniz bize ulaşmaz, tarafımızca görülmez ve saklanmaz."
+      },
+      {
+        "q": "3D Secure nedir?",
+        "a": "3D Secure, ödeme sırasında bankanızın telefonunuza gönderdiği tek kullanımlık şifreyle işlemi onaylamanızı sağlayan ek bir güvenlik adımıdır. Böylece kartınız sizin onayınız olmadan kullanılamaz."
+      },
+      {
+        "q": "Üye olmadan sipariş verebilir miyim?",
+        "a": "Evet, misafir olarak da sipariş verebilirsiniz. Hesap oluşturursanız siparişlerinizi tek yerden takip edebilir ve sonraki alışverişlerinizde bilgilerinizi yeniden girmek zorunda kalmazsınız."
+      },
+      {
+        "q": "Siparişimi nasıl takip edebilirim?",
+        "a": "Hesabınıza giriş yaparak Siparişlerim bölümünden siparişinizin durumunu ve kargo takip numarasını görebilirsiniz. Misafir siparişlerinde takip bilgisi e-posta adresinize gönderilir."
+      },
+      {
+        "q": "Ürünü iade edebilir miyim?",
+        "a": "Ürünü teslim aldığınız günden itibaren 14 gün içinde cayma hakkınızı kullanabilirsiniz. Ancak ambalajı açılmış gıda, takviye, evcil hayvan maması ve hijyen ürünleri sağlık ve hijyen nedeniyle iade edilemez. Ayrıntılar İade ve Cayma Hakkı sayfamızda yer alıyor."
+      },
+      {
+        "q": "Ürün hasarlı geldi, ne yapmalıyım?",
+        "a": "Paket hasarlıysa teslim almadan önce kargo görevlisine tutanak tutturun. Ürün hasarlı veya eksik çıktıysa fotoğraflarıyla birlikte bize yazın; ürünü ücretsiz olarak değiştirir ya da bedelini iade ederiz."
+      },
+      {
+        "q": "Faturam nasıl gönderiliyor?",
+        "a": "Her sipariş için e-Arşiv fatura düzenlenir ve e-posta adresinize gönderilir. Faturanıza hesabınızdaki sipariş detayından da ulaşabilirsiniz."
+      },
+      {
+        "q": "BB Token ile indirim alabilir miyim?",
+        "a": "BB Token ile indirim özelliği çok yakında hizmetinizde olacak. Kullanıma açıldığında sitemiz ve e-posta duyurularımız üzerinden bilgilendireceğiz."
+      },
+      {
+        "q": "Size nasıl ulaşabilirim?",
+        "a": "Hafta içi 09.00–18.00 saatleri arasında [TELEFON] numarasından veya her zaman [E-POSTA] adresinden bize ulaşabilirsiniz. İletişim sayfamızdaki formu da kullanabilirsiniz."
+      }
+    ]
+  },
+  "contact": {
+    "title": "İletişim",
+    "description": "Sorularınız, siparişleriniz ve önerileriniz için Lunamarket ile iletişime geçin.",
+    "lead": "Siparişiniz, ürünlerimiz ya da aklınıza takılan herhangi bir konu için bize yazmaktan çekinmeyin. Hafta içi 09.00–18.00 saatleri arasında size yardımcı olmaktan memnuniyet duyarız."
+  }
+}
