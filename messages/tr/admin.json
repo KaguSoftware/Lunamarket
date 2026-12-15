@@ -1,6 +1,7 @@
 {
   "title": "Lunamarket Yönetim",
   "nav": {
+    "language": "Dil",
     "label": "Yönetim menüsü",
     "home": "Ana sayfa",
     "products": "Ürünler",

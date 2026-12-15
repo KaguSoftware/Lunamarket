@@ -236,7 +236,7 @@ export function ProductEditor({
             <Button variant="secondary" size="lg" className="flex-1 sm:flex-none" onClick={() => (dirty ? setConfirm('discard') : router.push('/urunler'))}>
               {t('cancel')}
             </Button>
-            <Button size="lg" className="flex-1 sm:flex-none sm:min-w-36" loading={pending} onClick={save}>
+            <Button variant="confirm" size="lg" className="flex-1 sm:flex-none sm:min-w-36" loading={pending} onClick={save}>
               {t('save')}
             </Button>
           </div>

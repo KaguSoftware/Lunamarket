@@ -247,7 +247,7 @@ function EditDialog({ editing, onClose, onDone }: { editing: Editing; onClose: (
             <Button variant="secondary" size="lg" onClick={onClose}>
               {tc('cancel')}
             </Button>
-            <Button size="lg" loading={pending} onClick={submit}>
+            <Button variant="confirm" size="lg" loading={pending} onClick={submit}>
               {tc('save')}
             </Button>
           </>

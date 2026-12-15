@@ -23,6 +23,8 @@
   --color-action: #d9363c; /* Luna red: primary buttons only (white on it 4.6:1) */
   --color-action-hover: #c42f35;
   --color-action-ink: #b7262c; /* red text on light surfaces, e.g. discount */
+  --color-confirm: #08833c; /* save/confirm buttons: Luna red's weight in green (white on it 4.8:1) */
+  --color-confirm-hover: #097234;
   --color-success: #11793d;
   --color-success-soft: #dcf1e3;
   --color-warning: #8a5a00;

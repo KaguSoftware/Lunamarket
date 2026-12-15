@@ -2,11 +2,12 @@ import type { ComponentProps } from "react";
 import { cn } from "./cn";
 import { Spinner } from "./spinner";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "confirm" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "border-transparent bg-action text-white hover:bg-action-hover",
+  confirm: "border-transparent bg-confirm text-white hover:bg-confirm-hover", // save / confirm
   secondary: "border-line-strong bg-surface text-ink hover:border-ink",
   ghost: "border-transparent text-ink hover:bg-sunken",
   danger: "border-transparent bg-danger text-white hover:bg-danger-hover",

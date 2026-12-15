@@ -37,7 +37,7 @@ export function OrderControls({ id, number, status }: { id: string; number: stri
           data-action-bar
           className="max-lg:fixed max-lg:inset-x-0 max-lg:flex max-lg:justify-center max-lg:bottom-(--tabbar) max-lg:z-30 max-lg:border-t-[1.5px] max-lg:border-line max-lg:bg-surface max-lg:px-5 max-lg:py-3 max-lg:shadow-[0_-8px_24px_-16px_rgb(31_37_50/0.35)] print:hidden"
         >
-          <Button size="lg" className="h-16 w-full text-xl max-lg:max-w-xl" loading={pending} onClick={() => change(step[0])}>
+          <Button variant="confirm" size="lg" className="h-16 w-full text-xl max-lg:max-w-xl" loading={pending} onClick={() => change(step[0])}>
             <CheckIcon size={26} strokeWidth={2.5} />
             {t(step[1])}
           </Button>
