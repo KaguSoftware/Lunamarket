@@ -11,7 +11,16 @@
     "signOut": "Çıkış",
     "menu": "Menü",
     "close": "Kapat",
-    "newTab": "(yeni sekmede açılır)"
+    "newTab": "(yeni sekmede açılır)",
+    "short": {
+      "home": "Ana sayfa",
+      "products": "Ürünler",
+      "categories": "Kategori",
+      "orders": "Sipariş",
+      "settings": "Ayarlar"
+    },
+    "viewSiteShort": "Site",
+    "signOutHint": "Bu cihazdaki oturumu kapatır."
   },
   "toasts": {
     "region": "Bildirimler",

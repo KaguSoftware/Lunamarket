@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useRef, useState, useTransition } from 'react'
 import { deleteBrand, deleteCategory, reorderCategories, saveBrand, saveCategory } from '@/app/admin/(panel)/kategoriler/actions'
 import { ChevronDownIcon, ChevronUpIcon, DragHandleIcon, EditIcon, GridIcon, ImageIcon, InfoIcon, PlusIcon, TrashIcon, BoxIcon } from '@/components/icons'
-import { Button, cn, ConfirmDialog, Dialog, EmptyState, IconButton, Input, Tabs, toast, type UploadItem } from '@/components/ui'
+import { Button, buttonClass, cn, ConfirmDialog, Dialog, EmptyState, IconButton, Input, Tabs, toast, type UploadItem } from '@/components/ui'
 import type { Localized } from '@/lib/types'
 import { Photos } from './photos'
 
@@ -67,7 +67,7 @@ export function CatalogManager({ categories, brands }: { categories: CategoryRow
                 {order.length === 0 ? (
                   <EmptyState icon={<GridIcon />} title={t('emptyTitle')} description={t('emptyText')} />
                 ) : (
-                  <ol className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                  <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                     {order.map((c, i) => (
                       <li
                         key={c.id}
@@ -93,7 +93,7 @@ export function CatalogManager({ categories, brands }: { categories: CategoryRow
                         <div className="relative grid aspect-[16/9] cursor-grab place-items-center bg-sunken text-muted active:cursor-grabbing">
                           {c.image_url ? (
                             // eslint-disable-next-line @next/next/no-img-element -- local, uploaded and data-URL images alike
-                            <img src={c.image_url} alt="" draggable={false} className="size-full object-cover" />
+                            <img src={c.image_url} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
                           ) : (
                             <ImageIcon size={40} strokeWidth={1.5} />
                           )}
@@ -138,8 +138,14 @@ export function CatalogManager({ categories, brands }: { categories: CategoryRow
                 ) : (
                   <ul className="grid gap-3">
                     {brands.map((b) => (
-                      <li key={b.id} className="flex items-center gap-4 rounded-xl border-[1.5px] border-line bg-surface p-3 pe-4 shadow-sm">
-                        <span className="grid h-16 w-24 shrink-0 place-items-center overflow-hidden rounded-md border border-line bg-white p-1.5 text-muted">
+                      <li key={b.id}>
+                        {/* The whole row opens the editor: a big target on phones, where the label shrinks to the pencil. */}
+                        <button
+                          type="button"
+                          onClick={() => setEditing({ kind: 'brand', item: b })}
+                          className="flex w-full items-center gap-3 rounded-xl border-[1.5px] border-line bg-surface p-3 pe-4 text-start shadow-sm transition-[border-color,scale] hover:border-brand active:scale-[0.99] sm:gap-4"
+                        >
+                        <span className="grid h-14 w-20 shrink-0 sm:h-16 sm:w-24 place-items-center overflow-hidden rounded-md border border-line bg-white p-1.5 text-muted">
                           {b.logo_url ? (
                             // eslint-disable-next-line @next/next/no-img-element -- local, uploaded and data-URL images alike
                             <img src={b.logo_url} alt="" className="max-h-full max-w-full object-contain" />
@@ -151,10 +157,11 @@ export function CatalogManager({ categories, brands }: { categories: CategoryRow
                           <span className="truncate text-xl font-bold">{b.name}</span>
                           <span className="text-muted">{t('productCount', { count: b.count })}</span>
                         </span>
-                        <Button variant="secondary" onClick={() => setEditing({ kind: 'brand', item: b })}>
+                        <span className={buttonClass({ variant: 'secondary', className: 'max-sm:w-12 max-sm:px-0' })}>
                           <EditIcon />
-                          {tc('edit')}
-                        </Button>
+                          <span className="max-sm:sr-only">{tc('edit')}</span>
+                        </span>
+                        </button>
                       </li>
                     ))}
                   </ul>
@@ -234,7 +241,7 @@ function EditDialog({ editing, onClose, onDone }: { editing: Editing; onClose: (
         onClose={onClose}
         title={item ? `${title}: ${itemName}` : title}
         closeLabel={tc('close')}
-        className="w-[min(100%-2rem,40rem)]"
+        className="w-[min(100%-2rem,40rem)] max-sm:mb-0 max-sm:max-h-[calc(100dvh-1rem)] max-sm:w-full max-sm:rounded-b-none max-sm:pb-[env(safe-area-inset-bottom,0px)] max-sm:[&_footer>*]:flex-1"
         footer={
           <>
             <Button variant="secondary" size="lg" onClick={onClose}>

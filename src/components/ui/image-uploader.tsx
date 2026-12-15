@@ -104,7 +104,7 @@ export function ImageUploader({ value, onChange, labels, accept = "image/*", max
     >
       {label ? <span id={`${id}-label`} className="text-sm font-bold text-ink">{label}</span> : null}
       {hint ? <p id={`${id}-hint`} className="text-sm text-muted">{hint}</p> : null}
-      <ol className="grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-3">
+      <ol className="grid grid-cols-[repeat(auto-fill,minmax(min(9rem,100%),1fr))] gap-3">
         {value.map((item, i) => (
           <li
             key={item.id}

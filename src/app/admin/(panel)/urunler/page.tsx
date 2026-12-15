@@ -81,7 +81,7 @@ export default async function ProductsPage({ searchParams }: PageProps<'/admin/u
               <li key={p.id}>
                 <Link
                   href={`/urunler/${p.id}`}
-                  className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-2 rounded-xl border-[1.5px] border-line bg-surface p-3 pe-5 no-underline shadow-sm transition-colors hover:border-brand sm:grid-cols-[5rem_minmax(0,1fr)_auto_auto_auto] sm:gap-x-6"
+                  className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-2 rounded-xl border-[1.5px] border-line bg-surface p-3 pe-5 no-underline shadow-sm transition-[border-color,scale] hover:border-brand active:scale-[0.99] sm:grid-cols-[5rem_minmax(0,1fr)_auto_auto_auto] sm:gap-x-6"
                 >
                   <span className="row-span-2 grid aspect-square place-items-center overflow-hidden rounded-md bg-sunken text-muted sm:row-span-1">
                     {cover ? (

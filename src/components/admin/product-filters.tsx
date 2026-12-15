@@ -21,7 +21,7 @@ export function ProductFilters({ q, category, categories }: { q: string; categor
         e.preventDefault()
         go(text, category)
       }}
-      className="grid items-end gap-3 md:grid-cols-[minmax(0,1fr)_16rem_auto]"
+      className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 md:grid-cols-[minmax(0,1fr)_16rem_auto]"
     >
       <Input
         label={t('search')}
@@ -30,13 +30,17 @@ export function ProductFilters({ q, category, categories }: { q: string; categor
         onChange={(e) => setText(e.target.value)}
         placeholder={t('searchPlaceholder')}
         prefix={<SearchIcon />}
+        enterKeyHint="search"
       />
+      {/* Phones: search and its button share a row, the category picker sits below. */}
+      <div className="col-span-2 row-start-2 grid md:col-span-1 md:row-start-auto">
       <Select
         label={t('category')}
         options={[{ value: '', label: t('allCategories') }, ...categories]}
         value={category}
         onValueChange={(v) => go(text, v)}
       />
+      </div>
       <Button type="submit" variant="secondary">
         {t('searchButton')}
       </Button>

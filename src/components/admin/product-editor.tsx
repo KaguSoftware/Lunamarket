@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, useTransition, type ReactNode } from 'react'
 import { deleteProduct, saveProduct, type ProductForm } from '@/app/admin/(panel)/urunler/actions'
-import { CheckIcon, ChevronRightIcon, ImageIcon, TrashIcon } from '@/components/icons'
+import { CheckIcon, ChevronDownIcon, ChevronRightIcon, EyeIcon, ImageIcon, TrashIcon } from '@/components/icons'
 import {
   Badge,
   Button,
@@ -77,6 +77,7 @@ export function ProductEditor({
   const [writtenDraft, setWrittenDraft] = useState('')
   const [confirm, setConfirm] = useState<null | 'delete' | 'discard' | { leave: string }>(null)
   const [pending, startTransition] = useTransition()
+  const [previewOpen, setPreviewOpen] = useState(false)
 
   const current: Draft = { ...form, images: photos.filter((p) => !p.file).map((p) => p.url) }
   const currentJson = JSON.stringify(current)
@@ -208,10 +209,12 @@ export function ProductEditor({
   const brandName = brands.find((b) => b.value === form.brandId)?.label
 
   return (
-    <div className="pb-16">
+    <div className="pb-24 sm:pb-16">
       {/* The bar that always says what is being edited. */}
-      <div className="sticky top-0 z-20 border-b-[1.5px] border-brand/15 bg-brand-soft/95 backdrop-blur-md print:hidden">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-3 sm:px-8">
+      {/* Phones: the bar stays slim (name + draft state) and its buttons pin to the bottom, above the tab bar,
+          within thumb reach. No backdrop-filter below sm: it would trap the fixed buttons inside the bar. */}
+      <div className="sticky top-0 z-20 border-b-[1.5px] border-brand/15 bg-brand-soft sm:bg-brand-soft/95 sm:backdrop-blur-md print:hidden">
+        <div className="mx-auto flex max-w-6xl items-center gap-x-6 gap-y-3 px-5 py-2.5 sm:flex-wrap sm:px-8 sm:py-3">
           <div className="grid min-w-0 flex-1 gap-0.5">
             <nav aria-label="breadcrumb" className="flex min-w-0 items-center gap-1 text-sm font-bold text-brand">
               <Link href="/urunler" className="no-underline hover:underline">
@@ -220,13 +223,16 @@ export function ProductEditor({
               <ChevronRightIcon size={16} className="shrink-0" />
               <span className="truncate text-ink" aria-current="page">{title}</span>
             </nav>
-            <p className="truncate font-display text-2xl font-bold">
+            <p className="truncate font-display text-xl font-bold sm:text-2xl">
               <span className="font-normal text-muted">{t('editing')} </span>
               {title}
             </p>
           </div>
           <SaveState state={!dirty ? 'idle' : writtenDraft === currentJson ? 'saved' : 'saving'} labels={{ saving: t('saving'), saved: t('draftSaved') }} />
-          <div className="flex w-full gap-3 sm:w-auto">
+          <div
+            data-action-bar
+            className="fixed inset-x-0 bottom-(--tabbar) z-30 flex gap-3 border-t-[1.5px] border-line bg-surface px-5 py-3 shadow-[0_-8px_24px_-16px_rgb(31_37_50/0.35)] sm:static sm:w-auto sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none"
+          >
             <Button variant="secondary" size="lg" className="flex-1 sm:flex-none" onClick={() => (dirty ? setConfirm('discard') : router.push('/urunler'))}>
               {t('cancel')}
             </Button>
@@ -237,8 +243,8 @@ export function ProductEditor({
         </div>
       </div>
 
-      <main className="mx-auto grid max-w-6xl gap-8 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="grid content-start gap-5">
+      <main className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="grid grid-cols-1 content-start gap-5">
           <Step n={1} title={t('step1')} done={photos.length > 0} doneLabel={t('stepDone')}>
             <Photos value={photos} onChange={setPhotos} folder="products" hint={t('step1Hint')} />
           </Step>
@@ -289,9 +295,6 @@ export function ProductEditor({
 
           <Step n={5} title={t('step5')}>
             <Switch label={t('visible')} hint={t('visibleHint')} checked={form.active} onChange={(e) => set('active', e.target.checked)} className="text-lg" />
-            <Button size="lg" className="w-full sm:w-fit sm:min-w-48" loading={pending} onClick={save}>
-              {t('save')}
-            </Button>
           </Step>
 
           {product ? (
@@ -302,8 +305,23 @@ export function ProductEditor({
           ) : null}
         </div>
 
+        {/* Below lg the preview sits after the steps, folded, so it never pushes or covers a field. */}
         <aside className="grid content-start gap-3 lg:sticky lg:top-32 lg:self-start">
-          <span className="font-bold text-muted">{t('preview')}</span>
+          <span className="font-bold text-muted max-lg:hidden">{t('preview')}</span>
+          <button
+            type="button"
+            aria-expanded={previewOpen}
+            aria-controls="product-preview"
+            onClick={() => setPreviewOpen((o) => !o)}
+            className="flex min-h-14 items-center justify-between gap-3 rounded-xl border-[1.5px] border-line bg-surface px-5 text-start text-lg font-bold shadow-sm transition-colors active:bg-sunken lg:hidden"
+          >
+            <span className="flex items-center gap-3">
+              <EyeIcon className="shrink-0 text-brand" />
+              {t('preview')}
+            </span>
+            <ChevronDownIcon className={cn('shrink-0 text-muted transition-transform', previewOpen && 'rotate-180')} />
+          </button>
+          <div id="product-preview" className={cn('w-full max-w-80 justify-self-center lg:block lg:max-w-none', previewOpen ? 'block' : 'hidden')}>
           <PreviewCard
             name={form.nameTr.trim() || t('previewName')}
             placeholder={!form.nameTr.trim()}
@@ -315,6 +333,7 @@ export function ProductEditor({
             soldOut={form.stock === 0 ? t('previewSoldOut') : undefined}
             hidden={form.active ? undefined : t('previewHidden')}
           />
+          </div>
         </aside>
       </main>
 
@@ -363,18 +382,18 @@ export function ProductEditor({
 }
 
 function SaveState({ state, labels }: { state: 'idle' | 'saving' | 'saved'; labels: { saving: string; saved: string } }) {
-  // The slot keeps its width so the buttons never shift when the text changes.
+  // The slot keeps its width so the buttons never shift when the text changes. Below lg only the icon shows, leaving room for the name.
   return (
-    <p role="status" className="flex min-h-12 min-w-52 items-center gap-2 font-bold">
+    <p role="status" className="flex min-h-12 shrink-0 items-center gap-2 font-bold lg:min-w-52">
       {state === 'saving' ? (
         <span className="flex items-center gap-2 text-muted">
           <Spinner />
-          {labels.saving}
+          <span className="max-lg:sr-only">{labels.saving}</span>
         </span>
       ) : state === 'saved' ? (
         <span className="flex items-center gap-2 text-success">
           <CheckIcon strokeWidth={2.5} />
-          {labels.saved}
+          <span className="max-lg:sr-only">{labels.saved}</span>
         </span>
       ) : null}
     </p>

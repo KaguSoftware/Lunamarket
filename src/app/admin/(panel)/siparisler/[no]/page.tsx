@@ -39,7 +39,7 @@ export default async function OrderPage({ params }: PageProps<'/admin/siparisler
   return (
     <>
       <AdminPage
-        className="print:hidden"
+        className="print:hidden max-lg:has-[[data-action-bar]]:pb-32"
         crumb={{ href: '/siparisler', label: t('back') }}
         title={
           <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -56,18 +56,18 @@ export default async function OrderPage({ params }: PageProps<'/admin/siparisler
           <div className="grid gap-6">
             <Panel title={t('nextStep')}>
               {stepIndex >= 0 ? (
-                <ol aria-label={t('steps')} className="grid grid-cols-4 gap-2">
+                <ol aria-label={t('steps')} className="grid gap-2 sm:grid-cols-4">
                   {STEPS.map((s, i) => (
-                    <li key={s} aria-current={i === stepIndex ? 'step' : undefined} className="grid justify-items-center gap-2 text-center">
+                    <li key={s} aria-current={i === stepIndex ? 'step' : undefined} className="flex items-center gap-3 sm:grid sm:justify-items-center sm:gap-2 sm:text-center">
                       <span
                         className={cn(
-                          'grid size-10 place-items-center rounded-full border-2 font-bold',
+                          'grid size-10 shrink-0 place-items-center rounded-full border-2 font-bold',
                           i < stepIndex ? 'border-success bg-success text-white' : i === stepIndex ? 'border-brand bg-brand text-white' : 'border-line-strong text-muted',
                         )}
                       >
                         {i < stepIndex ? <CheckIcon size={22} strokeWidth={3} /> : i + 1}
                       </span>
-                      <span className={cn('text-sm font-bold leading-tight', i === stepIndex ? 'text-brand' : 'text-muted')}>{t(`status.${s}`)}</span>
+                      <span className={cn('font-bold leading-tight max-sm:text-lg sm:text-sm', i === stepIndex ? 'text-brand' : 'text-muted')}>{t(`status.${s}`)}</span>
                     </li>
                   ))}
                 </ol>
@@ -84,19 +84,19 @@ export default async function OrderPage({ params }: PageProps<'/admin/siparisler
             <Panel title={`${t('products')} (${t('items', { count: order.items.reduce((s, i) => s + i.qty, 0) })})`}>
               <ul className="grid divide-y divide-line">
                 {order.items.map((item, i) => (
-                  <li key={i} className="flex items-center gap-4 py-3 first:pt-0 last:pb-0">
-                    <span className="grid size-18 shrink-0 place-items-center overflow-hidden rounded-md bg-sunken text-muted">
+                  <li key={i} className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[4.5rem_minmax(0,1fr)_auto]">
+                    <span className="row-span-2 grid aspect-square w-full shrink-0 place-items-center overflow-hidden rounded-md bg-sunken text-muted">
                       {item.image_url ? (
                         <Image src={item.image_url} alt="" width={72} height={72} className="size-full object-cover" unoptimized={!item.image_url.startsWith('http')} />
                       ) : (
                         <ImageIcon />
                       )}
                     </span>
-                    <span className="grid min-w-0 flex-1 gap-0.5">
-                      <span className="text-lg font-bold">{item.name}</span>
+                    <span className="grid min-w-0 gap-0.5 self-end sm:row-span-2 sm:self-center">
+                      <span className="text-lg leading-snug font-bold [overflow-wrap:anywhere]">{item.name}</span>
                       <span className="tabular text-muted">{t('qtyPrice', { qty: item.qty, price: tl(item.price_kurus) })}</span>
                     </span>
-                    <span className="price text-xl font-bold">{tl(item.price_kurus * item.qty)}</span>
+                    <span className="price self-start text-xl font-bold sm:row-span-2 sm:self-center">{tl(item.price_kurus * item.qty)}</span>
                   </li>
                 ))}
               </ul>
@@ -136,7 +136,7 @@ export default async function OrderPage({ params }: PageProps<'/admin/siparisler
             <tbody>
               {order.items.map((item, i) => (
                 <tr key={i} className="border-b border-black/30">
-                  <td className="py-2 pe-4 text-[15pt] font-bold tabular">{item.qty} ×</td>
+                  <td className="py-2 pe-4 text-[15pt] font-bold whitespace-nowrap tabular">{item.qty} ×</td>
                   <td className="w-full py-2">{item.name}</td>
                   <td className="py-2 ps-4 text-end">☐</td>
                 </tr>
@@ -161,13 +161,12 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
 
 function Contact({ icon, label, value, href, copy }: { icon: ReactNode; label: string; value: string; href: string; copy: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    // Tap the value to call or write; the copy button sits under it, so a long e-mail never squeezes either.
+    <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3">
+      <span className="col-start-2 text-sm font-bold text-muted">{label}</span>
       <span className="text-brand">{icon}</span>
-      <span className="grid min-w-0 flex-1 gap-0.5">
-        <span className="text-sm font-bold text-muted">{label}</span>
-        <a href={href} className="text-lg font-bold break-all text-ink select-all">{value}</a>
-      </span>
-      {copy}
+      <a href={href} className="flex min-h-12 items-center text-lg font-bold text-brand underline decoration-brand/30 [overflow-wrap:anywhere] active:opacity-70">{value}</a>
+      <span className="col-start-2">{copy}</span>
     </div>
   )
 }

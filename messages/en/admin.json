@@ -11,7 +11,16 @@
     "signOut": "Sign out",
     "menu": "Menu",
     "close": "Close",
-    "newTab": "(opens in a new tab)"
+    "newTab": "(opens in a new tab)",
+    "short": {
+      "home": "Home",
+      "products": "Products",
+      "categories": "Category",
+      "orders": "Orders",
+      "settings": "Settings"
+    },
+    "viewSiteShort": "Shop",
+    "signOutHint": "Signs you out on this device."
   },
   "toasts": {
     "region": "Notifications",

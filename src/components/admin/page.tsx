@@ -19,7 +19,7 @@ export function AdminPage({
   className?: string
 }) {
   return (
-    <main className={cn('mx-auto grid w-full max-w-6xl content-start gap-8 px-5 py-8 sm:px-8 lg:py-10', className)}>
+    <main className={cn('mx-auto grid w-full max-w-6xl grid-cols-1 content-start gap-8 px-5 py-8 sm:px-8 lg:py-10', className)}>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="grid gap-1">
           {crumb ? (

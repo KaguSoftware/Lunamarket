@@ -40,7 +40,8 @@ toast.dismiss = (id: number) => {
 
 export type ToastLabels = { /** Landmark name, e.g. "Bildirimler". */ region: string; /** × button, e.g. "Kapat". */ dismiss: string };
 
-/** Mount once near the root. Renders children plus the toast stack (bottom centre on phones, bottom end on desktop). */
+/** Mount once near the root. Renders children plus the toast stack (bottom centre on phones, bottom end on desktop).
+ * An ancestor can set --toast-offset (bottom padding) to lift the stack above a bottom bar. */
 export function ToastProvider({ labels, children }: { labels: ToastLabels; children?: ReactNode }) {
   const items = useSyncExternalStore(subscribe, snapshot, () => serverSnapshot);
   return (
@@ -49,7 +50,7 @@ export function ToastProvider({ labels, children }: { labels: ToastLabels; child
       <section
         aria-label={labels.region}
         aria-live="polite"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 grid justify-items-center gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:justify-items-end"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 grid justify-items-center gap-2 p-4 pb-[var(--toast-offset,max(1rem,env(safe-area-inset-bottom)))] sm:justify-items-end"
       >
         {items.map((t) => (
           <ToastCard key={t.id} toast={t} dismissLabel={labels.dismiss} />

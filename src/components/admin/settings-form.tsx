@@ -77,7 +77,7 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         </div>
       </Section>
 
-      <div className="sticky bottom-0 z-10 -mx-5 border-t-[1.5px] border-line bg-bg/95 px-5 py-4 backdrop-blur-md sm:mx-0 sm:rounded-xl sm:border-[1.5px] sm:px-6">
+      <div data-action-bar className="sticky bottom-[var(--tabbar,0px)] z-10 -mx-5 border-t-[1.5px] border-line bg-bg/95 px-5 py-4 backdrop-blur-md sm:mx-0 sm:rounded-xl sm:border-[1.5px] sm:px-6">
         <Button size="lg" className="w-full sm:w-fit sm:min-w-56" loading={pending} onClick={save}>
           {t('save')}
         </Button>

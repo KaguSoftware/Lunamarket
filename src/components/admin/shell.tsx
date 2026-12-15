@@ -3,10 +3,10 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { signOut } from '@/app/admin/giris/actions'
-import { BoxIcon, GlobeIcon, GridIcon, HomeIcon, LogoutIcon, MenuIcon, ReceiptIcon, SettingsIcon } from '@/components/icons'
-import { cn, Drawer, IconButton } from '@/components/ui'
+import { BoxIcon, GlobeIcon, GridIcon, HomeIcon, LogoutIcon, ReceiptIcon, SettingsIcon } from '@/components/icons'
+import { buttonClass, cn } from '@/components/ui'
 import { useShopOrigin } from './shop-url'
 
 const items = [
@@ -23,7 +23,7 @@ export function Wordmark({ className }: { className?: string }) {
 
 const row = 'flex min-h-14 items-center gap-3.5 rounded-lg px-4 text-lg font-bold no-underline transition-colors'
 
-function Nav({ onNavigate }: { onNavigate?: () => void }) {
+function Nav() {
   const t = useTranslations('admin.nav')
   const path = usePathname().replace(/^\/admin(?=\/|$)/, '') || '/'
   const shop = useShopOrigin()
@@ -37,7 +37,6 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
               <li key={key}>
                 <Link
                   href={href}
-                  onClick={onNavigate}
                   aria-current={active ? 'page' : undefined}
                   className={cn(row, active ? 'bg-brand text-white' : 'text-ink hover:bg-sunken')}
                 >
@@ -66,32 +65,70 @@ function Nav({ onNavigate }: { onNavigate?: () => void }) {
   )
 }
 
-/** Sidebar on desktop; a top bar with a menu drawer on phones and tablets. */
+/**
+ * Sidebar on desktop. On phones and tablets: a slim top bar (name + shop link) and a bottom tab bar with the
+ * same five places, always one tap away and within thumb reach. Sign out lives on the Settings page there.
+ * The tab bar's height is --tabbar (set in AdminRoot) so sticky action bars and toasts can sit above it.
+ */
 export function AdminShell({ children }: { children: ReactNode }) {
   const t = useTranslations('admin.nav')
-  const [open, setOpen] = useState(false)
+  const shop = useShopOrigin()
   return (
-    <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <div className="pb-(--tabbar) lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] print:pb-0">
       <aside className="sticky top-0 hidden h-dvh flex-col gap-8 overflow-y-auto border-e-[1.5px] border-line bg-surface px-4 py-6 lg:flex print:hidden">
         <Link href="/" className="px-4 no-underline">
           <Wordmark />
         </Link>
         <Nav />
       </aside>
-      <header className="flex h-18 items-center justify-between gap-3 border-b-[1.5px] border-line bg-surface ps-5 pe-3 lg:hidden print:hidden">
+      <header className="flex min-h-16 items-center justify-between gap-3 border-b-[1.5px] border-line bg-surface ps-5 pe-3 pt-[env(safe-area-inset-top,0px)] lg:hidden print:hidden">
         <Link href="/" className="no-underline">
-          <Wordmark />
+          <Wordmark className="text-xl" />
         </Link>
-        <IconButton aria-label={t('menu')} aria-expanded={open} size="lg" variant="secondary" onClick={() => setOpen(true)}>
-          <MenuIcon size={28} />
-        </IconButton>
+        <a href={shop || '/'} target="_blank" rel="noopener" className={buttonClass({ variant: 'ghost', size: 'md', className: 'text-brand' })}>
+          <GlobeIcon />
+          <span className="sm:hidden">{t('viewSiteShort')}</span>
+          <span className="max-sm:hidden">{t('viewSite')}</span>
+          <span className="sr-only">{t('newTab')}</span>
+        </a>
       </header>
-      <Drawer side="start" open={open} onClose={() => setOpen(false)} title={<Wordmark />} closeLabel={t('close')}>
-        <div className="flex min-h-full flex-col">
-          <Nav onNavigate={() => setOpen(false)} />
-        </div>
-      </Drawer>
+      <TabBar />
       <div className="min-w-0">{children}</div>
     </div>
+  )
+}
+
+function TabBar() {
+  const t = useTranslations('admin.nav')
+  const path = usePathname().replace(/^\/admin(?=\/|$)/, '') || '/'
+  return (
+    <nav
+      aria-label={t('label')}
+      data-tabbar
+      className="fixed inset-x-0 bottom-0 z-40 border-t-[1.5px] border-line bg-surface/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-md lg:hidden print:hidden"
+    >
+      <ul className="mx-auto grid h-18 max-w-xl grid-cols-5">
+        {items.map(({ href, key, Icon }) => {
+          const active = href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`)
+          return (
+            <li key={key} className="grid">
+              <Link
+                href={href}
+                aria-current={active ? 'page' : undefined}
+                className={cn(
+                  'group grid select-none content-center justify-items-center gap-1 px-0.5 text-xs leading-none font-bold no-underline transition-colors active:bg-sunken',
+                  active ? 'text-brand' : 'text-muted',
+                )}
+              >
+                <span className={cn('grid h-8 w-14 place-items-center rounded-full transition-colors', active && 'bg-brand-soft')}>
+                  <Icon size={24} strokeWidth={active ? 2.25 : 2} />
+                </span>
+                <span className="max-w-full truncate">{t(`short.${key}`)}</span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
   )
 }

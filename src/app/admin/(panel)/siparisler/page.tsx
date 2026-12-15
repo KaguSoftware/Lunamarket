@@ -31,7 +31,11 @@ export default async function OrdersPage({ searchParams }: PageProps<'/admin/sip
 
   return (
     <AdminPage title={t('title')}>
-      <nav aria-label={t('filters')} className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:px-0">
+      {/* Phones: one swipeable row; the fade at the far edge says there's more. The extra end padding lets the last chip clear it. */}
+      <nav
+        aria-label={t('filters')}
+        className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto overscroll-x-contain px-5 pe-14 [mask-image:linear-gradient(to_right,#000_calc(100%-3.5rem),transparent)] rtl:[mask-image:linear-gradient(to_left,#000_calc(100%-3.5rem),transparent)] sm:mx-0 sm:flex-wrap sm:px-0 sm:[mask-image:none]"
+      >
         {chips.map(([k, label, count]) => (
           <Link
             key={k}
@@ -59,7 +63,7 @@ export default async function OrdersPage({ searchParams }: PageProps<'/admin/sip
                 <Link
                   href={`/siparisler/${o.number}`}
                   className={cn(
-                    'grid gap-x-6 gap-y-2 rounded-xl border-[1.5px] bg-surface p-4 no-underline shadow-sm transition-colors hover:border-brand sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:p-5',
+                    'grid gap-x-6 gap-y-2 rounded-xl border-[1.5px] bg-surface p-4 no-underline shadow-sm transition-[border-color,scale] hover:border-brand active:scale-[0.99] sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:p-5',
                     state === 'needsAction' ? 'border-danger' : 'border-line',
                   )}
                 >

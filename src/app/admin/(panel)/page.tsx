@@ -14,7 +14,7 @@ export default async function AdminHomePage() {
   const greeting = hour < 12 ? t('morning') : hour < 18 ? t('day') : t('evening')
 
   return (
-    <main className="mx-auto grid w-full max-w-6xl content-start gap-10 px-5 py-8 sm:px-8 lg:py-12">
+    <main className="mx-auto grid w-full max-w-6xl grid-cols-1 content-start gap-10 px-5 py-8 sm:px-8 lg:py-12">
       <header className="grid gap-2">
         <h1 className="text-5xl">{greeting}</h1>
         <p className="text-xl text-muted">{t('intro')}</p>
