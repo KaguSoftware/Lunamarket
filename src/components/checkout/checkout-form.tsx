@@ -358,9 +358,9 @@ function Summary({ quote, money, removed }: { quote: Quote | null | undefined; m
   const t = useTranslations('checkout')
   const [open, setOpen] = useState(false)
   const count = quote?.lines.reduce((s, l) => s + l.qty, 0) ?? 0
-  // Phones: a collapsed "Sipariş özeti ₺…" bar above the form (order-first). lg+: always open, sticky beside it.
+  // Phones: a collapsed "Sipariş özeti ₺…" bar pinned under the header, in place of the search bar (order-first). lg+: always open, sticky beside it.
   return (
-    <aside aria-labelledby="summary-title" aria-busy={quote === undefined} className="grid gap-4 rounded-xl bg-surface p-4 shadow-card max-lg:order-first sm:p-6 lg:sticky lg:top-6 lg:p-6">
+    <aside aria-labelledby="summary-title" aria-busy={quote === undefined} className="grid gap-4 rounded-xl bg-surface p-4 shadow-card max-lg:order-first max-lg:sticky max-lg:top-[calc(4.5rem+0.5rem)] max-lg:z-20 max-lg:shadow-pop sm:p-6 lg:sticky lg:top-6 lg:p-6">
       <h2 id="summary-title" className="text-xl max-lg:hidden lg:flex lg:items-baseline lg:justify-between lg:gap-2">
         {t('summary.title')}
         {quote ? <span className="text-sm font-normal text-muted">{t('summary.items', { count })}</span> : null}
@@ -377,7 +377,7 @@ function Summary({ quote, money, removed }: { quote: Quote | null | undefined; m
         {quote ? <span className="text-price-sm tabular-nums">{money(quote.total)}</span> : null}
         <ChevronDownIcon className={cn('shrink-0 text-muted transition-transform', (open || removed) && 'rotate-180')} />
       </button>
-      <div id="summary-body" className={cn('grid gap-4 max-lg:border-t max-lg:border-line max-lg:pt-4', !open && !removed && 'max-lg:hidden')}>
+      <div id="summary-body" className={cn('grid gap-4 max-lg:max-h-[calc(100dvh-14rem)] max-lg:overflow-y-auto max-lg:overscroll-contain max-lg:border-t max-lg:border-line max-lg:pt-4', !open && !removed && 'max-lg:hidden')}>
       {removed ? <p className="rounded-md bg-warning-soft px-3 py-2 text-sm text-warning">{t('summary.removed')}</p> : null}
       {quote ? (
         <>
