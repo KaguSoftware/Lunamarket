@@ -1,26 +1,273 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Lunamarke design tokens. Light mode only: there is no dark theme.
+ * Every size is in rem, so the root font size sets the whole scale:
+ * the shop runs at 17px (106.25%) and the admin at 18px (html[data-surface="admin"]).
+ * Default Tailwind colours, radii and shadows are reset so only these tokens exist.
+ */
+@theme static {
+  /* Colour. Ratios are WCAG contrast against bg/surface. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-bg: #f7f3ea; /* eggshell page */
+  --color-surface: #fffdf8; /* cards, inputs, sheets */
+  --color-sunken: #efe9dc; /* wells, alternate bands, image placeholders */
+  --color-ink: #1f2532; /* body text, 13.9:1 */
+  --color-muted: #5b6270; /* secondary text, 5.5:1 */
+  --color-line: #e2dccd; /* decorative dividers only */
+  --color-line-strong: #8a8272; /* control borders, 3.4:1 (non-text AA) */
+  --color-brand: #23408e; /* navy, links, selected, focus ring */
+  --color-brand-hover: #1b3372;
+  --color-brand-soft: #e9edf8;
+  --color-action: #d9363c; /* Luna red: primary buttons only (white on it 4.6:1) */
+  --color-action-hover: #c42f35;
+  --color-action-ink: #b7262c; /* red text on light surfaces, e.g. discount */
+  --color-success: #11793d;
+  --color-success-soft: #dcf1e3;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fff1c9;
+  --color-danger: #b42318;
+  --color-danger-hover: #9a1e14;
+  --color-danger-soft: #fde7e4;
+  --color-gold: #f2c23d; /* BB token teaser only */
+  --color-gold-soft: #fff1c9;
+  --color-gold-ink: #6b4e00;
+  --color-scrim: rgb(31 37 50 / 0.45);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Type. Body family is swapped per script in fonts.ts. */
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --text-*: initial;
+  --text-xs: 0.8125rem; /* 13.8px shop, never smaller */
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem; /* 17px shop, 18px admin */
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.3125rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.25;
+  --text-2xl--letter-spacing: -0.01em;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.15;
+  --text-3xl--letter-spacing: -0.015em;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.08;
+  --text-4xl--letter-spacing: -0.02em;
+  --text-5xl: 3.25rem;
+  --text-5xl--line-height: 1.04;
+  --text-5xl--letter-spacing: -0.025em;
+  /* Prices: the largest thing on a card. Use with font-display + tabular-nums (class .price). */
+  --text-price-sm: 1.25rem; /* cart lines, summaries */
+  --text-price-sm--line-height: 1.2;
+  --text-price-sm--font-weight: 800;
+  --text-price: 1.625rem; /* product card */
+  --text-price--line-height: 1.1;
+  --text-price--letter-spacing: -0.02em;
+  --text-price--font-weight: 800;
+  --text-price-lg: 2.25rem; /* product page, order total */
+  --text-price-lg--line-height: 1.05;
+  --text-price-lg--letter-spacing: -0.025em;
+  --text-price-lg--font-weight: 800;
+  --text-price-old: 0.9375rem; /* struck-through compare-at price */
+  --text-price-old--line-height: 1.3;
+
+  /* Shape */
+  --radius-*: initial;
+  --radius-xs: 6px; /* checkbox, small chips */
+  --radius-sm: 10px; /* thumbnails, menu items */
+  --radius-md: 12px; /* buttons, inputs */
+  --radius-lg: 16px; /* panels, popovers, form steps */
+  --radius-xl: 22px; /* cards, dialogs */
+
+  /* Depth: tinted with ink, always offset + soft blur */
+  --shadow-*: initial;
+  --shadow-sm: 0 1px 2px rgb(31 37 50 / 0.08);
+  --shadow-card: 0 1px 0 rgb(31 37 50 / 0.04), 0 12px 32px -18px rgb(31 37 50 / 0.22);
+  --shadow-pop: 0 2px 6px rgb(31 37 50 / 0.08), 0 18px 40px -12px rgb(31 37 50 / 0.28);
+  --shadow-sheet: 0 24px 64px -16px rgb(31 37 50 / 0.35);
+
+  /* Spacing rhythm: 4px base (scales with root). Use 2/3/4/6/8/12/16/24 steps. */
+  --spacing: 0.25rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* exponential out: default for UI */
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45); /* exits */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-spin: spin 0.8s linear infinite;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-toast-in: toast-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes shimmer {
+    50% {
+      opacity: 0.55;
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    color-scheme: light;
+    font-size: 106.25%; /* 17px shop body */
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+  html[data-surface="admin"] {
+    font-size: 112.5%; /* 18px admin body */
+  }
+  /* Scroll lock while a modal <dialog> is open; the stable gutter prevents a jump. */
+  html:has(dialog[open]:modal) {
+    overflow: hidden;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-kerning: normal;
+    min-height: 100svh;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-white);
+  }
+  ::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+  input,
+  textarea {
+    caret-color: var(--color-brand);
+  }
+  /* One focus ring everywhere: navy, offset onto the page colour. */
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  /* No browser chrome on form fields. */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+  input:-webkit-autofill,
+  textarea:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-ink);
+    box-shadow: 0 0 0 100px var(--color-brand-soft) inset;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  dialog {
+    color: inherit;
+  }
+  dialog::backdrop {
+    background: var(--color-scrim);
+  }
+  [popover] {
+    color: inherit;
+  }
+}
+
+@layer utilities {
+  /* Price text: display face, tabular digits so totals don't jiggle. */
+  .price {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-line: #8a8272;
+    --color-muted: #3f4552;
+  }
 }
