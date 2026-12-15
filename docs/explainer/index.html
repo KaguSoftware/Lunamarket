@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunamarke site blueprint</title>
+<meta name="claude:search" content="A light, eggshell-toned visual blueprint for an online shop and its admin panel. It shows a system map, low-fidelity wireframes of the storefront pages, an annotated product card with a swipeable photo carousel, the admin product editor with a live preview, and the checkout flow. It works like a wireframe board or a UX sitemap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#f7f3ea;--ink:#1f2532;--mute:#626977;
+--line:#e2dccd;--card:#efe9dc;--wf:#e6e0d2;--wf2:#d2cbbb;
+--blue:#23408e;--coral:#d9363c;--paper:#fffdf8}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.015em;margin-bottom:8px}
+h3{font-size:18px;margin-bottom:10px}
+p{margin:0}.lede{color:var(--mute);max-width:62ch;margin-bottom:28px}
+.hero .lede{color:var(--mute)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 30px}
+.nav a{color:var(--ink);text-decoration:none;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}
+.nav a:hover{border-color:var(--blue)}
+svg{max-width:100%;height:auto;display:block}
+figure{margin:0}figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* wireframes */
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.frame{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:420px}
+.frame .tag{font-weight:700;font-size:15px}
+.frame .tag small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.scr{flex:1;border-radius:14px;background:var(--card);padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.b{height:9px;border-radius:5px;background:var(--wf)}.b.s{width:40%}.b.m{width:65%}.b.l{width:90%}
+.b.t{height:14px;background:var(--wf2)}
+.im{background:var(--wf);border-radius:10px;display:grid;place-items:center}
+.row{display:flex;gap:7px;align-items:center}.row>*{flex:1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pill{height:26px;border-radius:999px;background:var(--ink);opacity:.9}
+.pill.c{background:var(--coral);opacity:1}
+.pr{height:12px;width:46%;border-radius:4px;background:var(--ink)}
+.chip{height:18px;border-radius:999px;border:1.5px solid var(--wf2)}
+.bb{border-radius:10px;background:#fff1c9;border:1.5px dashed #e0b23a;padding:7px;display:flex;gap:7px;align-items:center}
+.coin{width:22px;height:22px;border-radius:50%;background:#f2c23d;flex:none;display:grid;place-items:center;font:800 9px Figtree;color:#5a4300}
+.lbl{font-size:13px;color:var(--mute)}
+.ov{position:relative}
+.dim{position:absolute;inset:0;background:#0006;border-radius:14px}
+.drawer{position:absolute;inset-block:0;inset-inline-end:0;width:72%;background:var(--paper);border-radius:14px 0 0 14px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.steps{display:flex;gap:4px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--wf)}.steps i.on{background:var(--blue)}
+
+/* product card */
+.anat{display:grid;gap:36px;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+@media(max-width:760px){.anat{grid-template-columns:1fr}}
+.pc{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 1px 0 #0000000a,0 12px 32px -18px #0003}
+.car{position:relative}
+.trk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trk::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1/1;display:grid;place-items:center}
+.arr{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;border:0;background:#ffffffe6;color:#15171c;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px #0002}
+.arr:focus-visible,.nav a:focus-visible,.dots button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.arr.p{inset-inline-start:10px}.arr.n{inset-inline-end:10px}
+.arr.p svg{translate:-1px 0}.arr.n svg{translate:1px 0}
+.dots{position:absolute;bottom:10px;inset-inline:0;display:flex;justify-content:center;gap:2px}
+.dots button{width:22px;height:22px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.dots button::after{content:"";width:7px;height:7px;border-radius:50%;background:#ffffff90;transition:width .2s}
+.dots button[aria-current=true]::after{background:#fff;width:18px;border-radius:4px}
+.save{position:absolute;top:12px;inset-inline-start:12px;background:var(--coral);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:4px 10px}
+.pb{padding:16px 18px 18px;display:grid;gap:4px}
+.brand{font-size:13px;color:var(--mute);font-weight:600}
+.nm{font-size:16px;font-weight:600;line-height:1.3}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.price b{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.price s{color:var(--mute);font-size:15px}
+.bbp{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#7a5a00;background:#fff1c9;border-radius:999px;padding:3px 10px 3px 4px;width:max-content;margin-top:4px}
+.bbp .coin{width:18px;height:18px;font-size:8px}
+.add{margin-top:12px;height:48px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font:700 16px Figtree;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.add svg{translate:0 -.5px}
+ol.ann{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ol.ann li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center}
+.num{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.ladder{display:grid;gap:8px;margin-top:28px}
+.lad{display:grid;grid-template-columns:110px 1fr 48px;gap:12px;align-items:center;font-size:14px}
+.lad i{height:14px;border-radius:7px;background:var(--wf2)}
+.lad.top i{background:var(--blue)}
+.lad em{font-style:normal;color:var(--mute);text-align:end}
+
+/* admin */
+.adm{background:var(--card)}
+.shell{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr)}
+@media(max-width:820px){.shell{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;border-inline-end:0!important;border-bottom:1.5px solid var(--line)}.side .lg{display:none}.side a{flex:none}}
+.side{border-inline-end:1.5px solid var(--line);padding:16px 12px;display:grid;align-content:start;gap:4px}
+.side .lg{font-weight:800;font-size:18px;padding:4px 10px 14px}
+.side a{display:flex;gap:10px;align-items:center;padding:12px 12px;border-radius:12px;font-weight:600;color:var(--ink);text-decoration:none;font-size:16px;min-height:48px}
+.side a.on{background:var(--blue);color:#fff}
+.side a span{display:block;font-size:12px;font-weight:500;opacity:.7}
+.main{display:grid}
+.edbar{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 20px;background:#e9edf8;border-bottom:1.5px solid var(--line)}
+.edbar b{font-size:17px}
+.ok{display:inline-flex;gap:6px;align-items:center;color:#11793d;font-weight:600;font-size:14px}
+.btns{display:flex;gap:8px}
+.bt{height:44px;padding:0 18px;border-radius:12px;font:700 15px Figtree;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.bt.go{background:var(--coral);border-color:var(--coral);color:#fff}
+.edit{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;padding:20px}
+@media(max-width:1000px){.edit{grid-template-columns:1fr}}
+.stp{display:grid;gap:12px}
+.st{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px}
+.st.cur{border-color:var(--blue);box-shadow:0 0 0 3px #23408e22}
+.st h4{margin:0;font-size:16px;display:flex;gap:10px;align-items:center}
+.st h4 .num{width:26px;height:26px;font-size:13px}
+.st h4 small{font-weight:500;color:var(--mute);font-size:13px}
+.st.done h4 .num{background:#11793d}
+.fld{display:grid;gap:5px}.fld label{font-size:14px;font-weight:600}
+.inp{height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);display:flex;align-items:center;padding:0 14px;font-size:16px}
+.inp.tl::after{content:"₺";margin-inline-start:auto;color:var(--mute);font-weight:700}
+.ph{display:flex;gap:8px;flex-wrap:wrap}
+.ph div{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.ph .addph{border:2px dashed var(--wf2);color:var(--mute);font-size:26px;font-weight:300}
+.prev{position:sticky;top:12px;display:grid;gap:10px;align-content:start}
+.prev .lbl{font-weight:600}
+.prev .pc{box-shadow:none}
+.prev .pb{padding:12px 14px 14px}
+.prev .price b{font-size:22px}
+
+.flow{overflow-x:auto}
+.flow svg{min-width:720px}
+.rules{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));margin-top:28px}
+.rule{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;align-content:start}
+.rule svg{width:44px;height:44px;color:var(--blue)}
+.rule b{font-size:16px}
+.rule p{font-size:14px;color:var(--mute)}
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:14px;margin-top:34px}
+.brands div{background:#fff;border:1.5px solid var(--line);border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;padding:10px;overflow:hidden}
+.brands img{max-width:100%;max-height:100%;object-fit:contain}
+.brands .tk{background:#0b0b0b}
+img.coin{object-fit:cover;background:#0b0b0b}
+footer{border-top:1.5px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+<div class="in">
+<h1>Lunamarke: how the shop and admin panel will look</h1>
+<p class="lede" style="margin-top:14px">A first sketch, drawn before any code. Low-fidelity on purpose: it shows structure, hierarchy and flow, not final styling.</p>
+<nav class="nav scroll" aria-label="Sections">
+<a href="#map">System map</a><a href="#shop">Storefront</a><a href="#card">Product card</a><a href="#admin">Admin panel</a><a href="#checkout">Checkout flow</a>
+</nav>
+<figure id="map">
+<svg viewBox="0 0 1000 330" role="img" aria-label="Customers use the shop domain and the owner uses the admin subdomain. Both point through GoDaddy DNS to one Next.js app on Vercel, which talks to Supabase for data and to iyzico for payments." fill="none" stroke="var(--blue)" font-family="Figtree,sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)" stroke="none"/></marker></defs>
+<g stroke-width="2">
+<!-- customer -->
+<rect x="20" y="40" width="150" height="92" rx="18" fill="#23408e0d"/>
+<rect x="44" y="58" width="26" height="44" rx="6"/><line x1="52" y1="96" x2="62" y2="96"/>
+<text x="84" y="78" fill="var(--ink)" stroke="none" font-size="16" font-weight="700">Customer</text>
+<text x="84" y="98" fill="var(--mute)" stroke="none" font-size="13">phone / laptop</text>
+<!-- owner -->
+<rect x="20" y="196" width="150" height="92" rx="18" fill="#23408e0d"/>
+<circle cx="57" cy="230" r="11"/><path d="M38 268c3-14 12-20 19-20s16 6 19 20"/>
+<text x="84" y="234" fill="var(--ink)" stroke="none" font-size="16" font-weight="700">Owner</text>
+<text x="84" y="254" fill="var(--mute)" stroke="none" font-size="13">admin only</text>
+<!-- domains -->
+<rect x="250" y="48" width="210" height="76" rx="16" fill="#23408e14"/>
+<text x="355" y="80" fill="var(--ink)" stroke="none" font-size="16" font-weight="700" text-anchor="middle">lunamarke.com</text>
+<text x="355" y="102" fill="var(--mute)" stroke="none" font-size="13" text-anchor="middle">the shop</text>
+<rect x="250" y="204" width="210" height="76" rx="16" fill="#23408e14"/>
+<text x="355" y="236" fill="var(--ink)" stroke="none" font-size="16" font-weight="700" text-anchor="middle">admin.lunamarke.com</text>
+<text x="355" y="258" fill="var(--mute)" stroke="none" font-size="13" text-anchor="middle">login wall, admins only</text>
+<line x1="170" y1="86" x2="246" y2="86" marker-end="url(#ar)"/>
+<line x1="170" y1="242" x2="246" y2="242" marker-end="url(#ar)"/>
+<text x="355" y="166" fill="var(--mute)" stroke="none" font-size="12" text-anchor="middle">GoDaddy DNS: 2 records</text>
+<!-- vercel -->
+<rect x="540" y="110" width="190" height="110" rx="18" fill="var(--blue)"/>
+<path d="M590 150l14-24 14 24z" fill="#fffdf8" stroke="none"/>
+<text x="635" y="146" fill="#fffdf8" stroke="none" font-size="16" font-weight="700" text-anchor="start">Vercel</text>
+<text x="635" y="190" fill="#fffdf8" stroke="none" font-size="14" text-anchor="middle">one Next.js app</text>
+<text x="635" y="208" fill="#c9d3f5" stroke="none" font-size="12" text-anchor="middle">TR · EN</text>
+<path d="M460 86C510 86 500 150 536 156" marker-end="url(#ar)"/>
+<path d="M460 242C510 242 500 180 536 174" marker-end="url(#ar)"/>
+<!-- supabase -->
+<rect x="810" y="40" width="170" height="104" rx="18" fill="#23408e14"/>
+<text x="895" y="72" fill="var(--ink)" stroke="none" font-size="16" font-weight="700" text-anchor="middle">Supabase</text>
+<text x="895" y="94" fill="var(--mute)" stroke="none" font-size="13" text-anchor="middle">products · orders</text>
+<text x="895" y="112" fill="var(--mute)" stroke="none" font-size="13" text-anchor="middle">photos · logins</text>
+<!-- iyzico -->
+<rect x="810" y="190" width="170" height="100" rx="18" fill="#23408e14"/>
+<text x="895" y="226" fill="var(--ink)" stroke="none" font-size="16" font-weight="700" text-anchor="middle">iyzico</text>
+<text x="895" y="248" fill="var(--mute)" stroke="none" font-size="13" text-anchor="middle">card payment, TRY</text>
+<text x="895" y="266" fill="var(--mute)" stroke="none" font-size="13" text-anchor="middle">3D Secure</text>
+<path d="M730 140C770 140 770 96 806 94" marker-end="url(#ar)"/>
+<text x="770" y="104" fill="var(--mute)" stroke="none" font-size="12" text-anchor="middle">reads / writes</text>
+<path d="M730 190C770 190 770 238 806 240" marker-end="url(#ar)"/>
+<text x="770" y="234" fill="var(--mute)" stroke="none" font-size="12" text-anchor="middle">pay → confirm</text>
+</g>
+</svg>
+<figcaption>One app serves both addresses: the shop on the main domain and the admin on its own subdomain, with separate logins. The domain shown is an example; the real one is still to be bought.</figcaption>
+</figure>
+<div class="brands" aria-label="Brands sold in the shop">
+<div><img src="img/luna-trading.jpg" alt="Luna Trading Company logo"></div>
+<div><img src="img/blue-bubble.jpg" alt="Blue Bubble logo"></div>
+<div><img src="img/bepurna.jpg" alt="Bepurna logo"></div>
+<div><img src="img/biopaw.jpg" alt="BioPaw logo"></div>
+<div class="tk"><img src="img/bb-token.jpg" alt="Blue Bridge BB token"></div>
+</div>
+<p class="note">His brands become logo filters in the shop. The BB token appears only as a "coming soon" discount note until it goes live.</p>
+</div>
+</section>
+
+<section class="band" id="shop">
+<div class="in">
+<h2>Storefront: six screens a shopper sees</h2>
+<p class="lede">Grey bars stand for text, blocks for photos, black for prices and coral for the main action. The BB token shows only as a "coming soon" strip.</p>
+<div class="grid">
+
+<div class="frame"><div class="tag">Home<small>Hero, categories, brands, best sellers</small></div>
+<div class="scr">
+<div class="row"><div class="b s t" style="flex:none;width:30%"></div><div></div><div class="b s" style="flex:none;width:18px;height:18px;border-radius:6px"></div><div class="b s" style="flex:none;width:18px;height:18px;border-radius:6px"></div></div>
+<div class="im" style="height:96px;background:var(--blue);opacity:.85"></div>
+<div class="bb"><img class="coin" src="img/bb-token.jpg" alt=""><div style="flex:1;display:grid;gap:4px"><div class="b m" style="background:#e0b23a88"></div><div class="b s" style="background:#e0b23a55"></div></div></div>
+<div class="g3"><div class="im" style="height:44px"></div><div class="im" style="height:44px"></div><div class="im" style="height:44px"></div></div>
+<div class="row"><div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div></div>
+<div class="g2"><div class="im" style="height:64px"></div><div class="im" style="height:64px"></div></div>
+<div class="g2"><div class="pr" style="width:60%"></div><div class="pr" style="width:60%"></div></div>
+</div></div>
+
+<div class="frame"><div class="tag">Category<small>Filters for brand, price and in stock</small></div>
+<div class="scr">
+<div class="b m t"></div>
+<div class="row"><div class="chip" style="background:var(--ink);border-color:var(--ink)"></div><div class="chip"></div><div class="chip"></div></div>
+<div class="g2">
+<div style="display:grid;gap:5px"><div class="im" style="height:74px"></div><div class="b s"></div><div class="b m"></div><div class="pr"></div></div>
+<div style="display:grid;gap:5px"><div class="im" style="height:74px"></div><div class="b s"></div><div class="b m"></div><div class="pr"></div></div>
+<div style="display:grid;gap:5px"><div class="im" style="height:74px"></div><div class="b s"></div><div class="b l"></div><div class="pr"></div></div>
+<div style="display:grid;gap:5px"><div class="im" style="height:74px"></div><div class="b s"></div><div class="b m"></div><div class="pr"></div></div>
+</div>
+</div></div>
+
+<div class="frame"><div class="tag">Product<small>Photo carousel, then price, then buy</small></div>
+<div class="scr">
+<div class="im" style="height:140px;position:relative"><div style="position:absolute;bottom:8px;display:flex;gap:4px"><i style="width:14px;height:5px;border-radius:3px;background:var(--ink)"></i><i style="width:5px;height:5px;border-radius:3px;background:var(--wf2)"></i><i style="width:5px;height:5px;border-radius:3px;background:var(--wf2)"></i></div></div>
+<div class="b s"></div><div class="b l t"></div>
+<div class="pr" style="height:16px;width:38%"></div>
+<div class="bb" style="padding:5px"><img class="coin" style="width:16px;height:16px;font-size:7px" src="img/bb-token.jpg" alt=""><div class="b m" style="background:#e0b23a88"></div></div>
+<div class="row"><div class="chip" style="flex:none;width:76px;height:30px;border-radius:10px"></div><div class="pill c" style="height:30px"></div></div>
+<div class="b l"></div><div class="b l"></div><div class="b m"></div>
+</div></div>
+
+<div class="frame"><div class="tag">Cart drawer<small>Slides in from the side, no page change</small></div>
+<div class="scr ov">
+<div class="g2"><div class="im" style="height:64px"></div><div class="im" style="height:64px"></div></div>
+<div class="b l"></div><div class="b m"></div>
+<div class="dim"></div>
+<div class="drawer">
+<div class="b s t"></div>
+<div class="row"><div class="im" style="flex:none;width:38px;height:38px"></div><div style="display:grid;gap:4px"><div class="b m"></div><div class="pr" style="width:40%;height:9px"></div></div></div>
+<div class="row"><div class="im" style="flex:none;width:38px;height:38px"></div><div style="display:grid;gap:4px"><div class="b l"></div><div class="pr" style="width:40%;height:9px"></div></div></div>
+<div style="flex:1"></div>
+<div class="row"><div class="b s"></div><div class="pr" style="flex:none;width:34%"></div></div>
+<div class="pill c"></div>
+</div>
+</div></div>
+
+<div class="frame"><div class="tag">Checkout<small>3 steps: address, delivery, pay</small></div>
+<div class="scr">
+<div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+<div class="b s t"></div>
+<div class="im" style="height:34px;border-radius:10px;background:var(--paper);border:1.5px solid var(--wf2)"></div>
+<div class="im" style="height:34px;border-radius:10px;background:var(--paper);border:1.5px solid var(--blue)"></div>
+<div class="g2"><div class="im" style="height:34px;background:var(--paper);border:1.5px solid var(--wf2)"></div><div class="im" style="height:34px;background:var(--paper);border:1.5px solid var(--wf2)"></div></div>
+<div style="flex:1"></div>
+<div class="row"><div class="b s"></div><div class="pr" style="flex:none;width:30%"></div></div>
+<div class="pill c"></div>
+<div class="lbl" style="text-align:center">then iyzico's secure card form</div>
+</div></div>
+
+<div class="frame"><div class="tag">My account<small>Orders, addresses, profile</small></div>
+<div class="scr">
+<div class="row"><div class="im" style="flex:none;width:40px;height:40px;border-radius:50%"></div><div style="display:grid;gap:4px"><div class="b m t"></div><div class="b s"></div></div></div>
+<div class="row"><div class="chip" style="background:var(--ink);border-color:var(--ink)"></div><div class="chip"></div><div class="chip"></div></div>
+<div class="row" style="border:1.5px solid var(--wf);border-radius:10px;padding:7px"><div style="display:grid;gap:4px"><div class="b m"></div><div class="b s"></div></div><div style="flex:none;width:58px;height:18px;border-radius:999px;background:#d5f2e0"></div></div>
+<div class="row" style="border:1.5px solid var(--wf);border-radius:10px;padding:7px"><div style="display:grid;gap:4px"><div class="b m"></div><div class="b s"></div></div><div style="flex:none;width:58px;height:18px;border-radius:999px;background:#dfe6ff"></div></div>
+<div class="row" style="border:1.5px solid var(--wf);border-radius:10px;padding:7px"><div style="display:grid;gap:4px"><div class="b l"></div><div class="b s"></div></div><div style="flex:none;width:58px;height:18px;border-radius:999px;background:#d5f2e0"></div></div>
+</div></div>
+
+</div>
+<p class="note">Every screen switches between Turkish and English. The layout uses start/end spacing so Farsi (right-to-left) can be added later without a redesign.</p>
+</div>
+</section>
+
+<section class="band" id="card" style="background:var(--card)">
+<div class="in">
+<h2>Product card: the price wins</h2>
+<p class="lede">This one works: swipe the photos, or use the arrows and dots. Every card in the shop follows this order of importance.</p>
+<div class="anat">
+<article class="pc" aria-label="Sample product card">
+<div class="car">
+<div class="trk" id="trk" tabindex="0" aria-label="Product photos"></div>
+<span class="save">−15%</span>
+<button class="arr p" id="prv" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5L5.5 9l5.5 5.5"/></svg></button>
+<button class="arr n" id="nxt" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5L12.5 9 7 14.5"/></svg></button>
+<div class="dots" id="dots"></div>
+</div>
+<div class="pb">
+<span class="brand">Luna Trading</span>
+<span class="nm">Çiçek Balı, 500 g cam kavanoz</span>
+<div class="price"><b>₺289,90</b><s>₺340,00</s></div>
+<span class="bbp"><img class="coin" src="img/bb-token.jpg" alt="">BB sahiplerine ek indirim, yakında</span>
+<button class="add"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 3.5v11M3.5 9h11"/></svg>Sepete ekle</button>
+</div>
+</article>
+<div>
+<ol class="ann">
+<li><span class="num">1</span><div><b>Photos</b>: a swipeable carousel. Dots show how many there are, and arrows appear on desktop.</div></li>
+<li><span class="num">2</span><div><b>Brand</b>: small and muted. It helps but doesn't compete.</div></li>
+<li><span class="num">3</span><div><b>Name</b>: medium weight, at most 2 lines, then cut off.</div></li>
+<li><span class="num">4</span><div><b>Price</b>: the biggest, boldest thing on the card. The old price sits beside it, struck through.</div></li>
+<li><span class="num">5</span><div><b>BB strip</b>: a quiet "coming soon" note while the token is inactive, switched on or off from the admin.</div></li>
+<li><span class="num">6</span><div><b>Add to cart</b>: full width, 48px tall, easy to hit with a thumb.</div></li>
+</ol>
+<div class="ladder" aria-label="Type size ladder">
+<div class="lad top"><b>Price</b><i style="width:100%"></i><em>26px</em></div>
+<div class="lad"><span>Name</span><i style="width:62%"></i><em>16px</em></div>
+<div class="lad"><span>Old price</span><i style="width:56%"></i><em>15px</em></div>
+<div class="lad"><span>Brand, BB</span><i style="width:50%"></i><em>13px</em></div>
+</div>
+<p class="note">Aligned by eye: the carousel chevrons sit 1px toward the way they point, and the plus icon sits half a pixel high, so both look centred rather than measure centred.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="admin">
+<div class="in">
+<h2>Admin panel: five places, one job each</h2>
+<p class="lede">Turkish labels, big targets, and a bar across the top that always says what is being edited. No slugs, codes or SEO fields: the system fills those in.</p>
+<div class="shell">
+<nav class="side" aria-label="Admin menu (mock-up)">
+<div class="lg">Lunamarke</div>
+<a href="#admin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V20H4z"/></svg><div>Ana sayfa<span>Home</span></div></a>
+<a href="#admin" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8l8-4 8 4v9l-8 4-8-4z M4 8l8 4 8-4M12 12v9"/></svg><div>Ürünler<span>Products</span></div></a>
+<a href="#admin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><div>Kategoriler<span>Categories</span></div></a>
+<a href="#admin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6M9 12h6"/></svg><div>Siparişler<span>Orders</span></div></a>
+<a href="#admin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><div>Ayarlar<span>Settings</span></div></a>
+</nav>
+<div class="main">
+<div class="edbar">
+<div><b>Düzenleniyor: Çiçek Balı 500 g</b><div class="lbl">Ürünler › Çiçek Balı 500 g</div></div>
+<span class="ok"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Taslak kaydedildi</span>
+<div class="btns"><span class="bt" style="display:grid;place-items:center">Vazgeç</span><span class="bt go" style="display:grid;place-items:center">Yayınla</span></div>
+</div>
+<div class="edit">
+<div class="stp">
+<div class="st done"><h4><span class="num">1</span>Fotoğraflar <small>Photos: drag to reorder</small></h4>
+<div class="ph" id="ph"></div></div>
+<div class="st done"><h4><span class="num">2</span>İsim ve açıklama <small>Name and description, in TR and EN</small></h4>
+<div class="fld"><label>Ürün adı</label><div class="inp">Çiçek Balı, 500 g cam kavanoz</div></div></div>
+<div class="st cur"><h4><span class="num">3</span>Fiyat ve stok <small>Price and stock</small></h4>
+<div class="g2" style="gap:12px">
+<div class="fld"><label>Satış fiyatı</label><div class="inp tl">289,90</div></div>
+<div class="fld"><label>Eski fiyat (isteğe bağlı)</label><div class="inp tl">340,00</div></div>
+</div>
+<div class="fld"><label>Stokta kaç tane var?</label><div class="row" style="gap:8px;flex:none"><span class="bt" style="flex:none;width:48px;height:48px;display:grid;place-items:center;font-size:22px">−</span><div class="inp" style="justify-content:center;font-weight:700">42</div><span class="bt" style="flex:none;width:48px;height:48px;display:grid;place-items:center;font-size:22px">+</span></div></div>
+</div>
+<div class="st"><h4><span class="num">4</span>Kategori ve marka <small>Category and brand, picked from a list</small></h4></div>
+<div class="st"><h4><span class="num">5</span>Yayınla <small>Publish: shows a "Live on the site" confirmation</small></h4></div>
+</div>
+<aside class="prev">
+<span class="lbl">Müşteri böyle görecek · how customers will see it</span>
+<div class="pc">
+<div class="sl" style="aspect-ratio:4/3" id="pv"></div>
+<div class="pb"><span class="brand">Luna Trading</span><span class="nm">Çiçek Balı, 500 g cam kavanoz</span><div class="price"><b>₺289,90</b><s>₺340,00</s></div></div>
+</div>
+</aside>
+</div>
+</div>
+</div>
+
+<h3 style="margin-top:44px">Adding a product: one straight path</h3>
+<figure class="flow">
+<svg viewBox="0 0 1000 150" role="img" aria-label="Adding a product goes in a straight line: press Add product, add photos, write the name, set price and stock, pick a category, then publish. Every step autosaves and can be undone." fill="none" stroke="currentColor" font-family="Figtree,sans-serif">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+<g stroke-width="2">
+<rect x="10" y="40" width="140" height="60" rx="14" fill="var(--coral)" stroke="var(--coral)"/>
+<text x="80" y="76" text-anchor="middle" fill="#fff" stroke="none" font-size="15" font-weight="700">+ Ürün ekle</text>
+<rect x="190" y="40" width="130" height="60" rx="14"/><text x="255" y="68" text-anchor="middle" fill="currentColor" stroke="none" font-size="15" font-weight="700">Fotoğraf</text><text x="255" y="86" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" opacity=".65">photos</text>
+<rect x="360" y="40" width="130" height="60" rx="14"/><text x="425" y="68" text-anchor="middle" fill="currentColor" stroke="none" font-size="15" font-weight="700">İsim</text><text x="425" y="86" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" opacity=".65">name</text>
+<rect x="530" y="40" width="130" height="60" rx="14"/><text x="595" y="68" text-anchor="middle" fill="currentColor" stroke="none" font-size="15" font-weight="700">Fiyat</text><text x="595" y="86" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" opacity=".65">price, stock</text>
+<rect x="700" y="40" width="130" height="60" rx="14"/><text x="765" y="68" text-anchor="middle" fill="currentColor" stroke="none" font-size="15" font-weight="700">Kategori</text><text x="765" y="86" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" opacity=".65">category</text>
+<rect x="870" y="40" width="120" height="60" rx="14" fill="var(--blue)" stroke="var(--blue)"/><text x="930" y="76" text-anchor="middle" fill="#fff" stroke="none" font-size="15" font-weight="700">Yayınla ✓</text>
+<line x1="150" y1="70" x2="186" y2="70" marker-end="url(#ar2)"/><line x1="320" y1="70" x2="356" y2="70" marker-end="url(#ar2)"/><line x1="490" y1="70" x2="526" y2="70" marker-end="url(#ar2)"/><line x1="660" y1="70" x2="696" y2="70" marker-end="url(#ar2)"/><line x1="830" y1="70" x2="866" y2="70" marker-end="url(#ar2)"/>
+<path d="M255 104v22h510v-22" stroke-dasharray="4 5" opacity=".5"/>
+<text x="510" y="143" text-anchor="middle" fill="currentColor" stroke="none" font-size="13" opacity=".7">every step autosaves; the live preview updates as he types</text>
+</g>
+</svg>
+</figure>
+
+<div class="rules">
+<div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="10" width="32" height="10" rx="4"/><path d="M12 30h20M12 36h12"/></svg><b>Always says where he is</b><p>A "Düzenleniyor: …" bar and breadcrumb on every edit screen.</p></div>
+<div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H28a8 8 0 010 16H18"/><path d="M19 10l-6 6 6 6"/></svg><b>Undo, not fear</b><p>Every delete asks first and can be undone from a toast for 10 seconds.</p></div>
+<div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="12" width="32" height="20" rx="10"/><circle cx="28" cy="22" r="6" fill="currentColor"/></svg><b>Big, plain controls</b><p>48px buttons, steppers instead of typing numbers, no jargon.</p></div>
+<div class="rule"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 34L34 10"/><rect x="6" y="14" width="32" height="16" rx="5"/></svg><b>No technical fields</b><p>Slugs, SEO text and codes are generated automatically from the name.</p></div>
+</div>
+<p class="note">Sample product, prices and stock count are made up for the sketch.</p>
+</div>
+</section>
+
+<section class="band" id="checkout" style="background:var(--card)">
+<div class="in">
+<h2>Checkout: from cart to paid order</h2>
+<p class="lede">The card details never touch our server. iyzico's form takes them, and we confirm with iyzico before an order counts as paid.</p>
+<figure class="flow">
+<svg viewBox="0 0 1060 250" role="img" aria-label="Flow: browse, cart, sign in or continue as guest, address and delivery, iyzico card form with 3D Secure, then the server verifies with iyzico. Success marks the order paid, lowers stock and sends an email. Failure returns to the cart with nothing charged." fill="none" stroke="currentColor" font-family="Figtree,sans-serif">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+<g stroke-width="2">
+<rect x="10" y="60" width="110" height="56" rx="14"/><text x="65" y="93" text-anchor="middle" fill="currentColor" stroke="none" font-size="14" font-weight="700">Browse</text>
+<rect x="160" y="60" width="110" height="56" rx="14"/><text x="215" y="93" text-anchor="middle" fill="currentColor" stroke="none" font-size="14" font-weight="700">Cart</text>
+<rect x="310" y="60" width="130" height="56" rx="14"/><text x="375" y="86" text-anchor="middle" fill="currentColor" stroke="none" font-size="14" font-weight="700">Sign in</text><text x="375" y="104" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" opacity=".65">or guest</text>
+<rect x="480" y="60" width="130" height="56" rx="14"/><text x="545" y="86" text-anchor="middle" fill="currentColor" stroke="none" font-size="14" font-weight="700">Address</text><text x="545" y="104" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" opacity=".65">+ delivery</text>
+<rect x="650" y="52" width="150" height="72" rx="14" fill="var(--blue)" stroke="var(--blue)"/><text x="725" y="84" text-anchor="middle" fill="#fff" stroke="none" font-size="15" font-weight="700">iyzico form</text><text x="725" y="104" text-anchor="middle" fill="#fff" stroke="none" font-size="12" opacity=".85">card + 3D Secure</text>
+<rect x="840" y="60" width="120" height="56" rx="14" stroke-dasharray="5 4"/><text x="900" y="86" text-anchor="middle" fill="currentColor" stroke="none" font-size="14" font-weight="700">Verify</text><text x="900" y="104" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" opacity=".65">server ↔ iyzico</text>
+<line x1="120" y1="88" x2="156" y2="88" marker-end="url(#ar3)"/><line x1="270" y1="88" x2="306" y2="88" marker-end="url(#ar3)"/><line x1="440" y1="88" x2="476" y2="88" marker-end="url(#ar3)"/><line x1="610" y1="88" x2="646" y2="88" marker-end="url(#ar3)"/><line x1="800" y1="88" x2="836" y2="88" marker-end="url(#ar3)"/>
+<!-- success -->
+<rect x="830" y="170" width="220" height="64" rx="14" style="fill:#d5f2e0" stroke="#2f9e5c"/>
+<text x="940" y="198" text-anchor="middle" fill="currentColor" stroke="none" font-size="14" font-weight="700">Paid ✓</text><text x="940" y="217" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" opacity=".75">stock −1 · email sent · admin sees it</text>
+<path d="M930 116v50" stroke="#2f9e5c" marker-end="url(#ar3)"/>
+<text x="938" y="146" fill="currentColor" stroke="none" font-size="12" opacity=".75">ok</text>
+<!-- failure -->
+<rect x="420" y="170" width="250" height="64" rx="14" style="fill:#ffe3dc" stroke="var(--coral)"/>
+<text x="545" y="198" text-anchor="middle" fill="currentColor" stroke="none" font-size="14" font-weight="700">Failed</text><text x="545" y="217" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" opacity=".75">back to cart · nothing charged</text>
+<path d="M870 116C870 200 760 202 674 202" stroke="var(--coral)" marker-end="url(#ar3)"/>
+<path d="M420 202C230 202 215 160 215 120" stroke="var(--coral)" stroke-dasharray="4 5" marker-end="url(#ar3)"/>
+<text x="790" y="190" fill="currentColor" stroke="none" font-size="12" opacity=".75">declined</text>
+</g>
+</svg>
+</figure>
+</div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+<div class="in"><p class="lbl">Next: once this direction is approved, the real design system (colours, type, custom dropdowns and icons) gets built, then the shop and admin. Logos and the BB token image are placeholders until the real files arrive.</p></div>
+</footer>
+
+<script>
+{
+const art=[
+['#ffd36b','#e8a317','jar'],['#ffe9a8','#f2c23d','spoon'],['#f6e2b8','#c98a12','comb']
+];
+const svgFor=([bg,c,k],s=1)=>{
+const inner=k==='jar'
+?`<rect x="70" y="58" width="60" height="16" rx="4" fill="#5a4300"/><path d="M64 80h72v70a14 14 0 01-14 14H78a14 14 0 01-14-14z" fill="${c}"/><rect x="76" y="104" width="48" height="30" rx="6" fill="#fff" opacity=".9"/><path d="M70 92v46" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>`
+:k==='spoon'
+?`<ellipse cx="100" cy="148" rx="52" ry="10" fill="#0000001a"/><path d="M60 90c0-18 80-18 80 0v40c0 14-80 14-80 0z" fill="#fff"/><ellipse cx="100" cy="90" rx="40" ry="10" fill="${c}"/><path d="M118 40l-20 52" stroke="#8a5a14" stroke-width="7" stroke-linecap="round"/>`
+:`<g fill="${c}">${[[80,70],[120,70],[60,104],[100,104],[140,104],[80,138],[120,138]].map(([x,y])=>`<path d="M${x} ${y-20}l17 10v20l-17 10-17-10v-20z"/>`).join('')}</g>`;
+return `<svg viewBox="0 0 200 200" width="${100*s}%" aria-hidden="true"><rect width="200" height="200" fill="${bg}"/>${inner}</svg>`;
+};
+const trk=document.getElementById('trk'),dots=document.getElementById('dots');
+trk.innerHTML=art.map(a=>`<div class="sl">${svgFor(a)}</div>`).join('');
+dots.innerHTML=art.map((_,i)=>`<button aria-label="Photo ${i+1}"${i?'':' aria-current="true"'}></button>`).join('');
+const go=i=>{i=(i+art.length)%art.length;trk.scrollTo({left:i*trk.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const cur=()=>Math.round(trk.scrollLeft/trk.clientWidth);
+trk.addEventListener('scroll',()=>{const c=cur();[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===c))},{passive:true});
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b))});
+document.getElementById('prv').onclick=()=>go(cur()-1);
+document.getElementById('nxt').onclick=()=>go(cur()+1);
+trk.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur()+1);if(e.key==='ArrowLeft')go(cur()-1)});
+document.getElementById('ph').innerHTML=art.map(a=>`<div>${svgFor(a)}</div>`).join('')+'<div class="addph">+</div>';
+document.getElementById('pv').innerHTML=svgFor(art[0]);
+}
+</script>
+</body>
+</html>
