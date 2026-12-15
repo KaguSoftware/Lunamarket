@@ -12,7 +12,9 @@ export async function proxy(request: NextRequest) {
   const session = hasSupabase ? await refreshSession(request) : null
 
   let response: NextResponse
-  if (request.headers.get('host')?.startsWith('admin.')) {
+  const host = request.headers.get('host') ?? ''
+  // admin.<domain> in production; ADMIN_HOST covers hosts that can't have an admin. subdomain (e.g. lunamarket-admin.vercel.app).
+  if (host.startsWith('admin.') || host === process.env.ADMIN_HOST) {
     // shortcut: without Supabase keys the admin is open so its UI can be built on mock data; it locks as soon as keys are set.
     // The proxy only checks sign-in; profiles.role = 'admin' is checked on the server by the admin routes.
     if (session && !session.signedIn && pathname !== '/giris') {

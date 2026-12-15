@@ -59,8 +59,9 @@ export async function startCheckout(input: CheckoutInput): Promise<CheckoutResul
 
   if (!hasSupabase || !hasIyzico) {
     // shortcut: demo mode without Supabase or iyzico keys. It "pays" instantly and shows a paid mock order;
-    // it switches off by itself once both are configured, and never runs on the Vercel production deployment.
-    if (process.env.VERCEL_ENV === 'production') return fail('unavailable')
+    // it switches off by itself once both are configured. With a real database but no iyzico keys it refuses,
+    // so a live shop can never record fake paid orders; with no database at all the whole site is a demo.
+    if (hasSupabase) return fail('unavailable')
     const demo = mockOrders.find((o) => o.status === 'paid')!
     remember(demo.number)
     return { ok: true, url: resultPath(locale, demo.number) }
