@@ -3,7 +3,7 @@
 /*
  * Lunamarke design tokens. Light mode only: there is no dark theme.
  * Every size is in rem, so the root font size sets the whole scale:
- * the shop runs at 17px (106.25%) and the admin at 18px (html[data-surface="admin"]).
+ * 16px on phones; on desktop (≥1024px) the shop runs at 13px and the admin at 14px (html[data-surface="admin"]).
  * Default Tailwind colours, radii and shadows are reset so only these tokens exist.
  */
 @theme static {
@@ -40,9 +40,9 @@
   --font-display: var(--font-heading), var(--font-body), ui-sans-serif, system-ui, sans-serif;
 
   --text-*: initial;
-  --text-xs: 0.8125rem; /* 13.8px shop, never smaller */
+  --text-xs: 0.875rem; /* ~11.4px desktop, 14px phone; never smaller */
   --text-xs--line-height: 1.4;
-  --text-sm: 0.875rem;
+  --text-sm: 0.9375rem;
   --text-sm--line-height: 1.45;
   --text-base: 1rem; /* 17px shop, 18px admin */
   --text-base--line-height: 1.6;
@@ -130,7 +130,7 @@
 @layer base {
   html {
     color-scheme: light;
-    font-size: 106.25%; /* 17px shop body */
+    font-size: 100%; /* 16px on phones */
     scrollbar-gutter: stable;
     scrollbar-width: thin;
     scrollbar-color: var(--color-line-strong) transparent;
@@ -138,8 +138,14 @@
     -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
   }
-  html[data-surface="admin"] {
-    font-size: 112.5%; /* 18px admin body */
+  /* The whole UI scales from this one value. User feedback: 17px felt massive on desktop, so desktop is about 77% of the original. */
+  @media (min-width: 1024px) {
+    html {
+      font-size: 81.25%; /* 13px shop desktop */
+    }
+    html[data-surface="admin"] {
+      font-size: 87.5%; /* 14px admin desktop */
+    }
   }
   /* Scroll lock while a modal <dialog> is open; the stable gutter prevents a jump. */
   html:has(dialog[open]:modal) {
