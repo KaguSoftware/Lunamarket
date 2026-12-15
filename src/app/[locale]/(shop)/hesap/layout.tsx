@@ -10,7 +10,10 @@ export default async function AccountLayout({ children, params }: LayoutProps<'/
   return (
     <div className="mx-auto grid w-full max-w-5xl gap-5 px-4 py-6 sm:gap-6 sm:py-12">
       <h1 className="text-2xl sm:text-3xl">{t('title')}</h1>
-      <AccountNav />
+      {/* AccountNav reads usePathname(), which is request data: it must stream inside Suspense under Cache Components. */}
+      <Suspense fallback={<Skeleton className="h-12" />}>
+        <AccountNav />
+      </Suspense>
       <Suspense fallback={<div aria-busy className="grid gap-4"><Skeleton className="h-28" /><Skeleton className="h-28" /></div>}>
         {children}
       </Suspense>
