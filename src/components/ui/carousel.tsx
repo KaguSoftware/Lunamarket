@@ -78,6 +78,11 @@ export function Carousel({ children, label, labels, variant = "overlay", slideCl
   };
 
   const overlay = variant === "overlay";
+  // Rows: fade whichever edge still has cards beyond it, so it reads as scrollable. Mask (not an overlay) so any background works.
+  const [rtl, setRtl] = useState(false);
+  useEffect(() => setRtl(!!track.current && isRtl(track.current)), []);
+  const edge = (more: boolean) => (more ? "transparent" : "#000");
+  const fade = overlay || n < 2 ? undefined : `linear-gradient(to ${rtl ? "left" : "right"}, ${edge(!atStart)}, #000 4rem, #000 calc(100% - 4rem), ${edge(!atEnd)})`;
   const arrow = (dir: "prev" | "next") => {
     const btn = (
     <IconButton
@@ -135,6 +140,7 @@ export function Carousel({ children, label, labels, variant = "overlay", slideCl
         id={`${id}-track`}
         tabIndex={0}
         onKeyDown={onKeyDown}
+        style={fade ? { maskImage: fade, WebkitMaskImage: fade } : undefined}
         className={cn(
           "scrollbar-none flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain focus-visible:-outline-offset-3",
           trackClassName,

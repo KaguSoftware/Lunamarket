@@ -30,21 +30,20 @@ export function BbFloat() {
     listeners.forEach((l) => l())
   }
   return (
-    <div className="fixed end-3 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 animate-toast-in sm:end-5 lg:top-[60%] lg:bottom-auto">
-      <Link
-        href="/#bb"
-        aria-label={t('note')}
-        className="grid size-14 place-items-center rounded-full bg-surface shadow-pop ring-1 ring-gold/60 transition-transform hover:scale-105"
-      >
-        <BBCoin size={44} speed={6} />
+    // Top-end corner just under the sticky header (4.5rem; 7.5rem on lg where the category row shows).
+    <div className="group fixed end-4 top-[calc(4.5rem+0.75rem)] z-30 animate-toast-in sm:end-6 lg:end-8 lg:top-[calc(7.5rem+1rem)]">
+      <Link href="/#bb" aria-label={t('note')} className="relative grid place-items-center rounded-full no-underline transition-transform hover:scale-105">
+        <BBCoin size={56} speed={6} />
+        {/* Static floor shadow sells the float without repainting a filter every frame. */}
+        <span aria-hidden className="pointer-events-none absolute -bottom-2.5 h-2 w-10 rounded-full bg-ink/20 blur-[3px]" />
       </Link>
       <button
         type="button"
         onClick={dismiss}
         aria-label={t('hide')}
-        className="absolute -end-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-ink text-white shadow-sm before:absolute before:-inset-2.5 before:content-['']"
+        className="absolute -end-2 -top-2 grid size-5 place-items-center rounded-full bg-surface text-muted shadow-sm ring-1 ring-line transition-opacity before:absolute before:-inset-3 before:content-[''] hover:text-ink lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100"
       >
-        <CloseIcon size={14} strokeWidth={3} />
+        <CloseIcon size={12} strokeWidth={3} />
       </button>
     </div>
   )
