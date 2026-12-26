@@ -1,13 +1,16 @@
 @AGENTS.md
 
-# Lunamarket
+# Luna (repo: Lunamarket)
 
-An online shop for a Turkish trading company. Its brands are Luna Trading, Blue Bubble (detergents), Bepurna (canned food) and BioPaw (pet food), and it also sells whey protein, baby products and honey. There is an admin panel for the owner. He is 57 and not technical, so the admin must stay **insanely simple**.
+**Read `docs/PROGRESS.md` first**: what the client asked for, what is done and what is waiting. Update it with every piece of work.
+
+An online shop for a Turkish trading company. The visible name is only "Luna", never "Lunamarket". Its brands are Luna Trading, Blue Bubble (detergents), Bepurna (canned food) and BioPaw (pet food), and it also sells whey protein, baby products and honey. There is an admin panel for the owner. He is 57 and not technical, so the admin must stay **insanely simple**.
 
 ## Git rules
 - Commit whenever it makes sense: small, clear commits.
 - Don't push often. Push once everything that was asked for is done.
 - **Never add an AI co-author** or any Claude/AI attribution to commits or PRs. No `Co-Authored-By` lines and no "Generated with" footers.
+- **The repo is public.** Client files, chats and wholesale prices live in the git-ignored `private/` folder. Never commit them, nor anything they can be worked out from.
 - Remote: https://github.com/KaguSoftware/Lunamarket.git
 
 ## Machine rules
@@ -18,7 +21,7 @@ An online shop for a Turkish trading company. Its brands are Luna Trading, Blue 
 - Next.js 16 (App Router, `src/`, Cache Components on), TypeScript, Tailwind CSS 4. **Read `node_modules/next/dist/docs/` before using a Next API.** This version differs from what models were trained on.
 - Supabase: Postgres, Auth and Storage, accessed through `@supabase/ssr`.
 - iyzico Checkout Form for payments (TRY), handled server-side only.
-- next-intl for i18n. Locales are `tr` (default) and `en`. Farsi comes later, so keep the layout RTL-ready now (see below).
+- next-intl for i18n. Locales are `tr` (default), `en`, `fr` and `fa` (right-to-left). The admin is `tr`/`en` only.
 - Hosting is Vercel. The domain comes from GoDaddy (env `NEXT_PUBLIC_SITE_DOMAIN`).
 
 ## Domains
@@ -31,7 +34,7 @@ An online shop for a Turkish trading company. Its brands are Luna Trading, Blue 
 - **Never ship browser-default UI.** Every dropdown, select, checkbox, radio, switch, number input, file input, dialog and toast comes from `src/components/ui/`. Every icon comes from `src/components/icons/` (custom SVG, no icon libraries).
 - **Align by eye, not by pixels.** Nudge play icons right, chevrons toward the way they point, and centre icons on cap height.
 - Respect hierarchy. On a product card the price is the largest element. Cards have photo carousels.
-- RTL-ready: use only logical properties (`ms-`/`me-`/`ps-`/`pe-`/`start`/`end`, never `left`/`right`/`ml`/`mr`). Set `dir` from the locale config. No hardcoded user-facing strings: everything goes through `messages/{tr,en}.json`.
+- RTL-ready: use only logical properties (`ms-`/`me-`/`ps-`/`pe-`/`start`/`end`, never `left`/`right`/`ml`/`mr`). Set `dir` from the locale config. No hardcoded user-facing strings: everything goes through `messages/<locale>/<namespace>.json`.
 - Skills: frontend-design, impeccable, apple-design, insta-ui and parsa:bespoke-ui while building; small-ui and break-ui when reviewing.
 
 ## Admin UX rules (the client is 57 and not technical)
@@ -48,4 +51,4 @@ An online shop for a Turkish trading company. Its brands are Luna Trading, Blue 
 
 ## Assets
 - `assets/brand/`: original client logos and the BB token. `public/brand/`: optimised copies.
-- `docs/explainer/`: the approved visual blueprint (artifact). `docs/client-chat/`: the client chat export.
+- `docs/explainer/`: the approved visual blueprint (artifact). `private/`: client files, on this computer only.
