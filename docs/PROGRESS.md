@@ -61,7 +61,7 @@ Last updated: 26 December 2026
 | Item | Status | Notes |
 |---|---|---|
 | Turkish and English | ✅ | `messages/{tr,en}` |
-| French and Farsi | 🔨 | Wired up: menu, right-to-left, Vazirmatn font, Persian digits, English then Turkish as fallback; admin stays TR/EN. Need a native speaker's check, legal pages above all. iyzico's pages show English for both |
+| French and Farsi | ✅ | `messages/{fr,fa}`: menu, right-to-left, Vazirmatn font, Persian digits, English then Turkish as fallback; admin stays TR/EN. Need a native speaker's check, legal pages above all. iyzico's pages show English for both |
 | German and Urdu (later phase) | ⬜ | Add to `src/i18n/config.ts` and `messages/`. Urdu is right-to-left like Farsi |
 | Live AI translation (he mentioned ChatGPT) | ⬜ | Next step: translate products when the admin saves them and store the result, not on every visit |
 
@@ -99,3 +99,5 @@ Last updated: 26 December 2026
 - Registration has one box for reading the KVKK notice and agreeing to it. Ask the lawyer whether the two must be separate.
 - Order emails, cargo tracking numbers and invoices in the account do not exist yet.
 - The legal pages still mention an order confirmation email and cancelling from the account's order page. Neither exists: build them or have the lawyer reword (`mesafeli-satis`, `on-bilgilendirme`, `iade`, all languages).
+- The product search has only been tested on the demo data, not on Supabase.
+- Known small gaps: orders keep the Turkish product and type names in every language; unknown product, category, brand and legal addresses show the "not found" page but answer with status 200; `/kit` (the component overview) is public.
