@@ -5,17 +5,20 @@ import { ToastProvider } from '@/components/ui'
 import { getBrands, getCategories } from '@/lib/data/catalog'
 import { getSettings } from '@/lib/data/settings'
 import { siteUrl } from '@/components/shop/lib'
-import { BbStrip, SiteHeader, Wordmark } from '@/components/shop/site-header'
-import { BbFloat } from '@/components/shop/bb-float'
+import { BbStrip, SiteHeader } from '@/components/shop/site-header'
+import { hasSupabase } from '@/lib/supabase/env'
+import { BbCoinChip, BbCoinLink } from '@/components/shop/bb-float'
+import { BbPopup } from '@/components/shop/bb-popup'
 import { SiteFooter } from '@/components/shop/site-footer'
+import { Wheel } from '@/components/shop/wheel-mount'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('shop.meta')
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: t('title'), template: '%s · Lunamarket' },
+    title: { default: t('title'), template: '%s · Luna' },
     description: t('description'),
-    openGraph: { siteName: 'Lunamarket', type: 'website' },
+    openGraph: { siteName: 'Luna', type: 'website' },
   }
 }
 
@@ -30,13 +33,19 @@ export const viewport: Viewport = {
   colorScheme: 'light',
 }
 
-// Catalog and settings come from Supabase (request-time cookies) once keys exist, so they stream in Suspense.
+// No Suspense around the header: its data is cached, and a fallback that guessed its height made the page jump.
+// Whatever in it reads the pathname has its own boundary.
 async function Header() {
   const [categories, settings] = await Promise.all([getCategories(), getSettings()])
   return (
     <>
       <BbStrip settings={settings} />
-      <SiteHeader categories={categories} float={settings.bb_enabled ? <BbFloat /> : null} />
+      <SiteHeader categories={categories} coin={settings.bb_enabled ? <Suspense fallback={<BbCoinChip />}><BbCoinLink /></Suspense> : null} />
+      {settings.bb_enabled ? (
+        <Suspense>
+          <BbPopup percent={settings.bb_discount_percent} seconds={settings.bb_popup_seconds} />
+        </Suspense>
+      ) : null}
     </>
   )
 }
@@ -46,32 +55,25 @@ async function Footer() {
   return <SiteFooter categories={categories} brands={brands} settings={settings} />
 }
 
-function HeaderFallback() {
-  return (
-    <div className="border-b border-line">
-      <div className="mx-auto flex h-14 max-w-7xl items-center px-4 sm:h-18 sm:px-6 lg:px-8">
-        <Wordmark className="ms-10 lg:ms-0" />
-      </div>
-      <div className="h-14 md:hidden" />
-    </div>
-  )
-}
-
 export default async function ShopLayout({ children }: LayoutProps<'/[locale]'>) {
   const t = await getTranslations('shop.toast')
+  const td = await getTranslations('shop.demo')
   return (
     // touch-manipulation: no double-tap-zoom wait on controls. On the product page (phones) the fixed buy bar needs room
     // below the footer, and toasts lift above the bar while it is showing.
     <div className="flex min-h-svh flex-col [&_:is(a,button,summary,label,[role=button])]:touch-manipulation has-[[data-buybar]]:max-lg:pb-[calc(5rem+env(safe-area-inset-bottom))] has-[[data-buybar]:not([inert])]:max-lg:[--toast-offset:calc(5.5rem+env(safe-area-inset-bottom))]">
       <ToastProvider labels={{ region: t('region'), dismiss: t('dismiss') }}>
-        <Suspense fallback={<HeaderFallback />}>
-          <Header />
-        </Suspense>
+        {/* Outside Suspense and in normal flow: it never shifts the header in, and scrolls away with the page. */}
+        {hasSupabase ? null : <p className="bg-sunken px-4 py-1 text-center text-xs leading-snug text-muted">{td('note')}</p>}
+        <Header />
         <main id="icerik" tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
         <Suspense>
           <Footer />
+        </Suspense>
+        <Suspense>
+          <Wheel />
         </Suspense>
       </ToastProvider>
     </div>

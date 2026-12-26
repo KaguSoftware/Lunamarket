@@ -15,8 +15,9 @@ export type CarouselProps = {
   /**
    * "overlay": photo gallery, arrows and white dots over the image (arrows only with a mouse).
    * "below": a row of cards, arrows and dots under the track.
+   * "row": a dense row of cards; no dots, mouse arrows just above its end (in line with a section heading).
    */
-  variant?: "overlay" | "below";
+  variant?: "overlay" | "below" | "row";
   /** Slide width, e.g. "basis-full" (default) or "basis-[78%] sm:basis-1/3". */
   slideClassName?: string;
   /** Track extras, e.g. "gap-4". */
@@ -82,7 +83,8 @@ export function Carousel({ children, label, labels, variant = "overlay", slideCl
   const [rtl, setRtl] = useState(false);
   useEffect(() => setRtl(!!track.current && isRtl(track.current)), []);
   const edge = (more: boolean) => (more ? "transparent" : "#000");
-  const fade = overlay || n < 2 ? undefined : `linear-gradient(to ${rtl ? "left" : "right"}, ${edge(!atStart)}, #000 4rem, #000 calc(100% - 4rem), ${edge(!atEnd)})`;
+  const row = variant === "row";
+  const fade = overlay || row || n < 2 ? undefined : `linear-gradient(to ${rtl ? "left" : "right"}, ${edge(!atStart)}, #000 4rem, #000 calc(100% - 4rem), ${edge(!atEnd)})`;
   const arrow = (dir: "prev" | "next") => {
     const btn = (
     <IconButton
@@ -159,7 +161,14 @@ export function Carousel({ children, label, labels, variant = "overlay", slideCl
           </div>
         ))}
       </div>
-      {overlay ? (
+      {row ? (
+        atStart && atEnd ? null : (
+          <div className="absolute end-0 bottom-full mb-1 flex gap-2 pointer-coarse:hidden">
+            {arrow("prev")}
+            {arrow("next")}
+          </div>
+        )
+      ) : overlay ? (
         <>
           {n > 1 ? arrow("prev") : null}
           {n > 1 ? arrow("next") : null}
