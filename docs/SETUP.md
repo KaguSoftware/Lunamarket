@@ -1,6 +1,6 @@
-# Lunamarket: setup and go-live
+# Luna: setup and go-live
 
-The site runs in **demo mode** until Supabase keys are set. In demo mode, products, orders and settings come from `src/lib/data/mock.ts` and the images from `public/mock/`. Checkout "pays" without charging anything, and the admin is open without a login. Admin edits are kept in memory only, so they reset whenever the server restarts.
+The site runs in **demo mode** until Supabase keys are set. In demo mode, products, orders and settings come from `src/lib/data/mock.ts` and the images from `public/products/` and `public/mock/`. Checkout "pays" without charging anything, and the admin is open without a login. Admin edits are kept in memory only, so they reset whenever the server restarts.
 
 ## 1. Demo on Vercel (no keys)
 1. In Vercel, go to **Add New → Project** and import `KaguSoftware/Lunamarket`. No environment variables are needed. Deploy.
@@ -16,7 +16,9 @@ No Docker is needed. Everything runs against the cloud project.
    - `supabase/migrations/20261215000001_init.sql`
    - `supabase/migrations/20261215000002_payment_fixes.sql`
    - `supabase/migrations/20261215000003_admin_fixes.sql`
-   - optional sample catalogue: `supabase/seed.sql`
+   - `supabase/migrations/20261226000001_meeting_settings.sql`
+   - `supabase/migrations/20261226000002_product_options.sql` (apply it before the shop runs on Supabase: checkout and the admin need its columns)
+   - optional sample catalogue, **with invented prices and stock**: `supabase/seed.sql`
 3. **Authentication → URL Configuration**:
    - Site URL: `https://<shop domain>`
    - Redirect URLs: `https://<shop domain>/api/auth/confirm**` and `http://localhost:3000/api/auth/confirm**`

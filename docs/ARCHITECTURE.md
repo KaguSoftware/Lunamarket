@@ -1,4 +1,4 @@
-# Lunamarket architecture contract
+# Luna architecture contract
 
 Every agent reads this before writing code. It fixes names and ownership so that agents working in parallel never collide. If something here is wrong, flag it in your final report rather than silently diverging.
 
@@ -10,11 +10,11 @@ Every agent reads this before writing code. It fixes names and ownership so that
   - If the host starts with `admin.` (including `admin.localhost`), rewrite to `/admin/<path>`. Unauthenticated users go to `/admin/giris` (the login page).
   - On the shop host, requests to `/admin` or `/admin/*` get a 404. Everything else goes through next-intl locale handling.
   - Refresh the Supabase session cookie (the standard @supabase/ssr pattern) only when Supabase env vars exist.
-- Shop locales come from `src/i18n/config.ts`: `locales = ['tr','en'] as const`, `defaultLocale = 'tr'`, `localePrefix: 'as-needed'` (Turkish has no prefix, English uses `/en`). `dirOf(locale)` returns `'ltr'` for now; Farsi (`fa`, `rtl`) is added later by extending the array.
-- The admin locale comes from the `admin_locale` cookie (default `tr`) and uses the same message files.
+- Shop locales come from `src/i18n/config.ts`: `locales = ['tr','en','fr','fa'] as const`, `defaultLocale = 'tr'`, `localePrefix: 'as-needed'` (Turkish has no prefix, the others use `/en`, `/fr` and `/fa`). `dirOf(locale)` returns `'rtl'` for Farsi. Missing texts fall back to English, then Turkish (`loc()` in `src/components/shop/lib.ts`).
+- The admin locale comes from the `admin_locale` cookie (default `tr`). The admin is Turkish/English only, so there is no `admin.json` for French or Farsi.
 
 ## Messages (i18n)
-- Messages are split by namespace, one file per namespace per locale: `messages/{tr,en}/{common,shop,account,checkout,admin}.json`. They are merged in `src/i18n/request.ts`.
+- Messages are split by namespace, one file per namespace per locale: `messages/<locale>/{common,shop,account,checkout,bb,wheel}.json`, plus `admin.json` for tr and en. They are merged in `src/i18n/request.ts`.
 - **Each agent edits only the namespace it owns.** `common` is owned by infra (nav, footer, generic buttons, errors).
 - No hardcoded user-facing strings in components.
 
@@ -32,8 +32,8 @@ Every agent reads this before writing code. It fixes names and ownership so that
 - Money is stored as **integer kuruş**. Format it with `formatTRY(kurus, locale)` from `src/lib/money.ts`.
 
 ```ts
-type Locale = 'tr' | 'en'
-type Localized = { tr: string; en?: string }        // fa later
+type Locale = 'tr' | 'en' | 'fr' | 'fa'
+type Localized = { tr: string; en?: string; fr?: string; fa?: string }
 type Brand = { id: string; slug: string; name: string; logo_url: string | null }
 type Category = { id: string; slug: string; name: Localized; image_url: string | null; position: number }
 type ProductImage = { id: string; url: string; position: number; alt: string | null }
@@ -41,10 +41,11 @@ type Product = {
   id: string; slug: string; name: Localized; description: Localized
   price_kurus: number; compare_at_kurus: number | null; stock: number; active: boolean
   brand_id: string | null; category_id: string | null; images: ProductImage[]; created_at: string
+  options?: Localized[]   // types the buyer must choose; identified by the Turkish label, sharing price and stock
 }
 type OrderStatus = 'pending_payment' | 'paid' | 'preparing' | 'shipped' | 'delivered' | 'cancelled' | 'failed'
 type Address = { full_name: string; phone: string; city: string; district: string; line: string; postal_code?: string }
-type OrderItem = { product_id: string; name: string; price_kurus: number; qty: number; image_url: string | null }
+type OrderItem = { product_id: string; name: string; option?: string | null; price_kurus: number; qty: number; image_url: string | null }
 type Order = {
   id: string; number: string; user_id: string | null; email: string; status: OrderStatus
   subtotal_kurus: number; shipping_kurus: number; total_kurus: number
@@ -54,6 +55,8 @@ type Profile = { id: string; full_name: string | null; phone: string | null; rol
 type SiteSettings = {
   bb_enabled: boolean; bb_discount_percent: number; bb_text: Localized
   contact_phone: string; contact_email: string; shipping_flat_kurus: number; free_shipping_over_kurus: number
+  bb_popup_seconds: number; bank_info: string
+  wheel_enabled: boolean; wheel_slices: { label: Localized; chance: 'low' | 'normal' | 'high' }[]
 }
 ```
 Slugs are generated from the Turkish name in a DB trigger (handling ğ, ü, ş, ı, ö and ç), with uniqueness suffixes. The UI never shows them.
@@ -64,6 +67,7 @@ Slugs are generated from the Turkish name in a DB trigger (handling ğ, ü, ş, 
 - `src/components/ui/*`: Button, IconButton, Input, Textarea, Select, Combobox, Menu (dropdown), Checkbox, Radio, Switch, NumberStepper, ImageUploader (drag reorder), Dialog/ConfirmDialog, Drawer, Toast (with undo action), Tabs, Carousel, Badge, Skeleton, EmptyState. **No browser-default controls anywhere.**
 - `src/components/icons/*`: custom SVG icons as components with `size` and optical-nudge props. No icon libraries.
 - RTL-ready: logical properties only.
+- Popups that open by themselves go through `claimPopup`/`releasePopup` in `src/components/shop/popup-gate.ts`, so two never overlap.
 
 ## Feature ownership (Phase 2)
 | Area | Owns |
