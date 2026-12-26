@@ -1,1 +1,48 @@
-{}
+{
+  "soon": "Yakında",
+  "coinAria": "BB Token nedir? Yakında",
+  "meta": {
+    "title": "BB Token (Blue Bridge) yakında",
+    "description": "Blue Bridge BB Token henüz kullanıma açık değil. Planlanan indirimi ve nasıl işlemesinin öngörüldüğünü okuyun."
+  },
+  "page": {
+    "title": "BB Token",
+    "subtitle": "Blue Bridge",
+    "intro": "BB Token (Blue Bridge), mağazamız için planlanan bir cüzdan ve token türüdür. Amaç, ödemesini BB ile yapanlara ek indirim sunmaktır.",
+    "benefit": "BB ile ödemede planlanan ek %{percent} indirim",
+    "benefitNoPercent": "BB ile ödemede planlanan ek indirim",
+    "benefitNote": "Oran henüz kesinleşmedi.",
+    "statusTitle": "BB henüz kullanılamıyor",
+    "status1": "Sizin bir şey yapmanız ya da ödeme yapmanız gerekmiyor.",
+    "status2": "Koşullar bu sayfada duyurulacak.",
+    "status3": "BB, ancak yasal gereklilikler yerine getirildiğinde kullanıma açılacak.",
+    "stepsTitle": "Nasıl işlemesi planlanıyor",
+    "step1Title": "Koşullar duyurulur",
+    "step1Text": "BB’nin nasıl kullanılacağı önce bu sayfada açıklanacak.",
+    "step2Title": "Ödemede BB seçeneği",
+    "step2Text": "Planımız, ödeme adımında BB ile ödeme seçeneği sunmak.",
+    "step3Title": "Ek indirim",
+    "step3Text": "Planımız, ek indirimi sipariş tutarından düşmek.",
+    "faqTitle": "Sık sorulan sorular",
+    "q1": "Bir şey yapmam gerekiyor mu?",
+    "a1": "Hayır. Kayıt olmanız, başvurmanız ya da ödeme yapmanız gerekmiyor.",
+    "q2": "BB’yi bugün kullanabilir miyim?",
+    "a2": "Hayır. BB henüz kullanıma açık değil.",
+    "q3": "Normal ödeme devam edecek mi?",
+    "a3": "Evet. Kartla ödeme, iyzico üzerinden devam eder.",
+    "back": "Alışverişe dön"
+  },
+  "popup": {
+    "title": "BB ile planlanan ek %{percent} indirim",
+    "titleNoPercent": "BB ile planlanan ek indirim",
+    "text": "BB henüz kullanılamıyor; şimdilik bir şey yapmanız gerekmiyor.",
+    "more": "Daha fazla bilgi",
+    "close": "Kapat"
+  },
+  "line": {
+    "title": "BB ile planlanan ek %{percent} indirim",
+    "titleNoPercent": "BB ile planlanan ek indirim",
+    "text": "BB henüz kullanılamıyor ve bu siparişin tutarını değiştirmez. Koşullar BB sayfasında duyurulacak.",
+    "more": "BB sayfasını yeni sekmede aç"
+  }
+}

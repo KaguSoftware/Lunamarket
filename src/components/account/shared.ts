@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { latinDigits } from '@/lib/fold'
 
 // What every account Server Action returns to its form. Messages are already translated.
 export type FormState = {
@@ -34,6 +35,7 @@ const name = z.string().trim().min(2, 'nameShort').max(80, 'tooLong')
 const phone = z
   .string()
   .trim()
+  .overwrite(latinDigits)
   .regex(/^\+?[\d\s()-]+$/, 'phoneInvalid')
   .refine((v) => v.replace(/\D/g, '').length >= 10 && v.replace(/\D/g, '').length <= 15, 'phoneInvalid')
 const text = (max: number) => z.string().trim().min(1, 'required').max(max, 'tooLong')
@@ -61,7 +63,7 @@ export const addressSchema = z.object({
   city: text(60),
   district: text(60),
   line: text(250),
-  postalCode: z.union([z.literal(''), z.string().regex(/^\d{5}$/, 'postalInvalid')]),
+  postalCode: z.union([z.literal(''), z.string().overwrite(latinDigits).regex(/^\d{5}$/, 'postalInvalid')]),
 })
 
 /** FormData -> plain strings (files and missing fields become ''). */
@@ -72,8 +74,12 @@ export const fromForm = (fd: FormData) =>
 export function safePath(v: unknown, fallback = '/hesap'): string {
   if (typeof v !== 'string' || !v.startsWith('/') || /[\\\u0000-\u001f\u007f\s]/.test(v)) return fallback
   const u = new URL(v, 'http://x')
-  return u.origin === 'http://x' ? u.pathname + u.search : fallback
+  // Dot segments can collapse into "//host" ("/.//x"), and dropping a locale can expose an empty segment ("/en//x"):
+  // a local path has no empty segment and no encoded slash or backslash.
+  return u.origin === 'http://x' && !/\/\/|%2f|%5c/i.test(u.pathname) ? u.pathname + u.search : fallback
 }
 /** Like safePath but drops a leading locale segment, because next-intl re-adds it. */
-export const safeNext = (v: unknown, fallback = '/hesap') =>
-  safePath(v, fallback).replace(/^\/(tr|en)(?=\/|$|\?)/, '') || fallback
+export function safeNext(v: unknown, fallback = '/hesap') {
+  const path = safePath(v, fallback).replace(/^\/(tr|en|fr|fa)(?=\/|$|\?)/, '')
+  return path.startsWith('?') ? `/${path}` : path || fallback
+}

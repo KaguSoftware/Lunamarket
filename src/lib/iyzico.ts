@@ -45,6 +45,9 @@ async function post<T>(path: string, payload: object): Promise<T & IyzicoError> 
   return (await res.json()) as T & IyzicoError // 4xx bodies carry status: 'failure' + errorCode
 }
 
+/** iyzico's pages and messages exist in Turkish and English only. */
+export const iyzicoLocale = (locale: string) => (locale === 'tr' ? 'tr' : 'en')
+
 // Amounts go to iyzico as decimal TRY strings; we keep kuruş everywhere else.
 export const toTRY = (kurus: number) => (kurus / 100).toFixed(2)
 
@@ -72,11 +75,11 @@ export const initializeCheckoutForm = (params: CheckoutFormInit) =>
     '/payment/iyzipos/checkoutform/initialize/auth/ecom', params)
 
 // conversationId is deliberately not sent, so the one in the reply is iyzico's stored value, not an echo.
-export const retrieveCheckoutForm = (token: string, locale: 'tr' | 'en' = 'tr') =>
+export const retrieveCheckoutForm = (token: string, locale: string = 'tr') =>
   post<{
     token?: string; paymentStatus?: string; paymentId?: string; paidPrice?: number; price?: number
     currency?: string; basketId?: string; fraudStatus?: number
-  }>('/payment/iyzipos/checkoutform/auth/ecom/detail', { locale, token })
+  }>('/payment/iyzipos/checkoutform/auth/ecom/detail', { locale: iyzicoLocale(locale), token })
 
 // Webhook X-IYZ-SIGNATURE-V3 for HPP/Checkout Form, per https://docs.iyzico.com/en/advanced/webhook:
 // hex(HMAC-SHA256(secretKey + iyziEventType + iyziPaymentId + token + paymentConversationId + status, secretKey)).

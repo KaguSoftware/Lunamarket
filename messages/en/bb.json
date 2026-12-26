@@ -1,1 +1,48 @@
-{}
+{
+  "soon": "Coming soon",
+  "coinAria": "What is BB Token? Coming soon",
+  "meta": {
+    "title": "BB Token (Blue Bridge), coming soon",
+    "description": "The Blue Bridge BB Token is not available yet. Read about the planned discount and how it is meant to work."
+  },
+  "page": {
+    "title": "BB Token",
+    "subtitle": "Blue Bridge",
+    "intro": "BB Token (Blue Bridge) is a kind of wallet and token planned for our shop. The aim is to give an extra discount to people who pay with BB.",
+    "benefit": "A planned extra {percent}% off when paying with BB",
+    "benefitNoPercent": "A planned extra discount when paying with BB",
+    "benefitNote": "The rate is not final yet.",
+    "statusTitle": "BB is not available yet",
+    "status1": "You do not need to do or pay anything.",
+    "status2": "The conditions will be announced on this page.",
+    "status3": "BB will only launch once the legal requirements are met.",
+    "stepsTitle": "How it is meant to work",
+    "step1Title": "Conditions are announced",
+    "step1Text": "How BB can be used will be explained on this page first.",
+    "step2Title": "BB as an option at checkout",
+    "step2Text": "The plan is to offer paying with BB at the payment step.",
+    "step3Title": "The extra discount",
+    "step3Text": "The plan is to take the extra discount off the order total.",
+    "faqTitle": "Frequently asked questions",
+    "q1": "Do I need to do anything?",
+    "a1": "No. There is nothing to sign up for, apply for or pay.",
+    "q2": "Can I use BB today?",
+    "a2": "No. BB is not available yet.",
+    "q3": "Will normal payment stay?",
+    "a3": "Yes. You can keep paying by card through iyzico.",
+    "back": "Back to the shop"
+  },
+  "popup": {
+    "title": "A planned extra {percent}% off with BB",
+    "titleNoPercent": "A planned extra discount with BB",
+    "text": "BB is not available yet, and there is nothing you need to do for now.",
+    "more": "Read more",
+    "close": "Close"
+  },
+  "line": {
+    "title": "A planned extra {percent}% off with BB",
+    "titleNoPercent": "A planned extra discount with BB",
+    "text": "BB is not available yet and does not change the total of this order. Conditions will be announced on the BB page.",
+    "more": "Open the BB page in a new tab"
+  }
+}

@@ -10,8 +10,12 @@ export type InputProps = Omit<ComponentProps<"input">, "prefix"> &
     fieldClassName?: string;
   };
 
+// Addresses, numbers and passwords are typed left to right even on a right-to-left page.
+const LTR = ["email", "tel", "password", "url", "numeric", "decimal"];
+
 export function Input({ label, hint, error, prefix, suffix, id, className, fieldClassName, required, ...props }: InputProps) {
   const autoId = useId();
+  const ltr = LTR.includes(props.type ?? "") || LTR.includes(props.inputMode ?? "");
   const inputId = id ?? autoId;
   return (
     <Field id={inputId} label={label} hint={hint} error={error} required={required} className={fieldClassName}>
@@ -19,6 +23,7 @@ export function Input({ label, hint, error, prefix, suffix, id, className, field
         {prefix ? <span className="shrink-0 font-bold text-muted">{prefix}</span> : null}
         <input
           id={inputId}
+          dir={ltr ? "ltr" : undefined}
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(inputId, hint, error)}

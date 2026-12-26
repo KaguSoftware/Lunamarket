@@ -1,12 +1,15 @@
 {
   "meta": {
-    "title": "Lunamarket: honey, protein, baby, cleaning and pet food",
-    "description": "Honey, whey protein, baby products, Blue Bubble detergents, Bepurna canned food and BioPaw pet food from Luna Trading. Fast shipping, secure payment with iyzico."
+    "title": "Luna: personal care, baby, cleaning, food and pet food",
+    "description": "Skin, hair and personal care, baby and cleaning products, canned food, pasta, honey, protein and pet food. Fast shipping, secure payment with iyzico."
+  },
+  "demo": {
+    "note": "Demo: prices and stock are examples."
   },
   "header": {
-    "home": "Lunamarket home",
+    "home": "Luna home",
     "search": "Search products",
-    "searchPlaceholder": "Honey, protein, detergent…",
+    "searchPlaceholder": "Shampoo, detergent, canned food…",
     "searchSubmit": "Search",
     "account": "My account",
     "cart": "My cart",
@@ -20,10 +23,8 @@
   "bb": {
     "soon": "Coming soon",
     "alt": "BB Token",
-    "title": "Exclusive discounts for BB Token holders",
-    "text": "BB Token holders will soon get an extra discount on every order. This isn’t active yet; we’ll announce it here when it is.",
-    "note": "BB Token discounts coming soon",
-    "hide": "Hide the BB Token badge"
+    "title": "A planned extra discount with BB Token",
+    "note": "A planned extra discount with BB Token"
   },
   "footer": {
     "categories": "Categories",
@@ -36,6 +37,7 @@
     "secured": "Payment secured by iyzico",
     "securedText": "Your card details never reach us; iyzico’s secure form handles them.",
     "brands": "Our brands",
+    "bank": "Bank details",
     "tagline": "Everyday essentials for your home, from brands you trust."
   },
   "legalNav": {
@@ -47,20 +49,53 @@
     "cerez": "Cookie policy"
   },
   "home": {
-    "heroTitle": "Everyday home essentials, on one shelf.",
-    "heroText": "From highland honey to baby shampoo, natural detergent to cat food. Products picked by Luna Trading, delivered to your door fast.",
-    "heroCta": "Start shopping",
-    "heroSecondary": "New arrivals",
     "categoriesTitle": "Categories",
-    "brandsTitle": "Our brands",
-    "brandsText": "Tap a logo to see all of that brand’s products.",
-    "newTitle": "New arrivals",
+    "categoryCount": "{count, plural, =0 {Coming soon} one {# product} other {# products}}",
+    "look": "Take a look",
+    "hero": {
+      "title": "Bepurna canned food and pasta",
+      "text": "From tuna to tomato paste, green peas to spaghetti, for your kitchen cupboard.",
+      "cta": "See Bepurna products",
+      "alt": "Bepurna cans and three kinds of pasta"
+    },
+    "skin": {
+      "title": "Relieve skin care",
+      "text": "Serums, creams, toner and face foam"
+    },
+    "hair": {
+      "title": "Neutrevo Professional",
+      "text": "Hair care in five types"
+    },
+    "pasta": {
+      "title": "Durum wheat pasta",
+      "text": "Spaghetti, shells and macaroni"
+    },
+    "cleaning": {
+      "title": "Home cleaning",
+      "text": "Glass, dishes, laundry and surfaces"
+    },
+    "bbTitle": "BB Token",
+    "dishwasher": {
+      "title": "For your dishwasher",
+      "text": "Pink Home gel, rinse aid and machine cleaner"
+    },
+    "shower": {
+      "title": "Shower gels",
+      "text": "The Denlux and Galaxy ranges"
+    },
+    "blueBubble": {
+      "title": "Blue Bubble",
+      "text": "Laundry detergent, degreaser and hand soap"
+    },
+    "offersTitle": "Offers",
+    "brandsTitle": "Brands",
     "seeAll": "See all",
-    "trustTitle": "Why Lunamarket?",
+    "seeAllIn": "All {name}",
+    "trustTitle": "Why Luna?",
     "trust": {
       "shipping": {
         "title": "Fast shipping",
-        "text": "Your order ships the same day or the next business day."
+        "text": "Your order ships within 1–3 working days."
       },
       "payment": {
         "title": "Secure payment with iyzico",
@@ -68,13 +103,16 @@
       },
       "returns": {
         "title": "Easy returns",
-        "text": "Return within 14 days, no reason needed."
+        "text": "Return it within 14 days; some products are excepted."
       }
-    },
-    "categoryCount": "{count, plural, =0 {Coming soon} one {# product} other {# products}}"
+    }
   },
   "product": {
     "addToCart": "Add to cart",
+    "allInCart": "Only {count} in stock, and they are all in your cart.",
+    "chooseOption": "Choose type",
+    "optionLegend": "Choose a type",
+    "optionError": "Please choose a type.",
     "soldOut": "Sold out",
     "added": "Added to cart",
     "goToCart": "Go to cart",
@@ -122,8 +160,8 @@
     "emptyTitle": "No products match",
     "emptyText": "Clear the filters to see every product.",
     "clear": "Clear filters",
-    "categoryDescription": "Shop {name} at Lunamarket. Fast shipping and secure payment with iyzico.",
-    "brandDescription": "Every {name} product at Lunamarket.",
+    "categoryDescription": "Shop {name} at Luna. Fast shipping and secure payment with iyzico.",
+    "brandDescription": "Every {name} product at Luna.",
     "brandTitle": "{name} products",
     "filters": "Filters",
     "filterButton": "Filter",
@@ -138,9 +176,10 @@
     "emptyTitle": "We couldn’t find anything for “{q}”",
     "emptyText": "Check the spelling or try a shorter word. You can also browse the categories.",
     "prompt": "Type the product you’re looking for.",
-    "description": "Search products at Lunamarket."
+    "description": "Search products at Luna."
   },
   "cart": {
+    "option": "Type: {option}",
     "title": "My cart",
     "empty": "Your cart is empty",
     "emptyText": "Add products you like and they’ll show up here.",
@@ -189,6 +228,8 @@
     "address": "Address",
     "hours": "Opening hours",
     "hoursValue": "Weekdays 09.00–18.00",
+    "bank": "Bank details",
+    "whatsapp": "Send a message",
     "addressValue": "[ADDRESS]",
     "faqLink": "Your answer may be here: Frequently asked questions"
   },
@@ -198,19 +239,19 @@
     "docs": {
       "mesafeli-satis": {
         "title": "Distance sales agreement",
-        "description": "The distance sales agreement setting out the rights and obligations of the buyer and seller for orders placed on Lunamarket.",
+        "description": "The distance sales agreement setting out the rights and obligations of the buyer and seller for orders placed on Luna.",
         "sections": [
           {
             "h": "Parties",
             "p": [
               "Seller: [COMPANY TITLE], Address: [ADDRESS], MERSIS No: [MERSIS NO], Tax Office and No: [TAX OFFICE AND NO], Phone: [PHONE], Email: [EMAIL], KEP Address: [KEP ADDRESS].",
-              "Buyer: the natural or legal person who places an order on the Lunamarket website and provides their name, address and contact details during the order."
+              "Buyer: the natural or legal person who places an order on the Luna website and provides their name, address and contact details during the order."
             ]
           },
           {
             "h": "Subject of the agreement",
             "p": [
-              "This agreement governs the rights and obligations of the parties regarding the sale and delivery of products ordered electronically by the buyer on the Lunamarket website.",
+              "This agreement governs the rights and obligations of the parties regarding the sale and delivery of products ordered electronically by the buyer on the Luna website.",
               "The agreement has been prepared in accordance with Consumer Protection Law No. 6502 and the Distance Contracts Regulation."
             ]
           },
@@ -354,7 +395,7 @@
       },
       "iade": {
         "title": "Returns and right of withdrawal",
-        "description": "Information on the 14-day right of withdrawal, the return process and non-returnable products for Lunamarket orders.",
+        "description": "Information on the 14-day right of withdrawal, the return process and non-returnable products for Luna orders.",
         "sections": [
           {
             "h": "14-day right of withdrawal",
@@ -402,12 +443,12 @@
       },
       "gizlilik": {
         "title": "Privacy policy",
-        "description": "The privacy policy explaining how Lunamarket collects, uses and protects your information when you use the website.",
+        "description": "The privacy policy explaining how Luna collects, uses and protects your information when you use the website.",
         "sections": [
           {
             "h": "Scope",
             "p": [
-              "This policy explains how your information is handled when you visit or shop on the Lunamarket website operated by [COMPANY TITLE].",
+              "This policy explains how your information is handled when you visit or shop on the Luna website operated by [COMPANY TITLE].",
               "Detailed information on the processing of your personal data is available in the Privacy Notice under Law No. 6698."
             ]
           },
@@ -457,7 +498,7 @@
       },
       "cerez": {
         "title": "Cookie policy",
-        "description": "The cookie policy explaining how Lunamarket uses only the cookies strictly necessary for the site to work.",
+        "description": "The cookie policy explaining how Luna uses only the cookies strictly necessary for the site to work.",
         "sections": [
           {
             "h": "What is a cookie",
@@ -468,7 +509,7 @@
           {
             "h": "Cookies we use",
             "p": [
-              "Lunamarket uses only cookies that are strictly necessary for the site to work. These are a session cookie that keeps you securely signed in to your account and a language cookie that remembers your language preference.",
+              "Luna uses only cookies that are strictly necessary for the site to work. These are a session cookie that keeps you securely signed in to your account and a language cookie that remembers your language preference.",
               "Because these cookies are essential for the site's basic functions, they are used without requiring your explicit consent under the KVKK."
             ]
           },
@@ -499,7 +540,7 @@
   },
   "faq": {
     "title": "Frequently asked questions",
-    "description": "Answers to the most common questions about ordering, payment, shipping, returns and invoices at Lunamarket.",
+    "description": "Answers to the most common questions about ordering, payment, shipping, returns and invoices at Luna.",
     "items": [
       {
         "q": "When will my order arrive, and how much is shipping?",
@@ -519,7 +560,7 @@
       },
       {
         "q": "How can I track my order?",
-        "a": "Sign in to your account and go to My Orders to see your order status and cargo tracking number. For guest orders, tracking information is sent to your email address."
+        "a": "If you were signed in when you ordered, you can see the order’s status under My orders in your account. If you ordered as a guest, contact us with your order number to ask about its status."
       },
       {
         "q": "Can I return a product?",
@@ -530,22 +571,22 @@
         "a": "If the package is damaged, have the courier draw up a report before accepting it. If the product turns out damaged or incomplete, write to us with photos; we will replace it free of charge or refund its price."
       },
       {
-        "q": "How is my invoice sent?",
-        "a": "An e-Archive invoice is issued for every order and sent to your email address. You can also find it in the order details in your account."
+        "q": "How do I get my invoice?",
+        "a": "Your invoice is not shown in your account. To ask for it, or about anything on it, contact us with your order number."
       },
       {
         "q": "Can I get a discount with BB Token?",
-        "a": "BB Token discounts are coming soon. We will let you know through our website and email announcements as soon as they are available."
+        "a": "No, BB Token is not available yet. The conditions of the planned extra discount will be announced on the BB page."
       },
       {
         "q": "How can I reach you?",
-        "a": "You can reach us at [PHONE] on weekdays from 09.00 to 18.00, or at [EMAIL] at any time. You can also use the form on our contact page."
+        "a": "You can call us on {phone} on weekdays from 09:00 to 18:00, or e-mail us at {email}."
       }
     ]
   },
   "contact": {
     "title": "Contact",
-    "description": "Get in touch with Lunamarket for questions, orders and suggestions.",
+    "description": "Get in touch with Luna for questions, orders and suggestions.",
     "lead": "Feel free to write to us about your order, our products or anything else on your mind. We are happy to help on weekdays from 09.00 to 18.00."
   }
 }

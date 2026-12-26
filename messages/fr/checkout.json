@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "title": "Paiement",
+    "resultTitle": "Résultat de la commande"
+  },
+  "title": "Finaliser la commande",
+  "steps": {
+    "label": "Étapes de la commande",
+    "progress": "Étape {current} / {total}",
+    "contact": "Coordonnées et adresse",
+    "delivery": "Livraison",
+    "payment": "Paiement"
+  },
+  "signIn": {
+    "prompt": "Vous avez un compte ?",
+    "link": "Connectez-vous",
+    "guest": "Vous pouvez aussi commander sans créer de compte."
+  },
+  "fields": {
+    "email": {
+      "label": "E-mail",
+      "hint": "Si nécessaire, nous vous contacterons à cette adresse au sujet de votre commande.",
+      "error": "Saisissez une adresse e-mail valide."
+    },
+    "full_name": {
+      "label": "Nom et prénom",
+      "hint": "Nom et prénom de la personne qui réceptionnera la commande.",
+      "error": "Saisissez votre nom et votre prénom."
+    },
+    "phone": {
+      "label": "Téléphone portable",
+      "hint": "Exemple : 0532 123 45 67",
+      "error": "Saisissez le numéro au format 0532 123 45 67."
+    },
+    "city": {
+      "label": "Province",
+      "error": "Saisissez la province."
+    },
+    "district": {
+      "label": "District",
+      "error": "Saisissez le district."
+    },
+    "line": {
+      "label": "Adresse complète",
+      "hint": "Quartier, rue, numéro de l’immeuble et de l’appartement.",
+      "error": "Saisissez l’adresse complète."
+    },
+    "postal_code": {
+      "label": "Code postal (facultatif)",
+      "error": "Le code postal doit comporter 5 chiffres."
+    }
+  },
+  "delivery": {
+    "legend": "Mode de livraison",
+    "standard": "Livraison standard",
+    "standardHint": "Votre commande est emballée avec soin et livrée à votre adresse par notre transporteur partenaire.",
+    "freeOver": "Livraison offerte à partir de {amount} d’achat.",
+    "addMore": "Ajoutez encore {amount} d’articles pour bénéficier de la livraison offerte."
+  },
+  "review": {
+    "title": "Vérifiez vos informations",
+    "contact": "Coordonnées",
+    "address": "Adresse de livraison",
+    "delivery": "Livraison",
+    "edit": "Modifier"
+  },
+  "summary": {
+    "title": "Récapitulatif",
+    "items": "{count, plural, one {# article} other {# articles}}",
+    "qty": "Qté : {count}",
+    "option": "Variante : {option}",
+    "subtotal": "Articles",
+    "shipping": "Livraison",
+    "free": "Offerte",
+    "total": "Total",
+    "loading": "Préparation de votre panier…",
+    "removed": "Certains articles ne sont plus en vente. Nous les avons retirés de votre panier."
+  },
+  "legal": {
+    "accept": "J’ai lu et j’accepte le <sales>Contrat de vente à distance</sales> (Mesafeli Satış Sözleşmesi) et le <info>Formulaire d’information préalable</info> (Ön Bilgilendirme Formu).",
+    "error": "Acceptez les documents contractuels pour continuer."
+  },
+  "trust": {
+    "title": "Vos données de carte sont protégées par iyzico.",
+    "text": "Vous saisissez votre carte sur la page sécurisée d’iyzico. Ces données ne nous parviennent jamais."
+  },
+  "actions": {
+    "next": "Continuer",
+    "back": "Retour",
+    "pay": "Payer {amount}",
+    "paying": "Redirection vers la page de paiement sécurisée d’iyzico…"
+  },
+  "empty": {
+    "title": "Votre panier est vide",
+    "text": "Ajoutez des produits à votre panier avant de passer au paiement.",
+    "cta": "Faire mes achats"
+  },
+  "errors": {
+    "invalid_form": "Certaines informations sont manquantes ou incorrectes. Veuillez corriger les champs signalés.",
+    "invalid_items": "Il y a un problème avec votre panier. Veuillez le vérifier.",
+    "invalid_email": "Saisissez une adresse e-mail valide.",
+    "invalid_address": "L’adresse est incomplète. Veuillez la vérifier.",
+    "product_unavailable": "Un article de votre panier n’est plus en vente. Veuillez vérifier votre panier.",
+    "invalid_quantity": "La quantité d’un article n’est pas valide. Veuillez vérifier votre panier.",
+    "insufficient_stock": "Le stock d’un article est insuffisant. Veuillez réduire la quantité.",
+    "shipping_mismatch": "Les frais de livraison ont changé. Actualisez la page et réessayez.",
+    "payment_start": "Impossible d’ouvrir la page de paiement. Votre carte n’a pas été débitée. Veuillez réessayer dans un instant.",
+    "unavailable": "Le paiement est momentanément indisponible. Veuillez réessayer plus tard.",
+    "generic": "Une erreur s’est produite. Votre carte n’a pas été débitée. Veuillez réessayer.",
+    "invalid_option": "La variante d’un article de votre panier n’est plus valable. Veuillez vérifier votre panier."
+  },
+  "result": {
+    "number": "Votre numéro de commande",
+    "total": "Total",
+    "status": "Statut",
+    "demo": "Mode démo : aucun paiement réel n’a été effectué.",
+    "home": "Continuer mes achats",
+    "orders": "Mes commandes",
+    "contact": "Contactez-nous : {phone} · {email}",
+    "success": {
+      "title": "Merci, votre commande est enregistrée",
+      "text": "Votre paiement est confirmé. Nous vous conseillons de noter votre numéro de commande.",
+      "nextTitle": "Et maintenant ?",
+      "next1": "Nous préparons votre commande et la remettons au transporteur.",
+      "next2": "Vous pouvez suivre son statut sur la page « Mes commandes » de votre compte ou en nous appelant."
+    },
+    "failed": {
+      "title": "Paiement non abouti",
+      "text": "Votre carte n’a pas été débitée. Votre panier est conservé, vous pouvez réessayer.",
+      "retry": "Réessayer"
+    },
+    "review": {
+      "title": "Paiement reçu, nous allons vous appeler",
+      "text": "Votre paiement nous est bien parvenu, mais un article de votre commande s’est trouvé en rupture de stock au même moment. Ne vous inquiétez pas : nous vous contacterons au plus vite pour compléter l’article ou vous rembourser intégralement."
+    },
+    "pending": {
+      "title": "Paiement pas encore confirmé",
+      "text": "Le paiement a été interrompu ou est en attente de validation. Si votre carte a été débitée, nous vous contacterons."
+    },
+    "unknown": {
+      "title": "Commande introuvable",
+      "text": "Nous ne pouvons pas afficher cette commande. Si vous pensez qu’il y a un problème, contactez-nous."
+    }
+  },
+  "statuses": {
+    "pending_payment": "En attente de paiement",
+    "paid": "Payée",
+    "preparing": "En préparation",
+    "shipped": "Expédiée",
+    "delivered": "Livrée",
+    "cancelled": "Annulée",
+    "failed": "Paiement échoué"
+  }
+}

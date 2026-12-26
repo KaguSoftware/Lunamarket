@@ -1,0 +1,12 @@
+{
+  "title": "Roue de la chance",
+  "intro": "Vous pouvez tourner la roue une seule fois.",
+  "close": "Fermer",
+  "spin": "Tourner la roue",
+  "spinning": "La roue tourne…",
+  "prizes": "Lots de la roue",
+  "result": "La roue indique :",
+  "demo": "Ceci est une démo : les lots de la roue ne sont pas utilisables pour le moment. Ils pourront bientôt être utilisés à la page de paiement.",
+  "odds": "Tous les lots n’ont pas la même probabilité d’être tirés.",
+  "error": "La roue n’a pas pu tourner. Veuillez réessayer."
+}

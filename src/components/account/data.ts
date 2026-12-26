@@ -3,7 +3,7 @@ import { hasSupabase } from '@/lib/supabase/env'
 import { createServerSupabase } from '@/lib/supabase/server'
 import type { AccountAddress } from './shared'
 
-// Needs addresses.is_default (boolean, one true per user): see the SQL in the accounts report; not in the init migration yet.
+// addresses.is_default: at most one true per user (unique index in the init migration).
 const COLS = 'id, label, full_name, phone, city, district, line, postal_code, is_default'
 
 // shortcut: mock data for the UI review only; mutations are disabled in mock mode

@@ -4,30 +4,31 @@ import { useState, type ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { CheckIcon, GlobeIcon, MenuIcon, UserIcon } from '@/components/icons'
 import { Drawer, IconButton, Menu } from '@/components/ui'
-import { locales } from '@/i18n/config'
+import { localeNames, locales } from '@/i18n/config'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
+import type { Locale } from '@/lib/types'
 
-/** TR / EN switch that keeps the current page and query. */
+/** Language switch that keeps the current page and query. */
 export function LanguageMenu() {
-  const t = useTranslations('common.language')
   const th = useTranslations('shop.header')
-  const locale = useLocale()
+  const locale = useLocale() as Locale
   const pathname = usePathname()
   const router = useRouter()
   return (
     <Menu
       variant="ghost"
       align="end"
-      aria-label={th('language', { current: t(locale) })}
+      aria-label={th('language', { current: localeNames[locale] })}
       className="gap-1! px-2.5! sm:gap-1.5! sm:px-3!"
       items={locales.map((l) => ({
-        label: t(l),
+        label: localeNames[l],
+        lang: l,
         icon: l === locale ? <CheckIcon /> : <span className="block size-5" />,
         onSelect: () => router.replace(pathname + window.location.search, { locale: l, scroll: false }),
       }))}
     >
       <GlobeIcon size={20} />
-      <span className="text-sm uppercase">{locale}</span>
+      <span className="text-sm uppercase">{locale === 'fa' ? 'فا' : locale}</span>
     </Menu>
   )
 }

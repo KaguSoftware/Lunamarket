@@ -5,7 +5,7 @@ import { buttonClass, type ButtonSize, type ButtonVariant } from "./button";
 import { cn } from "./cn";
 import { isPrintable, matchTypeahead, nextEnabled, popoverPanel, useAnchoredPopover, useTypeahead } from "./popover";
 
-export type MenuItem = { label: string; onSelect: () => void; icon?: ReactNode; danger?: boolean; disabled?: boolean };
+export type MenuItem = { label: string; onSelect: () => void; icon?: ReactNode; danger?: boolean; disabled?: boolean; /** Language of the label, when it differs from the page's. */ lang?: string };
 
 export type MenuProps = {
   items: MenuItem[];
@@ -113,7 +113,7 @@ export function Menu({ items, children, variant = "secondary", size = "md", squa
             )}
           >
             {item.icon ? <span className="shrink-0 [&>svg]:size-5">{item.icon}</span> : null}
-            {item.label}
+            <span lang={item.lang}>{item.label}</span>
           </button>
         ))}
       </div>

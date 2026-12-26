@@ -1,5 +1,5 @@
 {
-  "brand": "Lunamarket",
+  "brand": "Luna",
   "nav": {
     "home": "Home",
     "products": "Products",
@@ -57,8 +57,6 @@
     "backHome": "Back to home"
   },
   "language": {
-    "label": "Language",
-    "tr": "Türkçe",
-    "en": "English"
+    "label": "Language"
   }
 }

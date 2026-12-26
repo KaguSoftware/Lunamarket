@@ -13,13 +13,13 @@
   },
   "signIn": {
     "prompt": "Hesabınız var mı?",
-    "link": "Hesabınla giriş yap",
+    "link": "Hesabınızla giriş yapın",
     "guest": "Üye olmadan da sipariş verebilirsiniz."
   },
   "fields": {
     "email": {
       "label": "E-posta",
-      "hint": "Sipariş bilgileri bu adrese gelir.",
+      "hint": "Siparişinizle ilgili gerekirse bu adresten size ulaşırız.",
       "error": "Geçerli bir e-posta adresi yazın."
     },
     "full_name": {
@@ -68,6 +68,7 @@
     "title": "Sipariş özeti",
     "items": "{count} ürün",
     "qty": "{count} adet",
+    "option": "Çeşit: {option}",
     "subtotal": "Ürünler",
     "shipping": "Kargo",
     "free": "Ücretsiz",
@@ -105,7 +106,8 @@
     "shipping_mismatch": "Kargo ücreti değişti. Sayfayı yenileyip tekrar deneyin.",
     "payment_start": "Ödeme sayfası açılamadı. Kartınızdan para çekilmedi. Lütfen biraz sonra tekrar deneyin.",
     "unavailable": "Ödeme şu an kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
-    "generic": "Bir şeyler ters gitti. Kartınızdan para çekilmedi. Lütfen tekrar deneyin."
+    "generic": "Bir şeyler ters gitti. Kartınızdan para çekilmedi. Lütfen tekrar deneyin.",
+    "invalid_option": "Sepetinizdeki bir ürünün çeşidi artık geçerli değil. Lütfen sepetinizi kontrol edin."
   },
   "result": {
     "number": "Sipariş numaranız",

@@ -32,7 +32,7 @@ export type WheelSlice = { label: Localized; chance: 'low' | 'normal' | 'high' }
 // Added by the data layer.
 export type ProductFilter = {
   categorySlug?: string; brandSlug?: string
-  q?: string // matches name tr/en, case-insensitive
+  q?: string // matches the name in any language, case-insensitive
   sort?: 'new' | 'price_asc' | 'price_desc'
   inStock?: boolean
 }

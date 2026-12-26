@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useLocale } from "next-intl";
 import { AlertIcon, CheckIcon, CloseIcon, InfoIcon } from "@/components/icons";
+import { localDigits } from "@/lib/fold";
 import { cn } from "./cn";
 
 export type ToastInput = {
@@ -64,6 +66,7 @@ const icons = { info: InfoIcon, success: CheckIcon, error: AlertIcon };
 const iconTone = { info: "bg-white/15", success: "bg-success", error: "bg-danger" };
 
 function ToastCard({ toast: t, dismissLabel }: { toast: Toast; dismissLabel: string }) {
+  const locale = useLocale();
   const [left, setLeft] = useState(t.duration);
   const [paused, setPaused] = useState(false);
   const last = useRef(0);
@@ -98,7 +101,9 @@ function ToastCard({ toast: t, dismissLabel }: { toast: Toast; dismissLabel: str
       <span className={cn("mt-1 grid size-7 shrink-0 place-items-center rounded-full", iconTone[tone])}>
         <Icon size={18} strokeWidth={2.5} />
       </span>
-      <div className="grid flex-1 gap-0.5 py-1">
+      {/* The action sits beside the text, or under it when that would squeeze the text (phones). */}
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="grid min-w-0 flex-[1_1_10rem] gap-0.5 py-1 [overflow-wrap:anywhere]">
         <p className="font-bold">{t.message}</p>
         {t.description ? <p className="text-sm text-white/80">{t.description}</p> : null}
       </div>
@@ -112,9 +117,10 @@ function ToastCard({ toast: t, dismissLabel }: { toast: Toast; dismissLabel: str
           className="inline-flex h-11 shrink-0 items-center gap-2 rounded-md bg-white/12 px-3 font-bold text-white transition-colors hover:bg-white/20 focus-visible:outline-white"
         >
           {t.action.label}
-          <span className="tabular min-w-[2ch] text-white/75">{Math.max(Math.ceil(left / 1000), 0)}</span>
+          <span className="tabular min-w-[2ch] text-white/75">{localDigits(Math.max(Math.ceil(left / 1000), 0), locale)}</span>
         </button>
       ) : null}
+      </div>
       <button
         type="button"
         aria-label={dismissLabel}

@@ -1,5 +1,6 @@
 import 'server-only'
 import { cacheLife, cacheTag } from 'next/cache'
+import { fold } from '@/lib/fold'
 import { hasSupabase } from '@/lib/supabase/env'
 import { createPublicSupabase } from '@/lib/supabase/public'
 import { createServerSupabase } from '@/lib/supabase/server'
@@ -16,13 +17,13 @@ const withRelations = (p: Product): ProductWithRelations => ({
 })
 
 function mockList(f: ProductFilter, includeInactive: boolean) {
-  const q = searchTerm(f.q).toLowerCase()
+  const q = fold(searchTerm(f.q))
   const list = mockProducts
     .map(withRelations)
     .filter((p) => (includeInactive || p.active) && (!f.inStock || p.stock > 0))
     .filter((p) => !f.categorySlug || p.category?.slug === f.categorySlug)
     .filter((p) => !f.brandSlug || p.brand?.slug === f.brandSlug)
-    .filter((p) => !q || [p.name.tr, p.name.en].some((n) => n?.toLowerCase().includes(q)))
+    .filter((p) => !q || Object.values(p.name).some((n) => n && fold(n).includes(q)))
   const by = f.sort === 'price_asc' ? (a: Product, b: Product) => a.price_kurus - b.price_kurus
     : f.sort === 'price_desc' ? (a: Product, b: Product) => b.price_kurus - a.price_kurus
     : (a: Product, b: Product) => b.created_at.localeCompare(a.created_at)
@@ -50,7 +51,12 @@ async function dbList(f: ProductFilter, includeInactive: boolean) {
   if (f.categorySlug) query = query.eq('category.slug', f.categorySlug)
   if (f.brandSlug) query = query.eq('brand.slug', f.brandSlug)
   const q = searchTerm(f.q)
-  if (q) query = query.or(`name->>tr.ilike.%${q}%,name->>en.ilike.%${q}%`)
+  if (q) {
+    // Postgres doesn't pair Turkish İ/ı with I/i, so those letters match any one character. Persian is stored with ی and ک.
+    const latin = q.replace(/[ıİI]/g, '_')
+    const persian = q.replace(/[يى]/g, 'ی').replace(/ك/g, 'ک')
+    query = query.or(`name->>tr.ilike.%${latin}%,name->>en.ilike.%${latin}%,name->>fr.ilike.%${q}%,name->>fa.ilike.%${persian}%`)
+  }
   query = f.sort === 'price_asc' ? query.order('price_kurus') : f.sort === 'price_desc' ? query.order('price_kurus', { ascending: false }) : query.order('created_at', { ascending: false })
   const { data, error } = await query
   if (error) throw error

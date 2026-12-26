@@ -19,7 +19,7 @@
   "fields": {
     "email": {
       "label": "Email",
-      "hint": "We send your order details here.",
+      "hint": "If we need to reach you about your order, we use this address.",
       "error": "Enter a valid email address."
     },
     "full_name": {
@@ -68,6 +68,7 @@
     "title": "Order summary",
     "items": "{count, plural, one {# item} other {# items}}",
     "qty": "Qty {count}",
+    "option": "Type: {option}",
     "subtotal": "Items",
     "shipping": "Shipping",
     "free": "Free",
@@ -105,7 +106,8 @@
     "shipping_mismatch": "The shipping fee changed. Please refresh the page and try again.",
     "payment_start": "We couldn't open the payment page. You have not been charged. Please try again in a moment.",
     "unavailable": "Payment is not available right now. Please try again later.",
-    "generic": "Something went wrong. You have not been charged. Please try again."
+    "generic": "Something went wrong. You have not been charged. Please try again.",
+    "invalid_option": "The type chosen for one of your products is no longer valid. Please check your cart."
   },
   "result": {
     "number": "Your order number",

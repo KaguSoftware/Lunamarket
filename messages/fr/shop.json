@@ -1,0 +1,592 @@
+{
+  "meta": {
+    "title": "Luna : soins, bébé, entretien, alimentation et animaux",
+    "description": "Soins de la peau, des cheveux et du corps, produits pour bébé et d’entretien, conserves, pâtes, miel, protéines et aliments pour animaux. Livraison rapide, paiement sécurisé avec iyzico."
+  },
+  "demo": {
+    "note": "Version de démonstration : les prix et les stocks sont des exemples."
+  },
+  "header": {
+    "home": "Accueil Luna",
+    "search": "Rechercher un produit",
+    "searchPlaceholder": "Shampooing, lessive, conserves…",
+    "searchSubmit": "Rechercher",
+    "account": "Mon compte",
+    "cart": "Mon panier",
+    "cartCount": "Mon panier, {count, plural, =0 {vide} one {# article} other {# articles}}",
+    "menu": "Ouvrir le menu",
+    "menuTitle": "Menu",
+    "language": "Langue : {current}",
+    "allCategories": "Toutes les catégories",
+    "categoriesNav": "Catégories"
+  },
+  "bb": {
+    "soon": "Bientôt",
+    "alt": "BB Token",
+    "title": "Remise supplémentaire prévue avec BB Token",
+    "note": "Remise supplémentaire prévue avec BB Token"
+  },
+  "footer": {
+    "categories": "Catégories",
+    "help": "Aide",
+    "legal": "Informations légales",
+    "contact": "Contact",
+    "faq": "Questions fréquentes",
+    "returns": "Retours et rétractation",
+    "contactPage": "Page de contact",
+    "secured": "Paiement sécurisé par iyzico",
+    "securedText": "Vos données de carte ne nous parviennent pas : elles sont traitées par le formulaire sécurisé d’iyzico.",
+    "brands": "Nos marques",
+    "bank": "Coordonnées bancaires",
+    "tagline": "Les essentiels de la maison au quotidien, signés par des marques de confiance."
+  },
+  "legalNav": {
+    "mesafeli-satis": "Contrat de vente à distance",
+    "on-bilgilendirme": "Formulaire d’information préalable",
+    "kvkk": "Information sur les données (KVKK)",
+    "iade": "Retours et droit de rétractation",
+    "gizlilik": "Politique de confidentialité",
+    "cerez": "Politique relative aux cookies"
+  },
+  "home": {
+    "categoriesTitle": "Catégories",
+    "categoryCount": "{count, plural, =0 {Bientôt} one {# produit} other {# produits}}",
+    "look": "Découvrir",
+    "hero": {
+      "title": "Conserves et pâtes Bepurna",
+      "text": "Du thon au concentré de tomate, des petits pois aux spaghettis : pour vos placards de cuisine.",
+      "cta": "Voir les produits Bepurna",
+      "alt": "Boîtes de conserve Bepurna et trois sortes de pâtes"
+    },
+    "skin": {
+      "title": "Soins du visage Relieve",
+      "text": "Sérums, crèmes, lotion tonique et mousse nettoyante"
+    },
+    "hair": {
+      "title": "Neutrevo Professional",
+      "text": "Cinq gammes de soins capillaires"
+    },
+    "pasta": {
+      "title": "Pâtes au blé dur",
+      "text": "Spaghettis, coquillettes et macaronis"
+    },
+    "cleaning": {
+      "title": "Entretien de la maison",
+      "text": "Vitres, vaisselle, linge et surfaces"
+    },
+    "bbTitle": "BB Token",
+    "dishwasher": {
+      "title": "Pour le lave-vaisselle",
+      "text": "Gel, liquide de rinçage et nettoyant machine Pink Home"
+    },
+    "shower": {
+      "title": "Gels douche",
+      "text": "Les gammes Denlux et Galaxy"
+    },
+    "blueBubble": {
+      "title": "Blue Bubble",
+      "text": "Lessive, dégraissant et détachant, savon liquide"
+    },
+    "offersTitle": "Bons plans",
+    "brandsTitle": "Marques",
+    "seeAll": "Tout voir",
+    "seeAllIn": "Tous les produits {name}",
+    "trustTitle": "Pourquoi Luna ?",
+    "trust": {
+      "shipping": {
+        "title": "Expédition rapide",
+        "text": "Votre commande est expédiée sous 1 à 3 jours ouvrés."
+      },
+      "payment": {
+        "title": "Paiement sécurisé avec iyzico",
+        "text": "Payez avec 3D Secure ; nous ne conservons pas vos données de carte."
+      },
+      "returns": {
+        "title": "Retours faciles",
+        "text": "Retour possible sous 14 jours ; il existe des exceptions pour certains produits."
+      }
+    }
+  },
+  "product": {
+    "addToCart": "Ajouter au panier",
+    "allInCart": "Stock disponible : {count}, déjà dans votre panier.",
+    "chooseOption": "Voir les choix",
+    "optionLegend": "Choisissez une variante",
+    "optionError": "Veuillez choisir une variante.",
+    "soldOut": "Épuisé",
+    "added": "Ajouté au panier",
+    "goToCart": "Voir le panier",
+    "photos": "Photos : {name}",
+    "prevPhoto": "Photo précédente",
+    "nextPhoto": "Photo suivante",
+    "photoOf": "Photo {index} / {total}",
+    "noImage": "Pas de photo",
+    "discount": "{percent} % de remise",
+    "oldPrice": "Ancien prix",
+    "lowStock": "Plus que {count} en stock",
+    "quantity": "Quantité",
+    "decrease": "Retirer un",
+    "increase": "Ajouter un",
+    "unit": "unité(s)",
+    "description": "Description du produit",
+    "delivery": "Livraison",
+    "deliveryText": "Les commandes sont expédiées sous 1 à 3 jours ouvrés. Livraison offerte à partir de {threshold} d’achat.",
+    "returns": "Retours",
+    "returnsText": "Vous pouvez retourner les produits non ouverts dans les 14 jours suivant la livraison.",
+    "returnsLink": "Conditions de retour",
+    "related": "Dans la même catégorie",
+    "brandLink": "Tous les produits {brand}",
+    "inStock": "En stock",
+    "maxStock": "Stock limité à {count}.",
+    "breadcrumb": "Fil d’Ariane",
+    "home": "Accueil",
+    "thumbs": "Choisir une photo",
+    "discountShort": "−{percent} %",
+    "prevItems": "Produits précédents",
+    "nextItems": "Produits suivants",
+    "itemOf": "Produit {index} / {total}"
+  },
+  "listing": {
+    "count": "{count, plural, =0 {Aucun produit} one {# produit} other {# produits}}",
+    "sort": "Trier",
+    "sortNew": "Nouveautés",
+    "sortPriceAsc": "Prix croissant",
+    "sortPriceDesc": "Prix décroissant",
+    "inStock": "En stock uniquement",
+    "allBrands": "Toutes les marques",
+    "allCategories": "Tout",
+    "filterBrand": "Marque",
+    "filterCategory": "Catégorie",
+    "emptyTitle": "Aucun produit ne correspond",
+    "emptyText": "Retirez les filtres pour voir tous les produits.",
+    "clear": "Effacer les filtres",
+    "categoryDescription": "{name} : les produits disponibles chez Luna. Livraison rapide et paiement sécurisé avec iyzico.",
+    "brandDescription": "Tous les produits {name} chez Luna.",
+    "brandTitle": "Produits {name}",
+    "filters": "Filtres",
+    "filterButton": "Filtrer",
+    "showResults": "{count, plural, =0 {Aucun produit} one {Voir # produit} other {Voir # produits}}"
+  },
+  "search": {
+    "title": "Recherche",
+    "resultsFor": "Résultats pour « {q} »",
+    "label": "Que cherchez-vous ?",
+    "placeholder": "Nom du produit",
+    "submit": "Rechercher",
+    "emptyTitle": "Aucun produit trouvé pour « {q} »",
+    "emptyText": "Vérifiez l’orthographe ou essayez un mot plus court. Vous pouvez aussi parcourir les catégories.",
+    "prompt": "Saisissez le produit que vous cherchez.",
+    "description": "Recherchez un produit chez Luna."
+  },
+  "cart": {
+    "option": "Variante : {option}",
+    "title": "Mon panier",
+    "empty": "Votre panier est vide",
+    "emptyText": "Ajoutez au panier les produits qui vous plaisent, ils apparaîtront ici.",
+    "startShopping": "Faire mes achats",
+    "subtotal": "Sous-total",
+    "checkout": "Passer au paiement",
+    "viewCart": "Voir le panier",
+    "remove": "Retirer {name}",
+    "removed": "{name} retiré du panier",
+    "undo": "Annuler",
+    "freeLeft": "Plus que {amount} pour la livraison offerte",
+    "freeReached": "Livraison offerte !",
+    "shippingNote": "Les frais de livraison sont calculés à l’étape du paiement.",
+    "unavailable": "Un produit qui n’est plus en vente a été retiré de votre panier.",
+    "loading": "Chargement du panier",
+    "items": "{count, plural, =0 {Aucun article} one {# article} other {# articles}}",
+    "description": "Les produits de votre panier.",
+    "error": "Impossible de charger votre panier. Veuillez réessayer.",
+    "retry": "Réessayer"
+  },
+  "toast": {
+    "region": "Notifications",
+    "dismiss": "Fermer"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Le lien est peut-être ancien ou le produit n’est plus en vente. Trouvez ce que vous cherchez ci-dessous.",
+    "home": "Retour à l’accueil",
+    "categories": "Voir les catégories",
+    "productTitle": "Ce produit n’est plus là"
+  },
+  "error": {
+    "title": "Un problème est survenu",
+    "text": "La page n’a pas pu se charger correctement. Il suffit souvent de réessayer.",
+    "retry": "Réessayer",
+    "home": "Retour à l’accueil",
+    "code": "Code d’erreur : {digest}"
+  },
+  "legalPage": {
+    "breadcrumb": "Informations légales",
+    "others": "Autres documents légaux"
+  },
+  "contactPage": {
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "address": "Adresse",
+    "hours": "Horaires",
+    "hoursValue": "En semaine, de 9 h à 18 h",
+    "bank": "Coordonnées bancaires",
+    "whatsapp": "Envoyer un message",
+    "addressValue": "[ADRESSE]",
+    "faqLink": "La réponse est peut-être ici : Questions fréquentes"
+  },
+  "legal": {
+    "reviewNote": "Ce texte est un modèle général ; il doit être examiné et approuvé par le conseiller juridique de la société avant sa mise en ligne.",
+    "placeholderNote": "Les champs [SURLIGNÉS] entre crochets doivent être complétés avec les informations de la société.",
+    "docs": {
+      "mesafeli-satis": {
+        "title": "Contrat de vente à distance",
+        "description": "Contrat de vente à distance (Mesafeli Satış Sözleşmesi) fixant les droits et obligations de l’acheteur et du vendeur pour les commandes passées sur Luna.",
+        "sections": [
+          {
+            "h": "Les parties",
+            "p": [
+              "Vendeur : [RAISON SOCIALE], Adresse : [ADRESSE], N° MERSIS (registre central du commerce) : [N° MERSIS], Centre des impôts et n° fiscal : [CENTRE DES IMPÔTS ET N° FISCAL], Téléphone : [TÉLÉPHONE], E-mail : [E-MAIL], Adresse KEP (courrier électronique recommandé) : [ADRESSE KEP].",
+              "Acheteur : la personne physique ou morale qui passe commande sur le site Internet Luna et qui indique, lors de la commande, ses nom, prénom, adresse et coordonnées."
+            ]
+          },
+          {
+            "h": "Objet du contrat",
+            "p": [
+              "Le présent contrat régit les droits et obligations des parties concernant la vente et la livraison des produits commandés par l’acheteur par voie électronique sur le site Internet Luna.",
+              "Le contrat a été établi conformément aux dispositions de la loi n° 6502 sur la protection des consommateurs (Tüketicinin Korunması Hakkında Kanun) et du règlement sur les contrats à distance (Mesafeli Sözleşmeler Yönetmeliği)."
+            ]
+          },
+          {
+            "h": "Produit, prix et paiement",
+            "p": [
+              "La nature, la quantité, le prix de vente des produits faisant l’objet du contrat, les frais de livraison et le mode de paiement figurent dans le récapitulatif de la commande et dans l’e-mail de confirmation envoyé à l’acheteur. Les prix incluent la TVA (KDV).",
+              "Les paiements sont effectués par carte de crédit ou carte bancaire via l’infrastructure d’iyzico, établissement de paiement agréé. Les données de carte ne sont ni vues ni conservées par le vendeur."
+            ]
+          },
+          {
+            "h": "Livraison",
+            "p": [
+              "Les produits sont envoyés, par l’intermédiaire d’un transporteur partenaire, à l’adresse de livraison en Turquie indiquée par l’acheteur lors de la commande.",
+              "La livraison est effectuée, à compter de la confirmation de la commande, dans le délai indiqué sur la page du produit ou au cours de la commande, sans dépasser le délai légal de 30 jours. Si le colis est endommagé à la livraison, l’acheteur doit faire établir un constat par le livreur."
+            ]
+          },
+          {
+            "h": "Droit de rétractation",
+            "p": [
+              "L’acheteur a le droit de se rétracter du contrat dans les 14 jours à compter du jour de réception du produit, sans avoir à motiver sa décision et sans payer de pénalité.",
+              "L’exercice du droit de rétractation, ses exceptions et la procédure de remboursement sont expliqués en détail sur la page Retours et droit de rétractation."
+            ]
+          },
+          {
+            "h": "Obligations du vendeur et de l’acheteur",
+            "p": [
+              "Le vendeur est tenu de livrer le produit conforme aux caractéristiques indiquées dans la commande, en bon état et complet. Si le produit ne peut pas être fourni, l’acheteur en est informé et la somme payée est remboursée sous 14 jours.",
+              "L’acheteur reconnaît que les informations fournies lors de la commande sont exactes et à jour."
+            ]
+          },
+          {
+            "h": "Règlement des litiges",
+            "p": [
+              "Pour les litiges nés du présent contrat, sont compétents, dans les limites des montants annoncés chaque année par le ministère du Commerce, les commissions d’arbitrage des consommateurs (Tüketici Hakem Heyetleri) du lieu de résidence de l’acheteur ou du vendeur et, au-delà de ces limites, les tribunaux de la consommation (Tüketici Mahkemeleri).",
+              "En validant la commande, l’acheteur déclare avoir lu et accepté toutes les conditions du présent contrat. Le contrat entre en vigueur au moment de la confirmation de la commande."
+            ]
+          }
+        ]
+      },
+      "on-bilgilendirme": {
+        "title": "Formulaire d’information préalable",
+        "description": "Formulaire d’information préalable (Ön Bilgilendirme Formu) : ce que vous devez savoir sur le vendeur, le produit, le paiement, la livraison et le droit de rétractation avant de commander.",
+        "sections": [
+          {
+            "h": "Informations sur le vendeur",
+            "p": [
+              "Raison sociale : [RAISON SOCIALE], Adresse : [ADRESSE], N° MERSIS (registre central du commerce) : [N° MERSIS], Centre des impôts et n° fiscal : [CENTRE DES IMPÔTS ET N° FISCAL], Téléphone : [TÉLÉPHONE], E-mail : [E-MAIL], Adresse KEP (courrier électronique recommandé) : [ADRESSE KEP]."
+            ]
+          },
+          {
+            "h": "Caractéristiques essentielles et prix du produit",
+            "p": [
+              "Les caractéristiques essentielles des produits de votre commande sont présentées sur les pages produit ; le prix de vente total, taxes comprises, est affiché dans le panier et à l’étape du paiement.",
+              "Les prix et les promotions annoncés restent valables jusqu’à leur mise à jour ou leur modification."
+            ]
+          },
+          {
+            "h": "Paiement et livraison",
+            "p": [
+              "Les paiements sont effectués par carte de crédit ou carte bancaire via l’infrastructure de paiement sécurisée d’iyzico. Les frais de livraison éventuels sont affichés séparément à l’étape du paiement.",
+              "Les produits sont expédiés par transporteur à votre adresse de livraison en Turquie. Le délai de livraison ne peut pas dépasser le délai légal de 30 jours."
+            ]
+          },
+          {
+            "h": "Droit de rétractation",
+            "p": [
+              "Vous pouvez exercer votre droit de rétractation dans les 14 jours à compter du jour de réception du produit, sans avoir à motiver votre décision et sans payer de pénalité.",
+              "Vous pouvez transmettre votre notification de rétractation à l’adresse [E-MAIL] ou via la page de la commande dans votre compte. Votre paiement est remboursé, par le même moyen de paiement que celui utilisé, dans les 14 jours suivant la réception de la notification."
+            ]
+          },
+          {
+            "h": "Cas où le droit de rétractation ne s’applique pas",
+            "p": [
+              "Conformément au règlement sur les contrats à distance (Mesafeli Sözleşmeler Yönetmeliği), le droit de rétractation ne peut pas être exercé pour les produits susceptibles de se détériorer rapidement ou d’atteindre leur date de péremption, ni pour les produits dont l’emballage, la bande, le sceau ou le conditionnement a été ouvert après la livraison et dont le retour n’est pas approprié pour des raisons de santé et d’hygiène.",
+              "Il s’agit par exemple du miel, des compléments alimentaires et protéines en poudre, des conserves, des aliments pour animaux et des produits d’hygiène dont l’emballage a été ouvert."
+            ]
+          },
+          {
+            "h": "Réclamations et recours",
+            "p": [
+              "Vous pouvez nous adresser vos demandes et réclamations au [TÉLÉPHONE] ou à l’adresse [E-MAIL].",
+              "Vous pouvez également saisir, dans les limites de montants, les commissions d’arbitrage des consommateurs (Tüketici Hakem Heyetleri) et, au-delà de ces limites, les tribunaux de la consommation (Tüketici Mahkemeleri)."
+            ]
+          }
+        ]
+      },
+      "kvkk": {
+        "title": "Information sur les données personnelles (KVKK)",
+        "description": "Notice d’information sur le traitement de vos données personnelles au titre de la loi n° 6698 sur la protection des données personnelles (Kişisel Verilerin Korunması Kanunu, KVKK).",
+        "sections": [
+          {
+            "h": "Responsable du traitement",
+            "p": [
+              "Conformément à la loi n° 6698 sur la protection des données personnelles (Kişisel Verilerin Korunması Kanunu, KVKK), vos données personnelles sont traitées, dans la mesure décrite ci-dessous, par [RAISON SOCIALE] ([ADRESSE]) en qualité de responsable du traitement."
+            ]
+          },
+          {
+            "h": "Données personnelles traitées",
+            "p": [
+              "Données d’identité (nom, prénom), coordonnées (téléphone, e-mail, adresses de livraison et de facturation), données relatives aux opérations client (commandes, retours et demandes), données de sécurité des transactions (adresse IP, journaux de session) et, lorsque la facture l’exige, numéro d’identité turc (T.C. kimlik numarası) ou informations fiscales.",
+              "Vos données de carte ne sont ni traitées ni conservées par nous ; les opérations de paiement sont réalisées directement par iyzico."
+            ]
+          },
+          {
+            "h": "Finalités du traitement",
+            "p": [
+              "Vos données personnelles sont traitées aux fins suivantes : prise en compte de vos commandes, réalisation du paiement, livraison des produits, facturation, gestion des retours et des rétractations, réponse aux demandes adressées au service client, respect des obligations légales et sécurité des transactions.",
+              "Si vous y consentez explicitement, elles peuvent également être traitées pour vous informer de nos promotions et annonces."
+            ]
+          },
+          {
+            "h": "Bases juridiques et mode de collecte",
+            "p": [
+              "Vos données sont collectées par voie électronique via notre site Internet, par e-mail et par téléphone.",
+              "Les traitements reposent sur les bases juridiques prévues à l’article 5 de la KVKK, à savoir la conclusion ou l’exécution d’un contrat, le respect d’une obligation légale, la constatation, l’exercice ou la protection d’un droit et l’intérêt légitime ; l’envoi de messages commerciaux électroniques repose quant à lui sur votre consentement explicite."
+            ]
+          },
+          {
+            "h": "Transfert des données personnelles",
+            "p": [
+              "Dans la seule limite des finalités ci-dessus, vos données peuvent être transférées aux transporteurs, à l’établissement de paiement iyzico, au prestataire de facturation électronique e-Arşiv, aux fournisseurs d’hébergement et de services informatiques et, sur demande, aux autorités et organismes publics compétents.",
+              "Si les serveurs de nos prestataires sont situés à l’étranger, le transfert est effectué conformément aux conditions de l’article 9 de la KVKK."
+            ]
+          },
+          {
+            "h": "Vos droits",
+            "p": [
+              "Conformément à l’article 11 de la KVKK, vous avez le droit de savoir si vos données personnelles sont traitées, de demander des informations le cas échéant, de connaître la finalité du traitement et de savoir si les données sont utilisées conformément à celle-ci, de connaître les tiers auxquels elles sont transférées, d’en demander la rectification si elles sont incomplètes ou inexactes et d’en demander l’effacement ou la destruction lorsque les conditions sont réunies.",
+              "Vous avez également le droit de demander que ces opérations soient notifiées aux tiers auxquels les données ont été transférées, de vous opposer à un résultat qui vous serait défavorable et qui découlerait d’une analyse effectuée exclusivement par des systèmes automatisés et de demander réparation si vous subissez un dommage en raison d’un traitement illicite."
+            ]
+          },
+          {
+            "h": "Exercer vos droits",
+            "p": [
+              "Vous pouvez transmettre vos demandes relatives à vos droits par écrit à l’adresse [ADRESSE], à l’adresse KEP [ADRESSE KEP] ou, depuis l’adresse e-mail enregistrée dans notre système, à l’adresse [E-MAIL].",
+              "Votre demande est traitée gratuitement, selon sa nature, dans un délai de 30 jours au plus."
+            ]
+          }
+        ]
+      },
+      "iade": {
+        "title": "Retours et droit de rétractation",
+        "description": "Informations sur le droit de rétractation de 14 jours, la procédure de retour et les produits non retournables pour les commandes Luna.",
+        "sections": [
+          {
+            "h": "Droit de rétractation de 14 jours",
+            "p": [
+              "Conformément à la loi n° 6502 sur la protection des consommateurs (Tüketicinin Korunması Hakkında Kanun) et au règlement sur les contrats à distance (Mesafeli Sözleşmeler Yönetmeliği), vous pouvez exercer votre droit de rétractation dans les 14 jours à compter du jour de réception du produit, sans avoir à motiver votre décision et sans payer de pénalité.",
+              "Pour les commandes dont les produits sont livrés séparément, le délai commence le jour de réception du dernier produit."
+            ]
+          },
+          {
+            "h": "Comment notifier la rétractation",
+            "p": [
+              "Vous pouvez transmettre votre demande de rétractation depuis la page de la commande dans votre compte ou en écrivant à [E-MAIL] avec votre numéro de commande.",
+              "Il suffit d’envoyer votre notification avant l’expiration du délai de 14 jours. Dès réception de votre demande, nous vous communiquerons les informations pour l’envoi du retour."
+            ]
+          },
+          {
+            "h": "Renvoi du produit",
+            "p": [
+              "Dans les 10 jours suivant votre notification de rétractation, vous devez envoyer le produit, avec sa facture et si possible son emballage d’origine, par le transporteur partenaire que nous vous indiquons. Dans ce cas, les frais de retour sont à notre charge.",
+              "L’acheteur est responsable des modifications et détériorations résultant d’une utilisation du produit allant au-delà de son usage normal."
+            ]
+          },
+          {
+            "h": "Remboursement",
+            "p": [
+              "Au plus tard 14 jours après réception de votre notification de rétractation, la totalité des sommes encaissées, frais de livraison compris, est remboursée par le moyen de paiement que vous avez utilisé.",
+              "Le délai d’apparition du montant sur votre compte carte peut varier selon votre banque."
+            ]
+          },
+          {
+            "h": "Produits non retournables",
+            "p": [
+              "Le droit de rétractation ne peut pas être exercé pour les produits susceptibles de se détériorer rapidement ou d’atteindre leur date de péremption, ni pour les produits dont l’emballage, la bande, le sceau ou le conditionnement a été ouvert après la livraison et dont le retour n’est pas approprié pour des raisons de santé et d’hygiène.",
+              "Entrent par exemple dans cette catégorie le miel, les protéines en poudre, les conserves, les aliments pour animaux, les produits de soin pour bébé et les détergents dont l’emballage a été ouvert. Pour les produits non ouverts, vous pouvez exercer votre droit de rétractation."
+            ]
+          },
+          {
+            "h": "Produit endommagé ou défectueux",
+            "p": [
+              "Si le colis arrive endommagé, veuillez faire établir un constat de dommage par le livreur avant de le réceptionner.",
+              "Si le produit est endommagé, incomplet ou défectueux, il suffit d’écrire à [E-MAIL] en joignant des photos. Dans le cadre des droits d’option que vous accorde la loi, nous remplaçons ou réparons le produit gratuitement, ou nous vous en remboursons le prix."
+            ]
+          }
+        ]
+      },
+      "gizlilik": {
+        "title": "Politique de confidentialité",
+        "description": "La politique de confidentialité expliquant comment Luna collecte, utilise et protège vos informations lorsque vous utilisez le site.",
+        "sections": [
+          {
+            "h": "Champ d’application",
+            "p": [
+              "La présente politique explique comment vos informations sont traitées lorsque vous visitez le site Luna, exploité par [RAISON SOCIALE], ou y effectuez des achats.",
+              "Vous trouverez des informations détaillées sur le traitement de vos données personnelles dans la notice d’information KVKK."
+            ]
+          },
+          {
+            "h": "Les informations que nous collectons",
+            "p": [
+              "Lorsque vous passez commande ou créez un compte, nous recueillons vos nom, prénom, e-mail, téléphone et adresse. Vous pouvez aussi faire vos achats en tant qu’invité, sans vous inscrire.",
+              "Pour que le site fonctionne correctement et en toute sécurité, des données techniques telles que l’adresse IP, le type de navigateur et les informations de session peuvent également être enregistrées."
+            ]
+          },
+          {
+            "h": "Comment nous utilisons vos informations",
+            "p": [
+              "Nous utilisons vos informations pour préparer et livrer votre commande, établir votre facture, répondre à vos questions, gérer vos demandes de retour et remplir nos obligations légales.",
+              "Nous ne vendons pas vos informations et ne les utilisons pas à des fins de marketing sans votre autorisation."
+            ]
+          },
+          {
+            "h": "Sécurité des paiements",
+            "p": [
+              "Les paiements sont effectués via l’infrastructure sécurisée d’iyzico, établissement de paiement agréé, avec vérification 3D Secure.",
+              "Vos données de carte ne parviennent pas à nos serveurs ; nous ne les voyons pas et ne les conservons pas."
+            ]
+          },
+          {
+            "h": "Partage des informations",
+            "p": [
+              "Nous ne partageons vos informations que dans la mesure nécessaire à la fourniture du service, avec les transporteurs, l’établissement de paiement, le prestataire de facturation électronique et les fournisseurs d’infrastructure technique.",
+              "En cas d’obligation légale, elles peuvent aussi être communiquées aux autorités publiques compétentes."
+            ]
+          },
+          {
+            "h": "Conservation et sécurité",
+            "p": [
+              "Nous conservons vos informations pendant les durées prévues par la réglementation applicable ou aussi longtemps que l’exige la finalité du traitement. À l’expiration de ce délai, les données sont effacées, détruites ou anonymisées.",
+              "Pour protéger vos données contre les accès non autorisés, nous appliquons des mesures techniques et organisationnelles telles que la connexion chiffrée (SSL) et la restriction des accès."
+            ]
+          },
+          {
+            "h": "Modifications et contact",
+            "p": [
+              "Nous pouvons mettre à jour cette politique de temps à autre ; la version en vigueur figure toujours sur cette page.",
+              "Pour toute question, vous pouvez nous contacter à l’adresse [E-MAIL] ou au [TÉLÉPHONE]."
+            ]
+          }
+        ]
+      },
+      "cerez": {
+        "title": "Politique relative aux cookies",
+        "description": "La politique expliquant comment Luna utilise uniquement les cookies nécessaires au fonctionnement du site.",
+        "sections": [
+          {
+            "h": "Qu’est-ce qu’un cookie",
+            "p": [
+              "Les cookies sont de petits fichiers texte enregistrés dans votre navigateur lorsque vous visitez un site Internet. Ils permettent au site de vous reconnaître pendant votre session et de fonctionner correctement."
+            ]
+          },
+          {
+            "h": "Les cookies que nous utilisons",
+            "p": [
+              "Luna utilise uniquement les cookies strictement nécessaires au fonctionnement du site. Il s’agit du cookie de session, qui maintient votre connexion de manière sécurisée lorsque vous êtes connecté à votre compte, et du cookie de langue, qui mémorise la langue que vous avez choisie.",
+              "Ces cookies étant indispensables aux fonctions de base du site, ils sont utilisés sans que votre consentement explicite au titre de la KVKK soit requis."
+            ]
+          },
+          {
+            "h": "Stockage local",
+            "p": [
+              "Les produits de votre panier sont conservés non pas dans un cookie mais dans le stockage local de votre navigateur (localStorage). Cette information est enregistrée uniquement sur votre appareil et permet de garder votre panier d’une page à l’autre.",
+              "Si vous effacez les données de votre navigateur, votre panier est également vidé."
+            ]
+          },
+          {
+            "h": "Cookies publicitaires et de suivi",
+            "p": [
+              "Nous n’utilisons actuellement aucun cookie publicitaire, de ciblage ou de suivi tiers.",
+              "Si nous commençons à utiliser des cookies d’analyse ou de marketing, nous ne les activerons qu’après avoir obtenu votre consentement explicite et nous mettrons à jour la présente politique."
+            ]
+          },
+          {
+            "h": "Comment gérer les cookies",
+            "p": [
+              "Vous pouvez supprimer ou bloquer les cookies dans les réglages de votre navigateur. Toutefois, si vous bloquez les cookies nécessaires, certaines fonctions comme la connexion et le choix de la langue risquent de ne pas fonctionner correctement.",
+              "Pour toute question sur les cookies, vous pouvez nous écrire à [E-MAIL]."
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "description": "Les réponses aux questions les plus courantes sur les commandes, le paiement, la livraison, les retours et la facturation chez Luna.",
+    "items": [
+      {
+        "q": "Quand vais-je recevoir ma commande et combien coûte la livraison ?",
+        "a": "Les commandes sont généralement expédiées sous 1 à 3 jours ouvrés et arrivent à votre adresse en quelques jours ouvrés selon votre région. Des frais de livraison fixes s’appliquent partout en Turquie et sont clairement indiqués à l’étape du paiement ; la livraison est offerte au-delà d’un certain montant."
+      },
+      {
+        "q": "Comment puis-je payer et mes données de carte sont-elles en sécurité ?",
+        "a": "Vous payez par carte de crédit ou carte bancaire via l’infrastructure sécurisée d’iyzico, établissement de paiement agréé. Vos données de carte ne nous parviennent pas ; nous ne les voyons pas et ne les conservons pas."
+      },
+      {
+        "q": "Qu’est-ce que 3D Secure ?",
+        "a": "3D Secure est une étape de sécurité supplémentaire : vous validez le paiement avec un code à usage unique que votre banque envoie sur votre téléphone. Ainsi, votre carte ne peut pas être utilisée sans votre accord."
+      },
+      {
+        "q": "Puis-je commander sans créer de compte ?",
+        "a": "Oui, vous pouvez commander en tant qu’invité. Avec un compte, vous suivez toutes vos commandes au même endroit et n’avez pas à ressaisir vos informations lors de vos prochains achats."
+      },
+      {
+        "q": "Comment suivre ma commande ?",
+        "a": "Si vous étiez connecté à votre compte au moment de commander, vous pouvez voir le statut de votre commande dans la rubrique « Mes commandes » de votre compte. Si vous avez commandé sans compte, contactez-nous avec votre numéro de commande pour connaître son statut."
+      },
+      {
+        "q": "Puis-je retourner un produit ?",
+        "a": "Vous pouvez exercer votre droit de rétractation dans les 14 jours à compter du jour de réception du produit. Toutefois, les denrées alimentaires, les compléments, les aliments pour animaux et les produits d’hygiène dont l’emballage a été ouvert ne peuvent pas être retournés pour des raisons de santé et d’hygiène. Tous les détails figurent sur notre page Retours et droit de rétractation."
+      },
+      {
+        "q": "Mon produit est arrivé endommagé, que faire ?",
+        "a": "Si le colis est endommagé, faites établir un constat par le livreur avant de le réceptionner. Si le produit est endommagé ou incomplet, écrivez-nous en joignant des photos ; nous le remplaçons gratuitement ou vous en remboursons le prix."
+      },
+      {
+        "q": "Comment obtenir ma facture ?",
+        "a": "Votre facture n’est pas affichée dans votre compte. Pour la demander ou pour toute question à son sujet, contactez-nous avec votre numéro de commande."
+      },
+      {
+        "q": "Puis-je obtenir une remise avec BB Token ?",
+        "a": "Non, BB Token n’est pas encore utilisable. Les conditions de la remise supplémentaire prévue seront annoncées sur la page BB."
+      },
+      {
+        "q": "Comment vous contacter ?",
+        "a": "Vous pouvez nous joindre en semaine de 9 h à 18 h au {phone} ou par e-mail à l’adresse {email}."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Contactez Luna pour vos questions, vos commandes et vos suggestions.",
+    "lead": "N’hésitez pas à nous écrire au sujet de votre commande, de nos produits ou de tout autre point. Nous serons ravis de vous aider en semaine, de 9 h à 18 h."
+  }
+}

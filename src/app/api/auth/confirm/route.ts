@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { hasSupabase } from '@/lib/supabase/env'
 import { createServerSupabase } from '@/lib/supabase/server'
 import { safePath } from '@/components/account/shared'
+import { defaultLocale, locales } from '@/i18n/config'
 
 // Email links land here (signup confirmation, password recovery). Supports both Supabase flows:
 // ?code= (PKCE, default templates) and ?token_hash=&type= (custom templates). Lives under /api so the
@@ -10,7 +11,8 @@ import { safePath } from '@/components/account/shared'
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl
   const next = safePath(searchParams.get('next'))
-  const prefix = next.startsWith('/en') ? '/en' : ''
+  const locale = locales.find((l) => l !== defaultLocale && new RegExp(`^/${l}(?=/|$|\\?)`).test(next))
+  const prefix = locale ? `/${locale}` : ''
   const fail = NextResponse.redirect(new URL(`${prefix}/giris?error=link`, origin))
   if (!hasSupabase) return fail
   const sb = await createServerSupabase()

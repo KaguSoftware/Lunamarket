@@ -1,0 +1,62 @@
+{
+  "brand": "Luna",
+  "nav": {
+    "home": "Accueil",
+    "products": "Produits",
+    "categories": "Catégories",
+    "brands": "Marques",
+    "search": "Rechercher",
+    "cart": "Mon panier",
+    "account": "Mon compte",
+    "login": "Connexion",
+    "register": "Créer un compte",
+    "logout": "Déconnexion",
+    "menu": "Menu",
+    "skipToContent": "Aller au contenu"
+  },
+  "footer": {
+    "about": "À propos",
+    "contact": "Contact",
+    "shipping": "Expédition et livraison",
+    "returns": "Retours et échanges",
+    "privacy": "Politique de confidentialité",
+    "terms": "Contrat de vente à distance",
+    "kvkk": "Information sur les données (KVKK)",
+    "securePayment": "Paiement sécurisé",
+    "rights": "© {year} Luna Trading. Tous droits réservés."
+  },
+  "actions": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "undo": "Annuler",
+    "back": "Retour",
+    "close": "Fermer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "confirm": "Confirmer",
+    "continue": "Continuer",
+    "retry": "Réessayer",
+    "seeAll": "Tout voir",
+    "loadMore": "Afficher plus"
+  },
+  "status": {
+    "loading": "Chargement…",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré",
+    "deleted": "Supprimé"
+  },
+  "errors": {
+    "generic": "Une erreur s’est produite. Veuillez réessayer.",
+    "network": "Connexion impossible. Vérifiez votre connexion Internet.",
+    "required": "Ce champ est obligatoire.",
+    "invalidEmail": "Saisissez une adresse e-mail valide.",
+    "invalidPhone": "Saisissez un numéro de téléphone valide.",
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "La page que vous cherchez a peut-être été déplacée ou n’a jamais existé.",
+    "backHome": "Retour à l’accueil"
+  },
+  "language": {
+    "label": "Langue"
+  }
+}

@@ -49,7 +49,7 @@ export function AddressesManager({ addresses }: { addresses: AccountAddress[] })
                   <h3 className="text-xl [overflow-wrap:anywhere]">{a.label || a.full_name}</h3>
                   {a.is_default ? <Badge tone="brand">{t('default')}</Badge> : null}
                 </div>
-                <p className="[overflow-wrap:anywhere]">{a.full_name} · {a.phone}</p>
+                <p className="[overflow-wrap:anywhere]">{a.full_name} · <bdi dir="ltr">{a.phone}</bdi></p>
                 <p className="text-muted [overflow-wrap:anywhere]">{a.line}, {a.district} / {a.city}{a.postal_code ? ` ${a.postal_code}` : ''}</p>
               </div>
               <div className="flex flex-wrap gap-2">

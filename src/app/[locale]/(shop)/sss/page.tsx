@@ -4,6 +4,7 @@ import { ChevronDownIcon } from '@/components/icons'
 import { buttonClass } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import { alternates } from '@/components/shop/lib'
+import { getSettings } from '@/lib/data/settings'
 
 type Faq = { title: string; description: string; items: { q: string; a: string }[] }
 
@@ -16,10 +17,17 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FaqPage() {
   const t = await getTranslations('shop')
   const faq = t.raw('faq') as Faq
+  const s = await getSettings()
+  // Isolated so a right-to-left sentence keeps the number and address in order.
+  const contact = { phone: `\u2066${s.contact_phone}\u2069`, email: `\u2066${s.contact_email}\u2069` }
+  // Filtered after mapping, so message indexes stay put. The BB question goes when BB is off (its page 404s).
+  const items = faq.items
+    .map((item, i) => ({ q: item.q, a: t(`faq.items.${i}.a` as 'faq.title', contact) }))
+    .filter((item) => s.bb_enabled || !item.q.includes('BB'))
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faq.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+    mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a.replace(/[\u2066\u2069]/g, '') } })),
   }
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6 lg:pt-10">
@@ -28,7 +36,7 @@ export default async function FaqPage() {
       <p className="mt-3 text-lg text-muted">{faq.description}</p>
       {/* Native <details>: keyboard and screen reader support for free, styled fully (marker hidden in globals.css). */}
       <div className="mt-8 grid gap-3">
-        {faq.items.map((item, i) => (
+        {items.map((item, i) => (
           <details key={i} name="sss" className="group rounded-lg bg-surface shadow-card open:shadow-pop">
             <summary className="flex min-h-16 cursor-pointer select-none active:bg-sunken items-center justify-between gap-4 rounded-lg px-5 py-3 text-base font-bold sm:text-lg">
               {item.q}

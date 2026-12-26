@@ -1,0 +1,48 @@
+{
+  "soon": "Bientôt",
+  "coinAria": "Qu’est-ce que BB Token ? Bientôt disponible",
+  "meta": {
+    "title": "BB Token (Blue Bridge), bientôt disponible",
+    "description": "BB Token de Blue Bridge n’est pas encore disponible. Découvrez la remise prévue et le fonctionnement envisagé."
+  },
+  "page": {
+    "title": "BB Token",
+    "subtitle": "Blue Bridge",
+    "intro": "BB Token (Blue Bridge) est un type de portefeuille et de jeton prévu pour notre boutique. L’objectif est d’offrir une remise supplémentaire aux personnes qui paient avec BB.",
+    "benefit": "Remise supplémentaire prévue de {percent} % en payant avec BB",
+    "benefitNoPercent": "Remise supplémentaire prévue en payant avec BB",
+    "benefitNote": "Le taux n’est pas encore définitif.",
+    "statusTitle": "BB n’est pas encore utilisable",
+    "status1": "Vous n’avez rien à faire ni rien à payer.",
+    "status2": "Les conditions seront annoncées sur cette page.",
+    "status3": "BB ne sera mis en service qu’une fois les exigences légales remplies.",
+    "stepsTitle": "Le fonctionnement prévu",
+    "step1Title": "Les conditions sont annoncées",
+    "step1Text": "La façon d’utiliser BB sera d’abord expliquée sur cette page.",
+    "step2Title": "BB comme option de paiement",
+    "step2Text": "Nous prévoyons de proposer le paiement avec BB à l’étape du paiement.",
+    "step3Title": "La remise supplémentaire",
+    "step3Text": "Nous prévoyons de déduire la remise supplémentaire du montant de la commande.",
+    "faqTitle": "Questions fréquentes",
+    "q1": "Dois-je faire quelque chose ?",
+    "a1": "Non. Vous n’avez pas à vous inscrire, à faire de demande ni à payer quoi que ce soit.",
+    "q2": "Puis-je utiliser BB aujourd’hui ?",
+    "a2": "Non. BB n’est pas encore disponible.",
+    "q3": "Le paiement habituel sera-t-il maintenu ?",
+    "a3": "Oui. Le paiement par carte via iyzico reste en place.",
+    "back": "Retour à la boutique"
+  },
+  "popup": {
+    "title": "Remise supplémentaire prévue de {percent} % avec BB",
+    "titleNoPercent": "Remise supplémentaire prévue avec BB",
+    "text": "BB n’est pas encore utilisable ; vous n’avez rien à faire pour le moment.",
+    "more": "En savoir plus",
+    "close": "Fermer"
+  },
+  "line": {
+    "title": "Remise supplémentaire prévue de {percent} % avec BB",
+    "titleNoPercent": "Remise supplémentaire prévue avec BB",
+    "text": "BB n’est pas encore utilisable et ne modifie pas le montant de cette commande. Les conditions seront annoncées sur la page BB.",
+    "more": "Ouvrir la page BB dans un nouvel onglet"
+  }
+}

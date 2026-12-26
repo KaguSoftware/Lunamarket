@@ -8,7 +8,7 @@ export type Reconciled = { number: string; paidNow: boolean } | null
 // and the webhook all call this, so whichever runs first wins and the rest are no-ops.
 // Only the token is trusted from the caller. paidNow is true when stock was just decremented: the caller
 // must then invalidate the 'products' tag with the API its context allows.
-export async function reconcileByToken(token: string, locale: 'tr' | 'en' = 'tr'): Promise<Reconciled> {
+export async function reconcileByToken(token: string, locale: string = 'tr'): Promise<Reconciled> {
   const sb = createServiceSupabase()
   const { data: order, error } = await sb.from('orders')
     .select('id, number, status, total_kurus').eq('iyzico_token', token).maybeSingle()

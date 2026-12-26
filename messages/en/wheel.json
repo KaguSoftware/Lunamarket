@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Prize wheel",
+  "intro": "You get one spin.",
+  "close": "Close",
+  "spin": "Spin the wheel",
+  "spinning": "Spinning…",
+  "prizes": "Prizes on the wheel",
+  "result": "You landed on:",
+  "demo": "This is a demo: wheel prizes can't be used yet. You will be able to use them at checkout soon.",
+  "odds": "Prizes don't all have the same chance.",
+  "error": "The wheel couldn't spin just now. Please try again."
+}

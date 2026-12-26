@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useLocale } from "next-intl";
 import { MinusIcon, PlusIcon } from "@/components/icons";
+import { latinDigits, localDigits } from "@/lib/fold";
 import { buttonClass } from "./button";
 import { cn } from "./cn";
 import { controlBox, describedBy, Field, type FieldText } from "./field";
@@ -46,6 +48,7 @@ export function NumberStepper({
   id,
   className,
 }: NumberStepperProps) {
+  const locale = useLocale();
   const autoId = useId();
   const inputId = id ?? autoId;
   const [inner, setInner] = useState(() => clamp(defaultValue ?? min, min, max));
@@ -137,12 +140,12 @@ export function NumberStepper({
             aria-valuenow={current}
             aria-valuemin={min > Number.MIN_SAFE_INTEGER ? min : undefined}
             aria-valuemax={max < Number.MAX_SAFE_INTEGER ? max : undefined}
-            aria-valuetext={unit ? `${current} ${unit}` : undefined}
+            aria-valuetext={unit ? `${localDigits(current, locale)} ${unit}` : undefined}
             aria-describedby={describedBy(inputId, hint, error)}
             aria-invalid={error ? true : undefined}
             disabled={disabled}
-            value={draft ?? String(current)}
-            onChange={(e) => setDraft(e.target.value.replace(min < 0 ? /[^\d-]/g : /\D/g, ""))}
+            value={draft ?? localDigits(current, locale)}
+            onChange={(e) => setDraft(latinDigits(e.target.value).replace(min < 0 ? /[^\d-]/g : /\D/g, ""))}
             onBlur={commitDraft}
             onKeyDown={onKeyDown}
             onFocus={(e) => e.target.select()}

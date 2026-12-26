@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
+import { fold } from "@/lib/fold";
 
-/** Case- and accent-insensitive Turkish match key: "Çiçek", "CICEK" and "çiçek" all fold to "cicek". */
-export function fold(text: string) {
-  return text.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
-}
+export { fold };
 
 export const isRtl = (el: Element) => getComputedStyle(el).direction === "rtl";
 

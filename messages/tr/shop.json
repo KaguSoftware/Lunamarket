@@ -1,12 +1,15 @@
 {
   "meta": {
-    "title": "Lunamarket: bal, protein, bebek, temizlik ve mama ürünleri",
-    "description": "Luna Trading güvencesiyle bal, whey protein, bebek ürünleri, Blue Bubble deterjanları, Bepurna konserveleri ve BioPaw mamaları. Hızlı kargo, iyzico ile güvenli ödeme."
+    "title": "Luna: kişisel bakım, bebek, temizlik, gıda ve mama ürünleri",
+    "description": "Cilt, saç ve kişisel bakım, bebek ve temizlik ürünleri, konserve, makarna, bal, protein ve evcil hayvan maması. Hızlı kargo, iyzico ile güvenli ödeme."
+  },
+  "demo": {
+    "note": "Tanıtım sürümü: fiyatlar ve stok örnektir."
   },
   "header": {
-    "home": "Lunamarket ana sayfa",
+    "home": "Luna ana sayfa",
     "search": "Ürün ara",
-    "searchPlaceholder": "Bal, protein, deterjan…",
+    "searchPlaceholder": "Şampuan, deterjan, konserve…",
     "searchSubmit": "Ara",
     "account": "Hesabım",
     "cart": "Sepetim",
@@ -20,10 +23,8 @@
   "bb": {
     "soon": "Yakında",
     "alt": "BB Token",
-    "title": "BB Token sahiplerine özel indirim",
-    "text": "BB Token sahipleri yakında her alışverişte ek indirim kazanacak. Bu özellik henüz aktif değil; açıldığında burada duyuracağız.",
-    "note": "BB Token indirimleri yakında",
-    "hide": "BB Token simgesini gizle"
+    "title": "BB Token ile planlanan ek indirim",
+    "note": "BB Token ile planlanan ek indirim"
   },
   "footer": {
     "categories": "Kategoriler",
@@ -36,6 +37,7 @@
     "secured": "Ödeme güvencesi: iyzico",
     "securedText": "Kart bilgileriniz bize ulaşmaz, iyzico’nun güvenli formunda işlenir.",
     "brands": "Markalarımız",
+    "bank": "Banka bilgileri",
     "tagline": "Evinizin her günkü ihtiyaçları, güvendiğiniz markalardan."
   },
   "legalNav": {
@@ -47,20 +49,53 @@
     "cerez": "Çerez politikası"
   },
   "home": {
-    "heroTitle": "Evin her günkü ihtiyacı, tek rafta.",
-    "heroText": "Yayla balından bebek şampuanına, doğal deterjandan kedi mamasına. Luna Trading’in seçtiği ürünler, kapınıza hızla gelsin.",
-    "heroCta": "Alışverişe başla",
-    "heroSecondary": "Yeni gelenler",
     "categoriesTitle": "Kategoriler",
-    "brandsTitle": "Markalarımız",
-    "brandsText": "Her markanın tüm ürünlerini görmek için logosuna dokunun.",
-    "newTitle": "Yeni gelenler",
+    "categoryCount": "{count, plural, =0 {Yakında} other {# ürün}}",
+    "look": "İncele",
+    "hero": {
+      "title": "Bepurna konserveleri ve makarnaları",
+      "text": "Ton balığından salçaya, bezelyeden spagettiye: mutfak dolabınız için.",
+      "cta": "Bepurna ürünlerini gör",
+      "alt": "Bepurna konserve kutuları ve üç çeşit makarna"
+    },
+    "skin": {
+      "title": "Relieve cilt bakımı",
+      "text": "Serum, krem, tonik ve yüz köpüğü"
+    },
+    "hair": {
+      "title": "Neutrevo Professional",
+      "text": "Saç bakımında beş ayrı çeşit"
+    },
+    "pasta": {
+      "title": "Durum buğdayı makarna",
+      "text": "Spagetti, midye ve boru makarna"
+    },
+    "cleaning": {
+      "title": "Ev temizliği",
+      "text": "Cam, bulaşık, çamaşır ve yüzey"
+    },
+    "bbTitle": "BB Token",
+    "dishwasher": {
+      "title": "Bulaşık makinesi için",
+      "text": "Pink Home jel, parlatıcı ve makine temizleyici"
+    },
+    "shower": {
+      "title": "Duş jelleri",
+      "text": "Denlux ve Galaxy çeşitleri"
+    },
+    "blueBubble": {
+      "title": "Blue Bubble",
+      "text": "Çamaşır deterjanı, yağ ve leke çıkarıcı, sıvı sabun"
+    },
+    "offersTitle": "Fırsatlar",
+    "brandsTitle": "Markalar",
     "seeAll": "Tümünü gör",
-    "trustTitle": "Neden Lunamarket?",
+    "seeAllIn": "Tüm {name} ürünleri",
+    "trustTitle": "Neden Luna?",
     "trust": {
       "shipping": {
         "title": "Hızlı kargo",
-        "text": "Siparişiniz aynı gün ya da ertesi iş günü kargoda."
+        "text": "Siparişiniz 1–3 iş günü içinde kargoya verilir."
       },
       "payment": {
         "title": "iyzico ile güvenli ödeme",
@@ -68,13 +103,16 @@
       },
       "returns": {
         "title": "Kolay iade",
-        "text": "14 gün içinde, gerekçe göstermeden iade edebilirsiniz."
+        "text": "14 gün içinde iade edebilirsiniz; bazı ürünlerde istisnalar vardır."
       }
-    },
-    "categoryCount": "{count, plural, =0 {Yakında} other {# ürün}}"
+    }
   },
   "product": {
     "addToCart": "Sepete ekle",
+    "allInCart": "Stokta {count} adet var, hepsi sepetinizde.",
+    "chooseOption": "Seçenekleri gör",
+    "optionLegend": "Çeşit seçin",
+    "optionError": "Lütfen bir çeşit seçin.",
     "soldOut": "Tükendi",
     "added": "Sepete eklendi",
     "goToCart": "Sepete git",
@@ -122,8 +160,8 @@
     "emptyTitle": "Bu seçime uyan ürün yok",
     "emptyText": "Filtreleri kaldırıp tüm ürünlere bakabilirsiniz.",
     "clear": "Filtreleri temizle",
-    "categoryDescription": "{name} ürünleri Lunamarket’te. Hızlı kargo ve iyzico ile güvenli ödeme.",
-    "brandDescription": "{name} ürünlerinin tümü Lunamarket’te.",
+    "categoryDescription": "{name} ürünleri Luna’da. Hızlı kargo ve iyzico ile güvenli ödeme.",
+    "brandDescription": "{name} ürünlerinin tümü Luna’da.",
     "brandTitle": "{name} ürünleri",
     "filters": "Filtreler",
     "filterButton": "Filtrele",
@@ -138,9 +176,10 @@
     "emptyTitle": "“{q}” için ürün bulamadık",
     "emptyText": "Yazımı kontrol edin ya da daha kısa bir kelime deneyin. Kategorilere de göz atabilirsiniz.",
     "prompt": "Aramak istediğiniz ürünü yazın.",
-    "description": "Lunamarket’te ürün arayın."
+    "description": "Luna’da ürün arayın."
   },
   "cart": {
+    "option": "Çeşit: {option}",
     "title": "Sepetim",
     "empty": "Sepetiniz boş",
     "emptyText": "Beğendiğiniz ürünleri sepete ekleyin, burada görünsünler.",
@@ -189,6 +228,8 @@
     "address": "Adres",
     "hours": "Çalışma saatleri",
     "hoursValue": "Hafta içi 09.00–18.00",
+    "bank": "Banka bilgileri",
+    "whatsapp": "Mesaj gönderin",
     "addressValue": "[ADRES]",
     "faqLink": "Sorunuzun cevabı belki burada: Sıkça sorulan sorular"
   },
@@ -198,19 +239,19 @@
     "docs": {
       "mesafeli-satis": {
         "title": "Mesafeli satış sözleşmesi",
-        "description": "Lunamarket üzerinden verilen siparişlerde alıcı ile satıcının hak ve yükümlülüklerini düzenleyen mesafeli satış sözleşmesi.",
+        "description": "Luna üzerinden verilen siparişlerde alıcı ile satıcının hak ve yükümlülüklerini düzenleyen mesafeli satış sözleşmesi.",
         "sections": [
           {
             "h": "Taraflar",
             "p": [
               "Satıcı: [ŞİRKET UNVANI], Adres: [ADRES], MERSİS No: [MERSİS NO], Vergi Dairesi ve No: [VERGİ DAİRESİ VE NO], Telefon: [TELEFON], E-posta: [E-POSTA], KEP Adresi: [KEP ADRESİ].",
-              "Alıcı: Lunamarket internet sitesi üzerinden sipariş veren ve sipariş sırasında ad, soyad, adres ve iletişim bilgilerini beyan eden gerçek veya tüzel kişidir."
+              "Alıcı: Luna internet sitesi üzerinden sipariş veren ve sipariş sırasında ad, soyad, adres ve iletişim bilgilerini beyan eden gerçek veya tüzel kişidir."
             ]
           },
           {
             "h": "Sözleşmenin konusu",
             "p": [
-              "Bu sözleşme, alıcının Lunamarket internet sitesi üzerinden elektronik ortamda sipariş verdiği ürünlerin satışı ve teslimi ile ilgili olarak tarafların hak ve yükümlülüklerini düzenler.",
+              "Bu sözleşme, alıcının Luna internet sitesi üzerinden elektronik ortamda sipariş verdiği ürünlerin satışı ve teslimi ile ilgili olarak tarafların hak ve yükümlülüklerini düzenler.",
               "Sözleşme, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği hükümlerine uygun olarak hazırlanmıştır."
             ]
           },
@@ -354,7 +395,7 @@
       },
       "iade": {
         "title": "İade ve cayma hakkı",
-        "description": "Lunamarket siparişlerinde 14 günlük cayma hakkı, iade süreci ve iade edilemeyen ürünler hakkında bilgiler.",
+        "description": "Luna siparişlerinde 14 günlük cayma hakkı, iade süreci ve iade edilemeyen ürünler hakkında bilgiler.",
         "sections": [
           {
             "h": "14 günlük cayma hakkı",
@@ -402,12 +443,12 @@
       },
       "gizlilik": {
         "title": "Gizlilik politikası",
-        "description": "Lunamarket'in internet sitesini kullanırken bilgilerinizi nasıl topladığını, kullandığını ve koruduğunu açıklayan gizlilik politikası.",
+        "description": "Luna'nın internet sitesini kullanırken bilgilerinizi nasıl topladığını, kullandığını ve koruduğunu açıklayan gizlilik politikası.",
         "sections": [
           {
             "h": "Kapsam",
             "p": [
-              "Bu politika, [ŞİRKET UNVANI] tarafından işletilen Lunamarket internet sitesini ziyaret ettiğinizde veya alışveriş yaptığınızda bilgilerinizin nasıl ele alındığını açıklar.",
+              "Bu politika, [ŞİRKET UNVANI] tarafından işletilen Luna internet sitesini ziyaret ettiğinizde veya alışveriş yaptığınızda bilgilerinizin nasıl ele alındığını açıklar.",
               "Kişisel verilerinizin işlenmesine ilişkin ayrıntılı bilgiye KVKK Aydınlatma Metni'nden ulaşabilirsiniz."
             ]
           },
@@ -457,7 +498,7 @@
       },
       "cerez": {
         "title": "Çerez politikası",
-        "description": "Lunamarket'in yalnızca sitenin çalışması için zorunlu çerezleri nasıl kullandığını açıklayan çerez politikası.",
+        "description": "Luna'nın yalnızca sitenin çalışması için zorunlu çerezleri nasıl kullandığını açıklayan çerez politikası.",
         "sections": [
           {
             "h": "Çerez nedir",
@@ -468,7 +509,7 @@
           {
             "h": "Kullandığımız çerezler",
             "p": [
-              "Lunamarket yalnızca sitenin çalışması için kesinlikle gerekli olan çerezleri kullanır. Bunlar, hesabınıza giriş yaptığınızda oturumunuzu güvenli şekilde sürdüren oturum çerezi ile seçtiğiniz dil tercihini hatırlayan dil çerezidir.",
+              "Luna yalnızca sitenin çalışması için kesinlikle gerekli olan çerezleri kullanır. Bunlar, hesabınıza giriş yaptığınızda oturumunuzu güvenli şekilde sürdüren oturum çerezi ile seçtiğiniz dil tercihini hatırlayan dil çerezidir.",
               "Bu çerezler sitenin temel işlevleri için zorunlu olduğundan, KVKK kapsamında açık rızanız aranmaksızın kullanılır."
             ]
           },
@@ -499,7 +540,7 @@
   },
   "faq": {
     "title": "Sıkça sorulan sorular",
-    "description": "Lunamarket'te sipariş, ödeme, kargo, iade ve fatura hakkında en çok merak edilen soruların yanıtları.",
+    "description": "Luna'da sipariş, ödeme, kargo, iade ve fatura hakkında en çok merak edilen soruların yanıtları.",
     "items": [
       {
         "q": "Siparişim ne zaman ulaşır, kargo ücreti ne kadar?",
@@ -519,7 +560,7 @@
       },
       {
         "q": "Siparişimi nasıl takip edebilirim?",
-        "a": "Hesabınıza giriş yaparak Siparişlerim bölümünden siparişinizin durumunu ve kargo takip numarasını görebilirsiniz. Misafir siparişlerinde takip bilgisi e-posta adresinize gönderilir."
+        "a": "Üye girişi yaparak verdiğiniz siparişlerin durumunu hesabınızdaki Siparişlerim bölümünden görebilirsiniz. Üye olmadan verdiğiniz siparişin durumunu öğrenmek için sipariş numaranızla bize ulaşın."
       },
       {
         "q": "Ürünü iade edebilir miyim?",
@@ -530,22 +571,22 @@
         "a": "Paket hasarlıysa teslim almadan önce kargo görevlisine tutanak tutturun. Ürün hasarlı veya eksik çıktıysa fotoğraflarıyla birlikte bize yazın; ürünü ücretsiz olarak değiştirir ya da bedelini iade ederiz."
       },
       {
-        "q": "Faturam nasıl gönderiliyor?",
-        "a": "Her sipariş için e-Arşiv fatura düzenlenir ve e-posta adresinize gönderilir. Faturanıza hesabınızdaki sipariş detayından da ulaşabilirsiniz."
+        "q": "Faturamı nasıl alırım?",
+        "a": "Faturanız hesabınızda görüntülenmez. Faturanızı istemek ya da faturayla ilgili bir şey sormak için sipariş numaranızla bize ulaşın."
       },
       {
         "q": "BB Token ile indirim alabilir miyim?",
-        "a": "BB Token ile indirim özelliği çok yakında hizmetinizde olacak. Kullanıma açıldığında sitemiz ve e-posta duyurularımız üzerinden bilgilendireceğiz."
+        "a": "Hayır, BB Token henüz kullanılamıyor. Planlanan ek indirimin koşulları BB sayfasında duyurulacak."
       },
       {
         "q": "Size nasıl ulaşabilirim?",
-        "a": "Hafta içi 09.00–18.00 saatleri arasında [TELEFON] numarasından veya her zaman [E-POSTA] adresinden bize ulaşabilirsiniz. İletişim sayfamızdaki formu da kullanabilirsiniz."
+        "a": "Hafta içi 09.00–18.00 saatleri arasında {phone} numarasından ya da {email} adresine e-posta yazarak bize ulaşabilirsiniz."
       }
     ]
   },
   "contact": {
     "title": "İletişim",
-    "description": "Sorularınız, siparişleriniz ve önerileriniz için Lunamarket ile iletişime geçin.",
+    "description": "Sorularınız, siparişleriniz ve önerileriniz için Luna ile iletişime geçin.",
     "lead": "Siparişiniz, ürünlerimiz ya da aklınıza takılan herhangi bir konu için bize yazmaktan çekinmeyin. Hafta içi 09.00–18.00 saatleri arasında size yardımcı olmaktan memnuniyet duyarız."
   }
 }

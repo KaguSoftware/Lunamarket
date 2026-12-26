@@ -1,1 +1,12 @@
-{}
+{
+  "title": "Şans Çarkı",
+  "intro": "Çarkı bir kez çevirme hakkınız var.",
+  "close": "Kapat",
+  "spin": "Çarkı çevir",
+  "spinning": "Dönüyor…",
+  "prizes": "Çarktaki ödüller",
+  "result": "Çarkta çıkan:",
+  "demo": "Bu bir demodur: çarktaki ödüller şu an kullanılamıyor. Yakında ödeme sayfasında kullanılabilecek.",
+  "odds": "Ödüllerin çıkma olasılığı farklıdır.",
+  "error": "Çark şu an çevrilemedi. Lütfen tekrar deneyin."
+}
