@@ -1,14 +1,17 @@
 'use client'
 
 import Image from 'next/image'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, useTransition } from 'react'
 import { quoteCart, startCheckout } from '@/app/[locale]/(shop)/odeme/actions'
 import { AlertIcon, BagIcon, CheckIcon, ChevronDownIcon, ShieldCheckIcon, TruckIcon } from '@/components/icons'
 import { Button, buttonClass, Checkbox, cn, EmptyState, Input, RadioGroup, Skeleton } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
-import { useCart } from '@/lib/cart'
+import { useCart, type CartItem } from '@/lib/cart'
+import { localDigits } from '@/lib/fold'
 import { formatTRY } from '@/lib/money'
+import type { Locale } from '@/lib/types'
+import { BbLine } from './bb-line'
 import { contactSchema, fieldErrors, type ContactField, type ContactInput, type Quote } from './schema'
 
 const STEPS = ['contact', 'delivery', 'payment'] as const
@@ -26,7 +29,8 @@ const stickyBar =
   'sticky bottom-0 z-10 -mx-5 -mb-5 border-t border-line bg-surface px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-sheet sm:static sm:m-0 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none'
 const HINTS: Partial<Record<ContactField, true>> = { email: true, full_name: true, phone: true, line: true }
 
-export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en'; prefill: Partial<ContactInput>; signedIn: boolean }) {
+/** `bbPercent` is null while BB is switched off. The BB line is information only: no total reads it. */
+export function CheckoutForm({ locale, prefill, signedIn, bbPercent }: { locale: Locale; prefill: Partial<ContactInput>; signedIn: boolean; bbPercent: number | null }) {
   const t = useTranslations('checkout')
   const cart = useCart()
   const { remove } = cart
@@ -48,7 +52,7 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
 
   const itemsKey = JSON.stringify(cart.items)
   useEffect(() => {
-    const items = JSON.parse(itemsKey) as { productId: string; qty: number }[]
+    const items = JSON.parse(itemsKey) as CartItem[]
     if (!items.length) {
       // Deferred: during hydration the cart reads empty for one pass before localStorage kicks in.
       const id = setTimeout(() => setQuote(null))
@@ -60,7 +64,7 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
         if (!live) return
         if (q?.missing.length) {
           setRemoved(true)
-          q.missing.forEach((id) => remove(id)) // re-quotes through itemsKey
+          q.missing.forEach((m) => remove(m.productId, m.option)) // re-quotes through itemsKey
         }
         setQuote(q && q.lines.length ? q : null)
       },
@@ -133,6 +137,8 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
     if (errors[name]) setErrors((x) => ({ ...x, [name]: undefined }))
   }
 
+  const bbLine = bbPercent === null ? null : <BbLine percent={bbPercent} className="sm:col-span-2" />
+
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-10">
       <div className="grid gap-5 sm:gap-6">
@@ -190,6 +196,7 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
                     fieldClassName={f.wide ? 'sm:col-span-2' : undefined}
                   />
                 ))}
+                {bbLine}
                 <div className={cn(stickyBar, 'grid sm:col-span-2 sm:justify-items-end')}>
                   <Button type="submit" size="lg" className="w-full sm:w-auto">{t('actions.next')}</Button>
                 </div>
@@ -215,6 +222,7 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
                 }]}
               />
               <FreeShippingNote quote={quote} money={money} />
+              {bbLine}
               <StepNav onBack={() => goTo(1)} onNext={() => goTo(3)} back={t('actions.back')} next={t('actions.next')} />
             </>
           ) : null}
@@ -223,7 +231,7 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
             <>
               <dl className="grid gap-4 sm:grid-cols-2">
                 <Review title={t('review.contact')} edit={t('review.edit')} onEdit={() => goTo(1)}>
-                  {contact.email}<br />{contact.phone}
+                  <bdi dir="ltr">{contact.email}</bdi><br /><bdi dir="ltr">{contact.phone}</bdi>
                 </Review>
                 <Review title={t('review.address')} edit={t('review.edit')} onEdit={() => goTo(1)}>
                   {contact.full_name}<br />{contact.line}<br />{contact.district} / {contact.city} {contact.postal_code}
@@ -232,6 +240,8 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
                   {t('delivery.standard')}: {quote ? (quote.shipping ? money(quote.shipping) : t('summary.free')) : '…'}
                 </Review>
               </dl>
+
+              {bbLine}
 
               <div id="legal" className="grid scroll-mt-32 gap-1">
                 <Checkbox
@@ -279,6 +289,7 @@ export function CheckoutForm({ locale, prefill, signedIn }: { locale: 'tr' | 'en
 
 function Progress({ step, onPick }: { step: number; onPick: (n: number) => void }) {
   const t = useTranslations('checkout')
+  const locale = useLocale()
   return (
     <ol aria-label={t('steps.label')} className="grid grid-cols-3 gap-2 sm:gap-3">
       {STEPS.map((s, i) => {
@@ -289,7 +300,7 @@ function Progress({ step, onPick }: { step: number; onPick: (n: number) => void 
             <span className={cn('h-1.5 w-full rounded-full transition-colors', n <= step ? 'bg-brand' : 'bg-line')} />
             <span className={cn('flex items-center gap-1.5 text-sm font-bold', n === step ? 'text-ink' : 'text-muted')}>
               <span className={cn('grid size-6 shrink-0 place-items-center rounded-full text-xs', n <= step ? 'bg-brand text-white' : 'bg-sunken text-muted')}>
-                {done ? <CheckIcon size={14} strokeWidth={3} /> : n}
+                {done ? <CheckIcon size={14} strokeWidth={3} /> : localDigits(n, locale)}
               </span>
               <span className="hidden sm:inline">{t(`steps.${s}`)}</span>
             </span>
@@ -383,12 +394,13 @@ function Summary({ quote, money, removed }: { quote: Quote | null | undefined; m
         <>
           <ul className="grid gap-3">
             {quote.lines.map((l) => (
-              <li key={l.id} className="flex items-center gap-3">
+              <li key={l.key} className="flex items-center gap-3">
                 <div className="relative size-16 shrink-0 overflow-hidden rounded-sm bg-sunken">
                   {l.image ? <Image src={l.image} alt="" fill sizes="64px" className="object-cover" unoptimized={l.image.endsWith('.svg')} /> : null}
                 </div>
                 <div className="grid min-w-0 flex-1 gap-0.5">
                   <span className="line-clamp-2 font-semibold">{l.name}</span>
+                  {l.option ? <span className="text-sm font-bold [overflow-wrap:anywhere]">{t('summary.option', { option: l.option })}</span> : null}
                   <span className="text-sm text-muted">{t('summary.qty', { count: l.qty })}</span>
                 </div>
                 <span className="text-price-sm shrink-0 tabular-nums">{money(l.price * l.qty)}</span>

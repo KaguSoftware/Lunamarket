@@ -1,11 +1,14 @@
 'use server'
 
+import { hasLocale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { cookies, headers } from 'next/headers'
-import { cartItemsSchema, checkoutSchema, fieldErrors, type CheckoutInput, type CheckoutResult, type Quote } from '@/components/checkout/schema'
+import { loc } from '@/components/shop/lib'
+import { cartItemsSchema, checkoutSchema, fieldErrors, optionOk, type CheckoutInput, type CheckoutResult, type Quote } from '@/components/checkout/schema'
 import { mockOrders } from '@/lib/data/mock'
 import { getSettings } from '@/lib/data/settings'
-import { hasIyzico, initializeCheckoutForm, toTRY } from '@/lib/iyzico'
+import { defaultLocale, locales } from '@/i18n/config'
+import { hasIyzico, initializeCheckoutForm, iyzicoLocale, toTRY } from '@/lib/iyzico'
 import { createServiceSupabase } from '@/lib/supabase/admin'
 import { hasSupabase } from '@/lib/supabase/env'
 import { createServerSupabase } from '@/lib/supabase/server'
@@ -13,27 +16,36 @@ import type { Address } from '@/lib/types'
 import { getProductsByIds, ORDER_COOKIE, resultPath, shippingFor } from './data'
 
 // Raised by create_pending_order (see supabase/migrations/*_init.sql); each has a message in checkout.errors.
-const RPC_ERRORS = ['invalid_items', 'invalid_email', 'invalid_address', 'product_unavailable', 'invalid_quantity', 'insufficient_stock', 'shipping_mismatch'] as const
+const RPC_ERRORS = ['invalid_items', 'invalid_email', 'invalid_address', 'product_unavailable', 'invalid_quantity', 'insufficient_stock', 'shipping_mismatch', 'invalid_option'] as const
 
 // The cart lives in localStorage, so the page asks the server to price it for display.
 export async function quoteCart(locale: string, input: unknown): Promise<Quote | null> {
   const parsed = cartItemsSchema.safeParse(input)
   if (!parsed.success) return null
   const [products, settings] = await Promise.all([getProductsByIds(parsed.data.map((i) => i.productId)), getSettings()])
+  const missing: Quote['missing'] = []
   const lines = parsed.data.flatMap((i) => {
     const p = products.find((x) => x.id === i.productId)
-    return p ? [{ id: p.id, name: (locale === 'en' && p.name.en) || p.name.tr, image: p.images[0]?.url ?? null, price: p.price_kurus, qty: i.qty }] : []
+    if (!p || !optionOk((p.options ?? []).map((o) => o.tr), i.option)) {
+      missing.push({ productId: i.productId, option: i.option })
+      return []
+    }
+    const option = p.options?.find((o) => o.tr === i.option)
+    return [{
+      key: JSON.stringify([p.id, i.option ?? null]), name: loc(p.name, locale), option: option ? loc(option, locale) : null,
+      image: p.images[0]?.url ?? null, price: p.price_kurus, qty: i.qty,
+    }]
   })
   const subtotal = lines.reduce((s, l) => s + l.price * l.qty, 0)
   const shipping = shippingFor(subtotal, settings)
   return {
     lines, subtotal, shipping, total: subtotal + shipping, freeOver: settings.free_shipping_over_kurus,
-    missing: parsed.data.filter((i) => !products.some((p) => p.id === i.productId)).map((i) => i.productId),
+    missing,
   }
 }
 
 export async function startCheckout(input: CheckoutInput): Promise<CheckoutResult> {
-  const locale = input?.locale === 'en' ? 'en' : 'tr'
+  const locale = hasLocale(locales, input?.locale) ? input.locale : defaultLocale
   const t = await getTranslations({ locale, namespace: 'checkout' })
   const fail = (code: string, fields?: Partial<Record<string, true>>): CheckoutResult => ({ ok: false, error: t(`errors.${code}`), fields })
 
@@ -49,7 +61,9 @@ export async function startCheckout(input: CheckoutInput): Promise<CheckoutResul
   for (const i of items) {
     const p = products.find((x) => x.id === i.productId)
     if (!p) return fail('product_unavailable')
-    if (p.stock < i.qty) return fail('insufficient_stock')
+    if (!optionOk((p.options ?? []).map((o) => o.tr), i.option)) return fail('invalid_option')
+    // All types of a product share its stock.
+    if (p.stock < items.reduce((s, x) => (x.productId === i.productId ? s + x.qty : s), 0)) return fail('insufficient_stock')
     subtotal += p.price_kurus * i.qty
   }
   const shipping = shippingFor(subtotal, settings)
@@ -71,7 +85,7 @@ export async function startCheckout(input: CheckoutInput): Promise<CheckoutResul
     const sb = createServiceSupabase()
     const { data: { user } } = await (await createServerSupabase()).auth.getUser()
     const { data: created, error } = await sb.rpc('create_pending_order', {
-      items: items.map((i) => ({ product_id: i.productId, qty: i.qty })),
+      items: items.map((i) => ({ product_id: i.productId, option: i.option ?? null, qty: i.qty })),
       email, address, shipping_kurus: shipping, customer_id: user?.id ?? null,
     })
     if (error) {
@@ -83,10 +97,10 @@ export async function startCheckout(input: CheckoutInput): Promise<CheckoutResul
 
     // Basket built from the DB-priced order. iyzico requires price === sum(basketItems.price) and every item price > 0.
     const { data: order, error: readError } = await sb.from('orders')
-      .select('total_kurus, shipping_kurus, items:order_items(id, name, price_kurus, qty)').eq('id', id).single()
+      .select('total_kurus, shipping_kurus, items:order_items(id, name, option, price_kurus, qty)').eq('id', id).single()
     if (readError) throw readError
     const basketItems = order.items.map((i) => ({
-      id: i.id, name: i.qty > 1 ? `${i.name} x${i.qty}` : i.name, category1: 'Genel', itemType: 'PHYSICAL' as const,
+      id: i.id, name: `${i.name}${i.option ? ` (${i.option})` : ''}${i.qty > 1 ? ` x${i.qty}` : ''}`, category1: 'Genel', itemType: 'PHYSICAL' as const,
       price: toTRY(i.price_kurus * i.qty),
     }))
     if (order.shipping_kurus > 0) {
@@ -98,7 +112,7 @@ export async function startCheckout(input: CheckoutInput): Promise<CheckoutResul
     const space = address.full_name.lastIndexOf(' ')
     const iyzAddress = { contactName: address.full_name, city: address.city, country: 'Turkey', address: `${address.line}, ${address.district}`, zipCode: postal_code || undefined }
     const init = await initializeCheckoutForm({
-      locale, conversationId: id, basketId: id, paymentGroup: 'PRODUCT', currency: 'TRY',
+      locale: iyzicoLocale(locale), conversationId: id, basketId: id, paymentGroup: 'PRODUCT', currency: 'TRY',
       price: toTRY(order.total_kurus), paidPrice: toTRY(order.total_kurus),
       callbackUrl: `${site.replace(/\/$/, '')}/api/iyzico/callback?locale=${locale}`,
       buyer: {

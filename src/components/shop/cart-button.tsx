@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { BagIcon } from '@/components/icons'
 import { Drawer, IconButton } from '@/components/ui'
 import { useCart } from '@/lib/cart'
+import { localDigits } from '@/lib/fold'
 import { CartLines, CartSummary, useCartView } from './cart-view'
 import { onOpenCart } from './use-add-to-cart'
 
@@ -12,6 +13,7 @@ import { onOpenCart } from './use-add-to-cart'
 export function CartButton() {
   const t = useTranslations('shop')
   const tc = useTranslations('common')
+  const locale = useLocale()
   const { count } = useCart()
   const [open, setOpen] = useState(false)
   const view = useCartView(open)
@@ -29,7 +31,7 @@ export function CartButton() {
             aria-hidden
             className="tabular pointer-events-none absolute end-0.5 top-0.5 grid h-5.5 min-w-5.5 place-items-center rounded-full bg-action px-1 text-xs leading-none font-bold text-white ring-2 ring-bg"
           >
-            {count > 99 ? '99+' : count}
+            {count > 99 ? `${localDigits(99, locale)}+` : localDigits(count, locale)}
           </span>
         ) : null}
       </span>

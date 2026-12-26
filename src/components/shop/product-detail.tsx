@@ -3,7 +3,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { BagIcon } from '@/components/icons'
-import { Button, Carousel, NumberStepper, cn } from '@/components/ui'
+import { Button, Carousel, NumberStepper, RadioGroup, cn } from '@/components/ui'
+import { useCart } from '@/lib/cart'
+import { localDigits } from '@/lib/fold'
 import { formatTRY } from '@/lib/money'
 import { ProductImage } from './product-image'
 import { useAddToCart } from './use-add-to-cart'
@@ -84,11 +86,15 @@ export function Gallery({ name, images, dim }: { name: string; images: { url: st
  * Below lg a bar pinned to the bottom (price, chosen quantity, add button) takes over whenever this box is off screen,
  * so the main action is always under the thumb.
  */
-export function BuyBox({ id, name, stock, price }: { id: string; name: string; stock: number; price: number }) {
+export function BuyBox({ id, name, stock, price, options }: { id: string; name: string; stock: number; price: number; options: { value: string; label: string }[] }) {
   const t = useTranslations('shop.product')
   const locale = useLocale()
   const addToCart = useAddToCart()
   const [qty, setQty] = useState(1)
+  const [choice, setChoice] = useState<string>() // nothing preselected
+  const [missing, setMissing] = useState(false)
+  const picker = useRef<HTMLDivElement>(null)
+  const { items } = useCart()
   const box = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(true)
   useEffect(() => {
@@ -98,29 +104,56 @@ export function BuyBox({ id, name, stock, price }: { id: string; name: string; s
     io.observe(el)
     return () => io.disconnect()
   }, [])
-  const max = Math.max(1, Math.min(stock, 99))
+  const inCart = items.reduce((sum, i) => (i.productId === id ? sum + i.qty : sum), 0)
+  const max = Math.max(1, Math.min(stock - inCart, 99))
+  const count = Math.min(qty, max)
   if (stock <= 0)
     return (
       <Button size="lg" disabled className="w-full sm:w-auto">
         {t('soldOut')}
       </Button>
     )
-  const add = () => addToCart(id, name, qty)
+  const add = () => {
+    const option = options.find((o) => o.value === choice)
+    if (options.length && !option) {
+      setMissing(true)
+      picker.current?.scrollIntoView({ block: 'center' })
+      picker.current?.querySelector('input')?.focus({ preventScroll: true })
+      return
+    }
+    addToCart(id, name, stock, count, option)
+  }
   return (
     <>
+      {options.length ? (
+        <div ref={picker}>
+          <RadioGroup
+            legend={t('optionLegend')}
+            name={`option-${id}`}
+            options={options.map((o) => ({ value: o.value, label: <span className="[overflow-wrap:anywhere]">{o.label}</span> }))}
+            value={choice ?? ''}
+            onValueChange={(v) => {
+              setChoice(v)
+              setMissing(false)
+            }}
+            error={missing ? t('optionError') : undefined}
+            className="sm:[&>div]:grid-cols-2"
+          />
+        </div>
+      ) : null}
       <div ref={box} className="flex flex-wrap items-end gap-3">
         <NumberStepper
           label={t('quantity')}
           hint={stock <= 5 ? t('maxStock', { count: stock }) : undefined}
-          value={qty}
+          value={count}
           min={1}
           max={max}
           onValueChange={setQty}
           labels={{ decrease: t('decrease'), increase: t('increase') }}
           className="w-44 sm:w-48"
         />
-        <Button size="lg" className="min-w-0 flex-1 sm:flex-none sm:px-10" onClick={add}>
-          <BagIcon size={22} />
+        <Button size="lg" className="flex-1 max-sm:px-3! sm:flex-none sm:px-10" onClick={add}>
+          <BagIcon size={22} className="shrink-0" />
           {t('addToCart')}
         </Button>
       </div>
@@ -134,14 +167,14 @@ export function BuyBox({ id, name, stock, price }: { id: string; name: string; s
       >
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6">
           <div className="grid min-w-0 flex-1 leading-none">
-            <span className="price truncate text-price-sm">{formatTRY(price * qty, locale)}</span>
+            <span className="price truncate text-price-sm">{formatTRY(price * count, locale)}</span>
             <span className="mt-1 truncate text-xs font-bold text-muted">
-              {qty} {t('unit')}
-              {qty > 1 ? <span className="tabular font-normal"> × {formatTRY(price, locale)}</span> : null}
+              {localDigits(count, locale)} {t('unit')}
+              {count > 1 ? <span className="tabular font-normal"> × {formatTRY(price, locale)}</span> : null}
             </span>
           </div>
           <Button className="shrink-0 px-6!" onClick={add}>
-            <BagIcon size={20} />
+            <BagIcon size={20} className="shrink-0" />
             {t('addToCart')}
           </Button>
         </div>

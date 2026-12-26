@@ -5,12 +5,13 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, useTransition, type ReactNode } from 'react'
 import { deleteProduct, saveProduct, type ProductForm } from '@/app/admin/(panel)/urunler/actions'
-import { CheckIcon, ChevronDownIcon, ChevronRightIcon, EyeIcon, ImageIcon, TrashIcon } from '@/components/icons'
+import { CheckIcon, ChevronDownIcon, ChevronRightIcon, EyeIcon, ImageIcon, PlusIcon, TrashIcon } from '@/components/icons'
 import {
   Badge,
   Button,
   cn,
   ConfirmDialog,
+  IconButton,
   Input,
   NumberStepper,
   Select,
@@ -31,14 +32,17 @@ import { parseTL, toTL } from './tl'
 type Draft = {
   nameTr: string; nameEn: string; descTr: string; descEn: string
   price: string; oldPrice: string; stock: number; categoryId: string; brandId: string; active: boolean
-  images: string[]
+  images: string[]; options: { tr: string; en: string }[]
 }
+const MAX_OPTIONS = 20
+const trimmedOptions = (list: Draft['options']) => list.map((o) => ({ tr: o.tr.trim(), en: o.en.trim() })).filter((o) => o.tr)
 
 const fromProduct = (p: Product | null): Draft => ({
   nameTr: p?.name.tr ?? '', nameEn: p?.name.en ?? '', descTr: p?.description.tr ?? '', descEn: p?.description.en ?? '',
   price: toTL(p?.price_kurus), oldPrice: toTL(p?.compare_at_kurus), stock: p?.stock ?? 0,
   categoryId: p?.category_id ?? '', brandId: p?.brand_id ?? '', active: p?.active ?? true,
   images: p?.images.map((i) => i.url) ?? [],
+  options: p?.options?.map((o) => ({ tr: o.tr, en: o.en ?? '' })) ?? [],
 })
 
 const toPayload = (d: Draft): ProductForm => ({
@@ -51,9 +55,10 @@ const toPayload = (d: Draft): ProductForm => ({
   brand_id: d.brandId || null,
   category_id: d.categoryId || null,
   images: d.images,
+  options: trimmedOptions(d.options),
 })
 
-type Errors = Partial<Record<'name' | 'price' | 'oldPrice', string>>
+type Errors = Partial<Record<'name' | 'price' | 'oldPrice' | `option-${number}`, string>>
 
 export function ProductEditor({
   product,
@@ -149,7 +154,32 @@ export function ProductEditor({
   else if (!price) errors.price = t('errPriceFormat')
   if (form.oldPrice.trim() && oldPrice === null) errors.oldPrice = t('errOldPriceFormat')
   else if (oldPrice !== null && price && oldPrice <= price) errors.oldPrice = t('errOldPrice')
-  const shown: Errors = tried ? errors : {}
+  const seen = new Set<string>()
+  form.options.forEach((o, i) => {
+    const key = o.tr.trim().toLocaleLowerCase('tr-TR')
+    if (!key && o.en.trim()) errors[`option-${i}`] = t('errOptionName')
+    else if (seen.has(key)) errors[`option-${i}`] = t('errOptionDuplicate', { name: o.tr.trim() })
+    if (key) seen.add(key)
+  })
+  // A duplicate is worth saying at once; the rest waits for "Save".
+  const shown: Errors = tried ? errors : Object.fromEntries(Object.entries(errors).filter(([k]) => k.startsWith('option-')))
+
+  const setOption = (i: number, patch: Partial<Draft['options'][number]>) =>
+    setForm((f) => ({ ...f, options: f.options.map((o, n) => (n === i ? { ...o, ...patch } : o)) }))
+  const addOption = () => {
+    const i = form.options.length
+    set('options', [...form.options, { tr: '', en: '' }])
+    requestAnimationFrame(() => document.getElementById(`field-option-${i}`)?.focus())
+  }
+  const removeOption = (i: number) => {
+    const gone = form.options[i]
+    set('options', form.options.filter((_, n) => n !== i))
+    if (!gone.tr.trim()) return
+    toast({
+      message: t('optionRemoved', { name: gone.tr.trim() }),
+      action: { label: tc('undo'), onClick: () => setForm((f) => ({ ...f, options: f.options.toSpliced(i, 0, gone) })) },
+    })
+  }
 
   const revert = () => {
     setForm(saved)
@@ -160,12 +190,14 @@ export function ProductEditor({
   const save = () => {
     if (uploading) return toast({ tone: 'error', message: t('errUploading') })
     setTried(true)
-    const first = (['name', 'price', 'oldPrice'] as const).find((k) => errors[k])
+    const first = (['name', 'price', 'oldPrice', ...form.options.map((_, i) => `option-${i}` as const)] as const).find((k) => errors[k])
     if (first) {
       document.getElementById(`field-${first}`)?.focus()
       return toast({ tone: 'error', message: t('errFix') })
     }
-    const snapshot = current
+    const snapshot = { ...current, options: trimmedOptions(current.options) }
+    // Drop blank boxes and stray spaces, so the form matches what gets saved.
+    set('options', snapshot.options)
     startTransition(async () => {
       const res = await saveProduct(toPayload(snapshot), product?.id).catch(() => null)
       if (!res?.ok) return void toast({ tone: 'error', message: tc('error') })
@@ -196,7 +228,8 @@ export function ProductEditor({
         action: {
           label: tc('undo'),
           onClick: async () => {
-            const back = await saveProduct(snapshot).catch(() => null)
+            // res.data carries the stored French and Persian texts.
+            const back = await saveProduct({ ...snapshot, ...res.data }).catch(() => null)
             toast(back?.ok ? { tone: 'success', message: tc('restored') } : { tone: 'error', message: tc('error') })
             router.refresh()
           },
@@ -286,14 +319,35 @@ export function ProductEditor({
             <NumberStepper label={t('stock')} value={form.stock} onValueChange={(v) => set('stock', v)} min={0} max={1_000_000} unit={t('stockUnit')} labels={{ decrease: t('decrease'), increase: t('increase') }} />
           </Step>
 
-          <Step n={4} title={t('step4')} done={!!form.categoryId} doneLabel={t('stepDone')}>
+          <Step n={4} title={t('optionsTitle')} done={form.options.some((o) => o.tr.trim())} doneLabel={t('stepDone')}>
+            <p className="-mt-2 text-muted">{t('optionsHint')}</p>
+            {form.options.length ? (
+              <ol className="grid gap-5">
+                {form.options.map((o, i) => (
+                  <li key={i} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+                    <Input id={`field-option-${i}`} label={t('optionName', { n: i + 1 })} value={o.tr} onChange={(ev) => setOption(i, { tr: ev.target.value })} maxLength={100} error={shown[`option-${i}`]} />
+                    <Input label={t('optionNameEn', { n: i + 1 })} value={o.en} onChange={(ev) => setOption(i, { en: ev.target.value })} maxLength={100} lang="en" fieldClassName="max-sm:row-start-2" />
+                    <IconButton variant="secondary" aria-label={t('optionRemove', { n: i + 1 })} onClick={() => removeOption(i)} className="mt-6.5 text-muted hover:text-danger">
+                      <TrashIcon />
+                    </IconButton>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+            <Button variant="secondary" size="lg" className="w-fit" disabled={form.options.length >= MAX_OPTIONS} onClick={addOption}>
+              <PlusIcon strokeWidth={2.5} />
+              {t('optionAdd')}
+            </Button>
+          </Step>
+
+          <Step n={5} title={t('step4')} done={!!form.categoryId} doneLabel={t('stepDone')}>
             <div className="grid gap-5 sm:grid-cols-2">
               <Select label={t('category')} placeholder={t('chooseCategory')} options={[{ value: '', label: t('none') }, ...categories]} value={form.categoryId || null} onValueChange={(v) => set('categoryId', v)} />
               <Select label={t('brand')} placeholder={t('chooseBrand')} options={[{ value: '', label: t('none') }, ...brands]} value={form.brandId || null} onValueChange={(v) => set('brandId', v)} />
             </div>
           </Step>
 
-          <Step n={5} title={t('step5')}>
+          <Step n={6} title={t('step5')}>
             <Switch label={t('visible')} hint={t('visibleHint')} checked={form.active} onChange={(e) => set('active', e.target.checked)} className="text-lg" />
           </Step>
 

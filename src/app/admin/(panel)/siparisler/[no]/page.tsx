@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
 import type { ReactNode } from 'react'
+import { Wordmark } from '@/components/brand/wordmark'
 import { CopyButton, OrderControls } from '@/components/admin/order-controls'
 import { isTestPayment, orderState, stateTone } from '@/components/admin/order-status'
 import { AdminPage } from '@/components/admin/page'
@@ -95,6 +96,11 @@ export default async function OrderPage({ params }: PageProps<'/admin/siparisler
                     </span>
                     <span className="grid min-w-0 gap-0.5 self-end sm:row-span-2 sm:self-center">
                       <span className="text-lg leading-snug font-bold [overflow-wrap:anywhere]">{item.name}</span>
+                      {item.option ? (
+                        <span className="w-fit max-w-full rounded-md bg-brand px-3 py-1 text-xl font-bold text-white [overflow-wrap:anywhere]">
+                          {t('option')}: {item.option}
+                        </span>
+                      ) : null}
                       <span className="tabular text-muted">{t('qtyPrice', { qty: item.qty, price: tl(item.price_kurus) })}</span>
                     </span>
                     <span className="price self-start text-xl font-bold sm:row-span-2 sm:self-center">{tl(item.price_kurus * item.qty)}</span>
@@ -123,8 +129,11 @@ export default async function OrderPage({ params }: PageProps<'/admin/siparisler
 
       {/* Packing slip: only this prints. */}
       <section className="hidden p-8 text-[12pt] text-black print:grid print:gap-6">
-        <header className="flex items-baseline justify-between border-b-2 border-black pb-3">
-          <h1 className="text-[20pt]">Lunamarket · {t('slipTitle')}</h1>
+        <header className="flex items-center justify-between border-b-2 border-black pb-3">
+          <div className="flex items-center gap-4">
+            <Wordmark className="h-14 sm:h-14" />
+            <h1 className="text-[20pt]">{t('slipTitle')}</h1>
+          </div>
           <span className="tabular text-[16pt] font-bold">{order.number}</span>
         </header>
         <div>
@@ -138,7 +147,10 @@ export default async function OrderPage({ params }: PageProps<'/admin/siparisler
               {order.items.map((item, i) => (
                 <tr key={i} className="border-b border-black/30">
                   <td className="py-2 pe-4 text-[15pt] font-bold whitespace-nowrap tabular">{item.qty} ×</td>
-                  <td className="w-full py-2">{item.name}</td>
+                  <td className="w-full py-2 [overflow-wrap:anywhere]">
+                    {item.name}
+                    {item.option ? <span className="block text-[17pt] font-bold">{t('option')}: {item.option}</span> : null}
+                  </td>
                   <td className="py-2 ps-4 text-end">☐</td>
                 </tr>
               ))}

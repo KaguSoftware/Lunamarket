@@ -5,20 +5,24 @@ import { useLocale, useTranslations } from 'next-intl'
 import { BagIcon, TrashIcon, TruckIcon } from '@/components/icons'
 import { Button, EmptyState, IconButton, NumberStepper, Skeleton, buttonClass, cn, toast } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
-import { useCart, type CartItem } from '@/lib/cart'
+import { optionOk } from '@/components/checkout/schema'
+import { cartKey, useCart, type CartItem } from '@/lib/cart'
 import { formatTRY } from '@/lib/money'
 import { getCartLines, type CartLine } from './cart-actions'
 import { ProductImage } from './product-image'
 
 type Data = { key: string; lines: CartLine[]; freeOver: number }
+const sellable = (line: CartLine, item: CartItem) => optionOk(line.options.map((o) => o.value), item.option)
 export type CartView = ReturnType<typeof useCartView>
 
 /** Cart items joined with server display data. Fetches only while `enabled` (e.g. the drawer is open). */
 export function useCartView(enabled = true) {
   const cart = useCart()
+  const { remove } = cart
   const locale = useLocale()
   const t = useTranslations('shop.cart')
-  const key = cart.items.map((i) => i.productId).sort().join(',')
+  // Refetch when a line appears or goes (not on quantity changes).
+  const key = cart.items.length ? JSON.stringify(cart.items.map(cartKey).sort()) : ''
   const [data, setData] = useState<Data | null>(null)
   const [failed, setFailed] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
@@ -26,15 +30,19 @@ export function useCartView(enabled = true) {
   useEffect(() => {
     if (!enabled || !key || data?.key === key) return
     let live = true
-    getCartLines(key.split(','), locale).then(
+    const items = (JSON.parse(key) as string[]).map((k) => {
+      const [productId, option] = JSON.parse(k) as [string, string | null]
+      return { productId, qty: 1, option: option ?? undefined }
+    })
+    getCartLines([...new Set(items.map((i) => i.productId))], locale).then(
       (res) => {
         if (!live) return
         setData({ key, ...res })
         setFailed(null)
-        // Products that were deactivated or deleted since they were added drop out quietly.
-        const gone = key.split(',').filter((id) => !res.lines.some((l) => l.id === id))
+        // Products (or types) deactivated or deleted since they were added drop out quietly.
+        const gone = items.filter((i) => !res.lines.some((l) => l.id === i.productId && sellable(l, i)))
         if (gone.length) {
-          gone.forEach(cart.remove)
+          gone.forEach((i) => remove(i.productId, i.option))
           toast({ tone: 'info', message: t('unavailable') })
         }
       },
@@ -43,12 +51,12 @@ export function useCartView(enabled = true) {
     return () => {
       live = false
     }
-  }, [enabled, key, locale, attempt, data?.key, cart.remove, t])
+  }, [enabled, key, locale, attempt, data?.key, remove, t])
 
   const byId = new Map(data?.lines.map((l) => [l.id, l]))
   const rows = cart.items.flatMap((item) => {
     const line = byId.get(item.productId)
-    return line ? [{ item, line }] : []
+    return line && sellable(line, item) ? [{ item, line }] : []
   })
   const subtotal = rows.reduce((sum, r) => sum + r.line.price * r.item.qty, 0)
   return {
@@ -91,19 +99,24 @@ export function CartLines({ view, onNavigate, className }: { view: CartView; onN
   if (view.loading && view.rows.length === 0)
     return (
       <div aria-busy aria-label={t('loading')} className="grid gap-5">
-        {view.cart.items.map((i) => <Skeleton key={i.productId} className="h-28" />)}
+        {view.cart.items.map((i) => <Skeleton key={cartKey(i)} className="h-28" />)}
       </div>
     )
 
   const removeLine = (item: CartItem, name: string) => {
-    view.cart.remove(item.productId)
-    toast({ message: t('removed', { name }), action: { label: t('undo'), onClick: () => view.cart.add(item.productId, item.qty) } })
+    view.cart.remove(item.productId, item.option)
+    toast({ message: t('removed', { name }), action: { label: t('undo'), onClick: () => view.cart.add(item.productId, item.qty, item.option) } })
   }
 
   return (
     <ul className={cn('grid divide-y divide-line', className)}>
-      {view.rows.map(({ item, line }) => (
-        <li key={line.id} className="flex gap-3 py-4 first:pt-0 sm:gap-4">
+      {view.rows.map(({ item, line }) => {
+        const option = line.options.find((o) => o.value === item.option)?.label
+        const name = option ? `${line.name} (${option})` : line.name
+        // All types of a product share its stock.
+        const others = view.cart.items.reduce((sum, i) => (i.productId === item.productId && i.option !== item.option ? sum + i.qty : sum), 0)
+        return (
+        <li key={cartKey(item)} className="flex gap-3 py-4 first:pt-0 sm:gap-4">
           <Link href={`/urun/${line.slug}`} onClick={onNavigate} tabIndex={-1} aria-hidden className="relative size-16 shrink-0 sm:size-20 overflow-hidden rounded-sm">
             <ProductImage src={line.image ?? undefined} alt="" sizes="80px" />
           </Link>
@@ -114,23 +127,25 @@ export function CartLines({ view, onNavigate, className }: { view: CartView; onN
               </Link>
               <p className="price shrink-0 text-price-sm">{formatTRY(line.price * item.qty, locale)}</p>
             </div>
+            {option ? <p className="-mt-1 text-sm font-bold text-muted [overflow-wrap:anywhere]">{t('option', { option })}</p> : null}
             <div className="flex items-center justify-between gap-1">
               <NumberStepper
                 label={<span className="sr-only">{tp('quantity')}</span>}
                 value={item.qty}
                 min={1}
-                max={Math.max(1, Math.min(line.stock, 99))}
-                onValueChange={(n) => view.cart.setQty(item.productId, n)}
+                max={Math.max(1, Math.min(line.stock - others, 99))}
+                onValueChange={(n) => view.cart.setQty(item.productId, n, item.option)}
                 labels={{ decrease: tp('decrease'), increase: tp('increase') }}
                 className="w-36 sm:w-44"
               />
-              <IconButton aria-label={t('remove', { name: line.name })} onClick={() => removeLine(item, line.name)} className="shrink-0 text-muted hover:text-danger">
+              <IconButton aria-label={t('remove', { name })} onClick={() => removeLine(item, name)} className="shrink-0 text-muted hover:text-danger">
                 <TrashIcon />
               </IconButton>
             </div>
           </div>
         </li>
-      ))}
+        )
+      })}
     </ul>
   )
 }

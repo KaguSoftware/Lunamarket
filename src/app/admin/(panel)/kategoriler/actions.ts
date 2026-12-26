@@ -2,13 +2,18 @@
 
 import { z } from 'zod'
 import * as store from '@/lib/data/admin-mock-store'
+import { mockCategories } from '@/lib/data/mock'
 import { hasSupabase } from '@/lib/supabase/env'
 import { createServerSupabase } from '@/lib/supabase/server'
+import type { Localized } from '@/lib/types'
 import { assertAdmin, refreshShop, type ActionResult } from '../../_lib/guard'
 import { imageUrl } from '../../_lib/images'
+import { keepTranslations } from '../../_lib/translations'
 
+const optional = (max: number) => z.string().trim().max(max).optional().transform((v) => v || undefined)
 const categorySchema = z.object({
-  name: z.object({ tr: z.string().trim().min(1).max(100), en: z.string().trim().max(100).optional().transform((v) => v || undefined) }),
+  // fr/fa are only used when "undo delete" creates the category again; updates take them from the stored row.
+  name: z.object({ tr: z.string().trim().min(1).max(100), en: optional(100), fr: optional(400), fa: optional(400) }),
   image_url: imageUrl.nullable(),
 })
 const brandSchema = z.object({ name: z.string().trim().min(1).max(100), logo_url: imageUrl.nullable() })
@@ -25,15 +30,26 @@ export async function saveCategory(input: z.input<typeof categorySchema>, cid?: 
   await assertAdmin()
   const parsed = categorySchema.safeParse(input)
   if (!parsed.success || (cid !== undefined && !id.safeParse(cid).success)) return { ok: false, error: 'invalid' }
-  if (!hasSupabase) store.saveCategory(parsed.data, cid)
+  const sb = hasSupabase ? await createServerSupabase() : null
+
+  let current: Localized | undefined
+  if (cid) {
+    if (sb) {
+      const { data, error } = await sb.from('categories').select('name').eq('id', cid).single()
+      if (error) return { ok: false, error: 'db' }
+      current = data.name as Localized
+    } else current = mockCategories.find((c) => c.id === cid)?.name
+  }
+  const row = { ...parsed.data, name: keepTranslations(parsed.data.name, current ?? parsed.data.name) }
+
+  if (!sb) store.saveCategory(row, cid)
   else {
-    const sb = await createServerSupabase()
     let error
-    if (cid) ({ error } = await sb.from('categories').update(parsed.data).eq('id', cid))
+    if (cid) ({ error } = await sb.from('categories').update(row).eq('id', cid))
     else {
       // New categories go to the end of the list.
       const { data: last } = await sb.from('categories').select('position').order('position', { ascending: false }).limit(1).maybeSingle()
-      ;({ error } = await sb.from('categories').insert({ ...parsed.data, position: (last?.position ?? 0) + 1 }))
+      ;({ error } = await sb.from('categories').insert({ ...row, position: (last?.position ?? 0) + 1 }))
     }
     if (error) return { ok: false, error: 'db' }
   }

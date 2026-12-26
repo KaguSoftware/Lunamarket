@@ -11,8 +11,9 @@ export default async function OrderPage({ params }: PageProps<'/[locale]/hesap/s
   const { locale, number } = await params
   const user = await requireUser(locale, `/hesap/siparisler/${number}`)
   if (!/^LM-\d{1,12}$/.test(number)) notFound()
-  const [t, f, order] = await Promise.all([
+  const [t, tc, f, order] = await Promise.all([
     getTranslations({ locale, namespace: 'account' }),
+    getTranslations({ locale, namespace: 'checkout' }),
     getFormatter({ locale }),
     getOrderByNumber(number),
   ])
@@ -47,6 +48,7 @@ export default async function OrderPage({ params }: PageProps<'/[locale]/hesap/s
                   <Thumb item={i} size={64} />
                   <div className="grid min-w-0 flex-1 gap-0.5">
                     <span className="font-bold [overflow-wrap:anywhere] sm:text-lg">{i.name}</span>
+                    {i.option ? <span className="font-bold [overflow-wrap:anywhere]">{tc('summary.option', { option: i.option })}</span> : null}
                     <span className="text-muted">{t('order.qty', { count: i.qty })} × {formatTRY(i.price_kurus, locale)}</span>
                   </div>
                   <span className="shrink-0 font-bold whitespace-nowrap">{formatTRY(i.price_kurus * i.qty, locale)}</span>
@@ -60,7 +62,7 @@ export default async function OrderPage({ params }: PageProps<'/[locale]/hesap/s
             <h3 className="mb-3 text-xl">{t('order.address')}</h3>
             <address className="grid gap-0.5 not-italic">
               <span className="font-bold">{a.full_name}</span>
-              <span>{a.phone}</span>
+              <span><bdi dir="ltr">{a.phone}</bdi></span>
               <span className="text-muted [overflow-wrap:anywhere]">{a.line}, {a.district} / {a.city}{a.postal_code ? ` ${a.postal_code}` : ''}</span>
             </address>
           </div>

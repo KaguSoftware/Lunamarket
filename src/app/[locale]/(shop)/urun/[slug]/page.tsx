@@ -87,7 +87,8 @@ async function Product({ params }: Pick<Props, 'params'>) {
             <div className="grid gap-3">
               {p.brand ? (
                 <Link href={`/marka/${p.brand.slug}`} aria-label={t('product.brandLink', { brand: p.brand.name })} className="w-fit rounded-lg ring-1 ring-line transition-shadow hover:shadow-card">
-                  <BrandLogo brand={p.brand} className="aspect-3/2 w-20 sm:w-24" />
+                  {/* A logo keeps its 3:2 box; a name without one gets a box that grows with it. */}
+                  <BrandLogo brand={p.brand} className={p.brand.logo_url ? 'aspect-3/2 w-20 sm:w-24' : 'min-h-13 min-w-20 max-w-full sm:min-h-16 sm:min-w-24'} />
                 </Link>
               ) : null}
               <h1 className="text-3xl [overflow-wrap:anywhere] sm:text-4xl">{card.name}</h1>
@@ -112,14 +113,20 @@ async function Product({ params }: Pick<Props, 'params'>) {
             </div>
 
             {settings.bb_enabled ? (
-              <p className="flex items-center gap-3 rounded-lg bg-gold-soft px-4 py-3 text-sm font-bold text-gold-ink">
+              <Link href="/bb" className="flex min-h-12 items-center gap-3 rounded-lg bg-gold-soft px-4 py-3 text-sm font-bold text-gold-ink no-underline hover:underline">
                 <BBCoin size={28} speed={8} />
                 <span className="flex-1">{t('bb.note')}</span>
                 <Badge tone="gold" className="bg-gold! text-ink!">{t('bb.soon')}</Badge>
-              </p>
+              </Link>
             ) : null}
 
-            <BuyBox id={p.id} name={card.name} stock={p.stock} price={p.price_kurus} />
+            <BuyBox
+              id={p.id}
+              name={card.name}
+              stock={p.stock}
+              price={p.price_kurus}
+              options={(p.options ?? []).map((o) => ({ value: o.tr, label: loc(o, locale) }))}
+            />
 
             <ul className="grid gap-px overflow-hidden rounded-lg bg-line ring-1 ring-line">
               <Info icon={<TruckIcon />} title={t('product.delivery')} text={t('product.deliveryText', { threshold: formatTRY(settings.free_shipping_over_kurus, locale) })} />

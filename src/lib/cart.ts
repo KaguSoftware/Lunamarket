@@ -2,8 +2,11 @@
 
 import { useSyncExternalStore } from 'react'
 
-// Client cart: product ids and quantities only. Prices are always read on the server.
-export type CartItem = { productId: string; qty: number }
+// Client cart: product ids, chosen type and quantities only. Prices are always read on the server.
+// A line is identified by product + type (`option`, the type's Turkish label).
+export type CartItem = { productId: string; qty: number; option?: string }
+const same = (i: CartItem, productId: string, option?: string) => i.productId === productId && i.option === option
+export const cartKey = (i: Pick<CartItem, 'productId' | 'option'>) => JSON.stringify([i.productId, i.option ?? null])
 
 const KEY = 'lm_cart'
 const MAX_QTY = 99
@@ -17,7 +20,10 @@ function parse(raw: string | null): CartItem[] {
     if (!Array.isArray(data)) return EMPTY
     return data.filter(
       (i): i is CartItem => typeof i?.productId === 'string' && Number.isInteger(i?.qty) && i.qty > 0,
-    ).map((i) => ({ productId: i.productId, qty: Math.min(i.qty, MAX_QTY) }))
+    ).map((i) => ({
+      productId: i.productId, qty: Math.min(i.qty, MAX_QTY),
+      ...(typeof i.option === 'string' && i.option ? { option: i.option } : {}),
+    }))
   } catch {
     return EMPTY
   }
@@ -53,19 +59,19 @@ function subscribe(listener: () => void) {
 const clamp = (qty: number) => Math.min(Math.max(Math.trunc(qty), 0), MAX_QTY)
 
 const actions = {
-  add(productId: string, qty = 1) {
+  add(productId: string, qty = 1, option?: string) {
     const items = read()
-    const found = items.find((i) => i.productId === productId)
+    const found = items.find((i) => same(i, productId, option))
     write(found
-      ? items.map((i) => (i.productId === productId ? { ...i, qty: clamp(i.qty + qty) || 1 } : i))
-      : [...items, { productId, qty: clamp(qty) || 1 }])
+      ? items.map((i) => (i === found ? { ...i, qty: clamp(i.qty + qty) || 1 } : i))
+      : [...items, { productId, qty: clamp(qty) || 1, ...(option ? { option } : {}) }])
   },
-  setQty(productId: string, qty: number) {
+  setQty(productId: string, qty: number, option?: string) {
     const n = clamp(qty)
-    write(n === 0 ? read().filter((i) => i.productId !== productId) : read().map((i) => (i.productId === productId ? { ...i, qty: n } : i)))
+    write(n === 0 ? read().filter((i) => !same(i, productId, option)) : read().map((i) => (same(i, productId, option) ? { ...i, qty: n } : i)))
   },
-  remove(productId: string) {
-    write(read().filter((i) => i.productId !== productId))
+  remove(productId: string, option?: string) {
+    write(read().filter((i) => !same(i, productId, option)))
   },
   clear() {
     write([])

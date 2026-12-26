@@ -35,7 +35,9 @@ export default function ResultPage({ params, searchParams }: PageProps<'/[locale
   )
 }
 
-type SafeOrder = Pick<Order, 'number' | 'status' | 'total_kurus' | 'user_id' | 'iyzico_payment_id' | 'iyzico_token'>
+type SafeOrder = Pick<Order, 'number' | 'status' | 'total_kurus' | 'user_id' | 'iyzico_payment_id' | 'iyzico_token'> & {
+  items: Pick<Order['items'][number], 'name' | 'qty' | 'option'>[]
+}
 const PAID: Order['status'][] = ['paid', 'preparing', 'shipped', 'delivered']
 
 // Service client because guests have no RLS access; only these safe columns are ever read.
@@ -43,7 +45,7 @@ async function findOrder(no: string): Promise<SafeOrder | null> {
   if (!/^LM-\d{1,12}$/.test(no)) return null
   if (!hasSupabase) return mockOrders.find((o) => o.number === no) ?? null
   const { data, error } = await createServiceSupabase().from('orders')
-    .select('number, status, total_kurus, user_id, iyzico_payment_id, iyzico_token').eq('number', no).maybeSingle()
+    .select('number, status, total_kurus, user_id, iyzico_payment_id, iyzico_token, items:order_items(name, qty, option)').eq('number', no).maybeSingle()
   if (error) throw error
   return data
 }
@@ -63,7 +65,7 @@ async function Result({ params, searchParams }: Pick<PageProps<'/[locale]/odeme/
 
   // The callback may never have arrived (tab closed, network) or ended undecided: ask iyzico once more now.
   if (order && mine && order.status === 'pending_payment' && !order.iyzico_payment_id && order.iyzico_token && hasSupabase && hasIyzico) {
-    const r = await reconcileByToken(order.iyzico_token, locale === 'en' ? 'en' : 'tr').catch((e) => {
+    const r = await reconcileByToken(order.iyzico_token, locale).catch((e) => {
       console.error('[iyzico] result page reconcile error', e)
       return null
     })
@@ -103,11 +105,28 @@ async function Result({ params, searchParams }: Pick<PageProps<'/[locale]/odeme/
               <span className="text-sm text-muted">{t('result.status')}</span>
               <Badge tone={state === 'success' ? 'success' : state === 'failed' ? 'danger' : 'warning'}>{t(`statuses.${order.status}`)}</Badge>
             </span>
-            <span className="inline-flex items-baseline gap-2">
-              <span className="text-sm text-muted">{t('result.total')}</span>
-              <span className="text-price-sm tabular-nums">{formatTRY(order.total_kurus, locale)}</span>
-            </span>
+            {/* The stock demo order has its own total, which would not match the cart. */}
+            {hasSupabase ? (
+              <span className="inline-flex items-baseline gap-2">
+                <span className="text-sm text-muted">{t('result.total')}</span>
+                <span className="text-price-sm tabular-nums">{formatTRY(order.total_kurus, locale)}</span>
+              </span>
+            ) : null}
           </div>
+          {/* Demo mode shows a stock order, not what was bought, so no item list there. */}
+          {hasSupabase ? (
+            <ul className="grid gap-2 border-t border-line pt-4 text-start">
+              {order.items.map((i, n) => (
+                <li key={n} className="flex items-baseline justify-between gap-4">
+                  <span className="grid min-w-0 [overflow-wrap:anywhere]">
+                    <span className="font-semibold">{i.name}</span>
+                    {i.option ? <span className="text-sm font-bold">{t('summary.option', { option: i.option })}</span> : null}
+                  </span>
+                  <span className="shrink-0 text-muted">{t('summary.qty', { count: i.qty })}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
           {state === 'success' && (!hasSupabase || !hasIyzico) ? <p className="text-sm font-semibold text-warning">{t('result.demo')}</p> : null}
         </div>
       ) : null}
@@ -125,7 +144,8 @@ async function Result({ params, searchParams }: Pick<PageProps<'/[locale]/odeme/
       {settings && (settings.contact_phone || settings.contact_email) ? (
         <p className="inline-flex items-center justify-center gap-2 font-semibold">
           <PhoneIcon className="shrink-0 text-brand" />
-          {t('result.contact', { phone: settings.contact_phone, email: settings.contact_email })}
+          {/* Isolated left to right, so a phone number is not reordered inside Persian text. */}
+          {t('result.contact', { phone: `\u2066${settings.contact_phone}\u2069`, email: `\u2066${settings.contact_email}\u2069` })}
         </p>
       ) : null}
 

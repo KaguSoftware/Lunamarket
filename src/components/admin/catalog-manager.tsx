@@ -192,9 +192,10 @@ function EditDialog({ editing, onClose, onDone }: { editing: Editing; onClose: (
   const name = nameTr.trim()
   const image = photos.find((p) => !p.file)?.url ?? null
 
-  const save = (input: { nameTr: string; nameEn: string; image: string | null }, id?: string) =>
+  // `stored` (undo only) brings back the French and Persian names the dialog doesn't show.
+  const save = (input: { nameTr: string; nameEn: string; image: string | null; stored?: Localized }, id?: string) =>
     isCategory
-      ? saveCategory({ name: { tr: input.nameTr, en: input.nameEn }, image_url: input.image }, id)
+      ? saveCategory({ name: { ...input.stored, tr: input.nameTr, en: input.nameEn }, image_url: input.image }, id)
       : saveBrand({ name: input.nameTr, logo_url: input.image }, id)
 
   const submit = () => {
@@ -211,7 +212,7 @@ function EditDialog({ editing, onClose, onDone }: { editing: Editing; onClose: (
 
   const remove = () => {
     if (!item) return
-    const snapshot = { nameTr: isCategory ? (item as CategoryRow).name.tr : (item as BrandRow).name, nameEn: isCategory ? ((item as CategoryRow).name.en ?? '') : '', image: initialImage }
+    const snapshot = { nameTr: isCategory ? (item as CategoryRow).name.tr : (item as BrandRow).name, nameEn: isCategory ? ((item as CategoryRow).name.en ?? '') : '', image: initialImage, stored: isCategory ? (item as CategoryRow).name : undefined }
     start(async () => {
       const res = await (isCategory ? deleteCategory(item.id) : deleteBrand(item.id)).catch(() => null)
       setConfirmDelete(false)
