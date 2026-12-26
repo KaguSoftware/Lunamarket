@@ -146,6 +146,12 @@ export const UndoIcon = createIcon("Undo", <path d="M9 14.5 4.5 10 9 5.5M4.5 10h
 export const PhoneIcon = createIcon("Phone", (
   <path d="M8.2 3.75H5.75A1.75 1.75 0 0 0 4 5.65 16.3 16.3 0 0 0 18.35 20a1.75 1.75 0 0 0 1.9-1.74V15.8a1 1 0 0 0-.74-.97l-3.15-.85a1 1 0 0 0-.98.27l-1.46 1.5a12.5 12.5 0 0 1-5.6-5.6l1.5-1.45a1 1 0 0 0 .27-.98l-.85-3.15a1 1 0 0 0-.94-.82z" />
 ));
+export const WhatsAppIcon = createIcon("WhatsApp", (
+  <>
+    <path d="M3.75 20.25 5 16.1a8.5 8.5 0 1 1 3.1 3.05z" />
+    <path d="M9.1 8.4c.3-.3.9-.3 1.1.1l.8 1.8-.8 1a6 6 0 0 0 2.7 2.6l.9-.9 1.8.9c.2 1-.7 1.8-1.7 1.8-3 0-6.1-3.2-6.1-5.9 0-.5.3-1 .7-1.4z" strokeWidth={1.5} />
+  </>
+));
 export const MailIcon = createIcon("Mail", (
   <>
     <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />
@@ -165,5 +171,14 @@ export const CreditCardIcon = createIcon("CreditCard", (
   <>
     <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
     <path d="M3 10h18M7 15h3" />
+  </>
+));
+
+export const WheelIcon = createIcon("Wheel", (
+  <>
+    <circle cx="12" cy="13" r="8.25" />
+    {/* three filled wedges out of six, so it reads as a prize wheel and not a ship's wheel */}
+    <path d="M12 13V4.75a8.25 8.25 0 0 1 7.14 4.13zM12 13l7.14 4.12A8.25 8.25 0 0 1 12 21.25zM12 13l-7.14 4.12a8.25 8.25 0 0 1 0-8.24z" fill="currentColor" strokeWidth={1} />
+    <path d="M9.5 1.75h5L12 6z" fill="currentColor" strokeWidth={1.5} />
   </>
 ));

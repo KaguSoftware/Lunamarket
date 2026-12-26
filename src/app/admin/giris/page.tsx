@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { LoginForm } from '@/components/admin/login-form'
-import { Wordmark } from '@/components/admin/shell'
+import { Wordmark } from '@/components/brand/wordmark'
 import { InfoIcon, LogoutIcon } from '@/components/icons'
 import { Button, buttonClass } from '@/components/ui'
 import { hasSupabase } from '@/lib/supabase/env'
@@ -18,7 +18,7 @@ export default async function AdminLoginPage() {
   return (
     <main className="grid min-h-dvh place-items-center px-5 py-10">
       <div className="grid w-full max-w-md gap-8">
-        <Wordmark className="justify-self-center text-4xl" />
+        <Wordmark className="h-20 justify-self-center sm:h-24" />
         <section className="grid gap-6 rounded-xl bg-surface p-6 shadow-card sm:p-8">
           {!hasSupabase ? (
             <>

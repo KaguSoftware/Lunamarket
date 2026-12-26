@@ -7,7 +7,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useTransition, type ReactNode } from 'react'
 import { setAdminLocale } from '@/app/admin/(panel)/ayarlar/actions'
 import { signOut } from '@/app/admin/giris/actions'
-import { BoxIcon, GlobeIcon, GridIcon, HomeIcon, LogoutIcon, ReceiptIcon, SettingsIcon } from '@/components/icons'
+import { Wordmark } from '@/components/brand/wordmark'
+import { BoxIcon, GlobeIcon, GridIcon, HomeIcon, LogoutIcon, ReceiptIcon, SettingsIcon, WheelIcon } from '@/components/icons'
 import { buttonClass, cn, toast } from '@/components/ui'
 import { useShopOrigin } from './shop-url'
 
@@ -16,12 +17,12 @@ const items = [
   { href: '/urunler', key: 'products', Icon: BoxIcon },
   { href: '/kategoriler', key: 'categories', Icon: GridIcon },
   { href: '/siparisler', key: 'orders', Icon: ReceiptIcon },
+  { href: '/cark', key: 'wheel', Icon: WheelIcon },
   { href: '/ayarlar', key: 'settings', Icon: SettingsIcon },
 ] as const
 
-export function Wordmark({ className }: { className?: string }) {
-  return <span className={cn('font-display text-2xl font-extrabold tracking-tight text-brand', className)}>Lunamarket</span>
-}
+// Six tabs don't fit a phone: there the wheel is reached from the Settings page.
+const tabs = items.filter((i) => i.key !== 'wheel')
 
 const row = 'flex min-h-14 items-center gap-3.5 rounded-lg px-4 text-lg font-bold no-underline transition-colors'
 
@@ -80,13 +81,13 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <div className="pb-(--tabbar) lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] print:pb-0">
       <aside className="sticky top-0 hidden h-dvh flex-col gap-8 overflow-y-auto border-e-[1.5px] border-line bg-surface px-4 py-6 lg:flex print:hidden">
         <Link href="/" className="px-4 no-underline">
-          <Wordmark />
+          <Wordmark className="h-16 sm:h-18" />
         </Link>
         <Nav />
       </aside>
       <header className="flex min-h-16 items-center justify-between gap-3 border-b-[1.5px] border-line bg-surface ps-5 pe-3 pt-[env(safe-area-inset-top,0px)] lg:hidden print:hidden">
         <Link href="/" className="no-underline">
-          <Wordmark className="text-xl" />
+          <Wordmark className="sm:h-11" />
         </Link>
         <div className="flex items-center gap-2">
         <LangSwitch />
@@ -114,8 +115,9 @@ function TabBar() {
       className="fixed inset-x-0 bottom-0 z-40 border-t-[1.5px] border-line bg-surface/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-md lg:hidden print:hidden"
     >
       <ul className="mx-auto grid h-18 max-w-xl grid-cols-5">
-        {items.map(({ href, key, Icon }) => {
-          const active = href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`)
+        {tabs.map(({ href, key, Icon }) => {
+          const at = key === 'settings' && path === '/cark' ? href : path
+          const active = href === '/' ? at === '/' : at === href || at.startsWith(`${href}/`)
           return (
             <li key={key} className="grid">
               <Link

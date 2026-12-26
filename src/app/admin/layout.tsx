@@ -8,7 +8,7 @@ import { TranslateGuard } from '@/components/translate-guard'
 import { fontClassName } from '@/styles/fonts'
 import '../globals.css'
 
-export const metadata: Metadata = { title: 'Lunamarket Yönetim', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: 'Luna Yönetim', robots: { index: false, follow: false } }
 
 // Phones: paint under the notch (safe-area padding is in the shell), let the keyboard shrink the layout so
 // bottom bars stay above it, and tint the browser bar like the admin's top bar. Zoom stays allowed.
