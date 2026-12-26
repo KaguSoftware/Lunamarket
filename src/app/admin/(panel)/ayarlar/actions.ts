@@ -10,14 +10,20 @@ import type { SiteSettings } from '@/lib/types'
 import { assertAdmin, refreshShop, type ActionResult } from '../../_lib/guard'
 
 const kurus = z.int().min(0).max(100_000_000)
+const optional = (max: number) => z.string().trim().max(max).optional().transform((v) => v || undefined)
+const localized = (max: number) => z.object({ tr: z.string().trim().max(max), en: optional(max), fr: optional(max), fa: optional(max) })
 const settingsSchema = z.object({
   bb_enabled: z.boolean(),
   bb_discount_percent: z.int().min(0).max(100),
-  bb_text: z.object({ tr: z.string().trim().max(200), en: z.string().trim().max(200).optional().transform((v) => v || undefined) }),
+  bb_text: localized(200),
   contact_phone: z.string().trim().max(40),
   contact_email: z.union([z.literal(''), z.email().max(254)]),
   shipping_flat_kurus: kurus,
   free_shipping_over_kurus: kurus,
+  bb_popup_seconds: z.int().min(10).max(600),
+  bank_info: z.string().trim().max(500),
+  wheel_enabled: z.boolean(),
+  wheel_slices: z.array(z.object({ label: localized(40).refine((l) => l.tr.length > 0), chance: z.enum(['low', 'normal', 'high']) })).min(3).max(10),
 }) satisfies z.ZodType<SiteSettings, unknown>
 
 export async function saveSettings(input: z.input<typeof settingsSchema>): Promise<ActionResult> {

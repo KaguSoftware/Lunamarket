@@ -555,12 +555,24 @@ export const mockProducts: Product[] = [
 
 export const mockSettings: SiteSettings = {
   bb_enabled: true,
-  bb_discount_percent: 10,
+  bb_discount_percent: 15, // the client said 15 to 20, not final
   bb_text: { tr: 'BB Token sahiplerine özel indirimler yakında', en: 'Exclusive discounts for BB Token holders, coming soon' },
-  contact_phone: '+90 212 000 00 00', // placeholder
+  contact_phone: '+90 537 612 81 96', // WhatsApp number from the client's brochure
   contact_email: 'info@example.com', // placeholder
   shipping_flat_kurus: 14990,
   free_shipping_over_kurus: 150000,
+  bb_popup_seconds: 30,
+  bank_info: '',
+  wheel_enabled: true,
+  // Example prizes: the client decides the real ones.
+  wheel_slices: [
+    { label: { tr: '%5 indirim', en: '5% off', fr: '5 % de remise', fa: '۵٪ تخفیف' }, chance: 'high' },
+    { label: { tr: 'Ücretsiz kargo', en: 'Free shipping', fr: 'Livraison gratuite', fa: 'ارسال رایگان' }, chance: 'normal' },
+    { label: { tr: '%10 indirim', en: '10% off', fr: '10 % de remise', fa: '۱۰٪ تخفیف' }, chance: 'normal' },
+    { label: { tr: 'Bir dahaki sefere', en: 'Next time', fr: 'La prochaine fois', fa: 'دفعهٔ بعد' }, chance: 'high' },
+    { label: { tr: 'Sürpriz hediye', en: 'Surprise gift', fr: 'Cadeau surprise', fa: 'هدیهٔ غافلگیرکننده' }, chance: 'low' },
+    { label: { tr: '%20 indirim', en: '20% off', fr: '20 % de remise', fa: '۲۰٪ تخفیف' }, chance: 'low' },
+  ],
 }
 
 // Mock orders only (the seed has none). Dates are relative to now so the dashboard always shows "today".

@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Client business files (wholesale prices, chats). The repo is public: never commit these.
+/private/
+*.xlsx

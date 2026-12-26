@@ -4,7 +4,7 @@ import { cookies } from 'next/headers'
 import { locale as rootLocale } from 'next/root-params'
 import { defaultLocale, locales } from './config'
 
-const namespaces = ['common', 'shop', 'account', 'checkout', 'admin'] as const
+const namespaces = ['common', 'shop', 'account', 'checkout', 'admin', 'bb', 'wheel'] as const
 
 // Shop routes get the locale from the [locale] root param. Admin routes have no root param
 // (and Server Actions / Route Handlers can't read it), so they fall back to the admin_locale cookie.
