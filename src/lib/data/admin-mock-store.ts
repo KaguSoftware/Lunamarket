@@ -112,6 +112,6 @@ export function cancelOrder(id: string) {
   return true
 }
 
-export function saveSettings(input: SiteSettings) {
+export function saveSettings(input: Partial<SiteSettings>) {
   Object.assign(mockSettings, input)
 }
