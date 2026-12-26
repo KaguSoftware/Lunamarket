@@ -91,7 +91,7 @@ export default async function ProductsPage({ searchParams }: PageProps<'/admin/u
                     )}
                   </span>
                   <span className="grid min-w-0 gap-0.5">
-                    <span className="truncate text-lg font-bold">{p.name.tr}</span>
+                    <span className="text-lg leading-snug font-bold [overflow-wrap:anywhere]">{p.name.tr}</span>
                     {p.category ? <span className="truncate text-sm text-muted">{label(p.category.name)}</span> : null}
                   </span>
                   <span className="col-start-2 flex flex-wrap items-center gap-x-5 gap-y-1 sm:contents">

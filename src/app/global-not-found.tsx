@@ -9,7 +9,8 @@ import './globals.css'
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#f7f3ea', colorScheme: 'light' }
 
-export const metadata: Metadata = { title: `${tr.notFound.title} · Luna`, robots: { index: false } }
+// The tab title is in GlobalFallback, which knows the language.
+export const metadata: Metadata = { robots: { index: false } }
 
 // Unmatched URLs on both hosts land here, outside any locale (see GlobalFallback for the language).
 export default function GlobalNotFound() {

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
@@ -5,11 +6,20 @@ import { AuthShell } from '@/components/account/auth-shell'
 import { RegisterForm } from '@/components/account/auth-forms'
 import { safeNext } from '@/components/account/shared'
 
+export async function generateMetadata({ params }: PageProps<'/[locale]/kayit'>): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'account.auth' })
+  return { title: t('register.title') }
+}
+
 export default function RegisterPage({ params, searchParams }: PageProps<'/[locale]/kayit'>) {
   return (
-    <Suspense>
-      <Register params={params} searchParams={searchParams} />
-    </Suspense>
+    // A screen tall while it streams and after, so the footer never jumps.
+    <div className="min-h-svh">
+      <Suspense>
+        <Register params={params} searchParams={searchParams} />
+      </Suspense>
+    </div>
   )
 }
 

@@ -315,6 +315,7 @@
     "save": "Ayarları kaydet",
     "saved": "Ayarlar kaydedildi. Sitede hemen geçerli.",
     "errAmount": "Tutarı 149,90 gibi yazın.",
+    "errPhone": "Telefon numarasını 0532 123 45 67 gibi, 10 ile 15 rakam olarak yazın.",
     "errEmail": "Geçerli bir e-posta adresi yazın.",
     "decrease": "Bir azalt",
     "increase": "Bir artır"
@@ -333,6 +334,7 @@
     "enabled": "Çarkı sitede göster",
     "lockedHint": "İndirim kodları hazır olunca açılabilecek.",
     "locked": "İndirim kodları hazır olana kadar çark canlı sitede kapalı kalır. Dilimleri şimdiden hazırlayıp kaydedebilirsiniz.",
+    "tooLong": "Bu yazı çarka sığmıyor, sonu “…” ile kısaltılacak. Ziyaretçi kazandığında tamamını görür.",
     "enabledHint": "Açıkken ziyaretçiye siteye ilk geldiğinde bir kez gösterilir.",
     "off": "Çark kapalı, sitede görünmüyor.",
     "chanceHint": "Dilimler sitede eşit büyüklükte görünür. Hangisinin daha sık çıkacağını buradan seçersiniz.",

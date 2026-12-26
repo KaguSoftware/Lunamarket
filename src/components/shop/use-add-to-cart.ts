@@ -20,9 +20,11 @@ export function useAddToCart() {
   // All types of a product share its stock. `option.value` is what the cart stores, `option.label` what the visitor reads.
   return (productId: string, name: string, stock: number, qty = 1, option?: { value: string; label: string }) => {
     const left = stock - items.reduce((sum, i) => (i.productId === productId ? sum + i.qty : sum), 0)
-    const action = { label: t('goToCart'), onClick: openCart }
-    if (left <= 0) return void toast({ tone: 'info', message: t('allInCart', { count: stock }), description: name, action })
+    const action = { label: t('goToCart'), onClick: openCart, countdown: false as const }
+    // One cart message at a time, and on phones at the top, clear of the type picker and the buy bar.
+    const place = { key: 'cart', placement: 'top' as const }
+    if (left <= 0) return void toast({ ...place, tone: 'info', message: t('allInCart', { count: stock }), description: name, action })
     add(productId, Math.min(qty, left), option?.value)
-    toast({ tone: 'success', message: t('added'), description: option ? `${name} (${option.label})` : name, action })
+    toast({ ...place, tone: 'success', message: t('added'), description: option ? `${name} (${option.label})` : name, action })
   }
 }

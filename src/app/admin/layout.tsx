@@ -4,6 +4,7 @@ import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { AdminRoot } from '@/components/admin/admin-root'
+import { HtmlLang } from '@/components/admin/html-lang'
 import { TranslateGuard } from '@/components/translate-guard'
 import { fontClassName } from '@/styles/fonts'
 import '../globals.css'
@@ -41,6 +42,7 @@ export default function AdminLayout({ children }: LayoutProps<'/admin'>) {
       <body>
         <Suspense>
           <NextIntlClientProvider>
+            <HtmlLang />
             <AdminHostGate>
               <AdminRoot>{children}</AdminRoot>
             </AdminHostGate>

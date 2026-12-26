@@ -315,6 +315,7 @@
     "save": "Save settings",
     "saved": "Settings saved. They apply on the shop right away.",
     "errAmount": "Write the amount like 149,90.",
+    "errPhone": "Write the phone number like +90 532 123 45 67, with 10 to 15 digits.",
     "errEmail": "Enter a valid email address.",
     "decrease": "One less",
     "increase": "One more"
@@ -333,6 +334,7 @@
     "enabled": "Show the wheel on the site",
     "lockedHint": "It can be switched on once discount codes are ready.",
     "locked": "The wheel stays closed on the live site until discount codes are ready. You can already set up and save the slices.",
+    "tooLong": "This text doesn't fit on the wheel, so it is cut short with “…”. A winner sees all of it.",
     "enabledHint": "When on, visitors see it once on their first visit.",
     "off": "The wheel is off and not shown on the site.",
     "chanceHint": "Slices look the same size on the site. Here you choose which ones come up more often.",

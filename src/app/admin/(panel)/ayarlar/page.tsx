@@ -12,7 +12,7 @@ export default async function SettingsPage() {
   await requireAdmin()
   const [t, tn, tw, settings] = await Promise.all([getTranslations('admin.settings'), getTranslations('admin.nav'), getTranslations('admin.wheel'), getSettings()])
   return (
-    <AdminPage title={t('title')} className="max-w-4xl">
+    <AdminPage title={t('title')} crumb={{ href: '/', label: tn('home') }} className="max-w-4xl">
       <SettingsForm settings={settings} />
       {/* The wheel has no tab on phones and tablets. */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border-[1.5px] border-line bg-surface p-5 shadow-sm lg:hidden">

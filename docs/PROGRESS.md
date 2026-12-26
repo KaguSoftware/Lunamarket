@@ -69,6 +69,7 @@ Last updated: 26 December 2026
 | Item | Status | Notes |
 |---|---|---|
 | iyzico payment | 🟡 | Code is ready. ⏳ The client must open the iyzico account |
+| Checkout survives a reload or language change | ✅ | Typed fields and step are kept for the tab only, cleared after payment; the agreement tick is never saved. Browser Back between steps is not handled |
 | Sign-in with Google or Apple | ⬜ | Supabase Auth providers; needs his Google and Apple developer accounts |
 | Email captured for campaigns | ⬜ | Needs its own optional consent box, separate from the KVKK one |
 | Automatic wallet for every account | ❓ | Legal check first: holding customer wallets may need a licence |

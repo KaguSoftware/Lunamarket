@@ -93,28 +93,30 @@ export async function SiteFooter({ categories, brands, settings }: { categories:
               <li key={s}><Link href={`/yasal/${s}`} className={link}>{t(`legalNav.${s}`)}</Link></li>
             ))}
           </Column>
-          <Column title={t('footer.contact')}>
-            <li>
-              <a href={`tel:${settings.contact_phone.replace(/\s/g, '')}`} className={`${link} tabular gap-2 whitespace-nowrap`} dir="ltr">
-                <PhoneIcon size={18} className="shrink-0" />
-                {settings.contact_phone}
-              </a>
-            </li>
-            {waLink(settings.contact_phone) ? (
-              <li>
-                <a href={waLink(settings.contact_phone)} target="_blank" rel="noopener" className={`${link} gap-2`}>
-                  <WhatsAppIcon size={18} className="shrink-0" />
-                  WhatsApp
+          {settings.contact_phone || settings.contact_email ? (
+            <Column title={t('footer.contact')}>
+              {settings.contact_phone ? <li>
+                <a href={`tel:${settings.contact_phone.replace(/\s/g, '')}`} className={`${link} tabular gap-2 whitespace-nowrap`} dir="ltr">
+                  <PhoneIcon size={18} className="shrink-0" />
+                  {settings.contact_phone}
                 </a>
-              </li>
-            ) : null}
-            <li>
-              <a href={`mailto:${settings.contact_email}`} className={`${link} gap-2 [overflow-wrap:anywhere]`}>
-                <MailIcon size={18} className="shrink-0" />
-                {settings.contact_email}
-              </a>
-            </li>
-          </Column>
+              </li> : null}
+              {waLink(settings.contact_phone) ? (
+                <li>
+                  <a href={waLink(settings.contact_phone)} target="_blank" rel="noopener" className={`${link} gap-2`}>
+                    <WhatsAppIcon size={18} className="shrink-0" />
+                    WhatsApp
+                  </a>
+                </li>
+              ) : null}
+              {settings.contact_email ? <li>
+                <a href={`mailto:${settings.contact_email}`} className={`${link} gap-2 [overflow-wrap:anywhere]`}>
+                  <MailIcon size={18} className="shrink-0" />
+                  {settings.contact_email}
+                </a>
+              </li> : null}
+            </Column>
+          ) : null}
         </div>
       </div>
       <div className="border-t border-line">

@@ -28,7 +28,8 @@ export function useCartView(enabled = true) {
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    if (!enabled || !key || data?.key === key) return
+    // Every time the view is shown (drawer opened, page revisited), so a product deleted meanwhile is noticed.
+    if (!enabled || !key) return
     let live = true
     const items = (JSON.parse(key) as string[]).map((k) => {
       const [productId, option] = JSON.parse(k) as [string, string | null]
@@ -39,11 +40,11 @@ export function useCartView(enabled = true) {
         if (!live) return
         setData({ key, ...res })
         setFailed(null)
-        // Products (or types) deactivated or deleted since they were added drop out quietly.
+        // Products (or types) deactivated or deleted since they were added drop out, with a notice that stays until closed.
         const gone = items.filter((i) => !res.lines.some((l) => l.id === i.productId && sellable(l, i)))
         if (gone.length) {
           gone.forEach((i) => remove(i.productId, i.option))
-          toast({ tone: 'info', message: t('unavailable') })
+          toast({ tone: 'info', message: t('unavailable'), key: 'gone', placement: 'top', duration: Infinity })
         }
       },
       () => live && setFailed(key),
@@ -51,7 +52,7 @@ export function useCartView(enabled = true) {
     return () => {
       live = false
     }
-  }, [enabled, key, locale, attempt, data?.key, remove, t])
+  }, [enabled, key, locale, attempt, remove, t])
 
   const byId = new Map(data?.lines.map((l) => [l.id, l]))
   const rows = cart.items.flatMap((item) => {
@@ -116,19 +117,22 @@ export function CartLines({ view, onNavigate, className }: { view: CartView; onN
         // All types of a product share its stock.
         const others = view.cart.items.reduce((sum, i) => (i.productId === item.productId && i.option !== item.option ? sum + i.qty : sum), 0)
         return (
-        <li key={cartKey(item)} className="flex gap-3 py-4 first:pt-0 sm:gap-4">
-          <Link href={`/urun/${line.slug}`} onClick={onNavigate} tabIndex={-1} aria-hidden className="relative size-16 shrink-0 sm:size-20 overflow-hidden rounded-sm">
-            <ProductImage src={line.image ?? undefined} alt="" sizes="80px" />
-          </Link>
-          <div className="grid min-w-0 flex-1 gap-2">
-            <div className="flex items-start justify-between gap-3">
-              <Link href={`/urun/${line.slug}`} onClick={onNavigate} className="line-clamp-2 font-semibold leading-snug no-underline [overflow-wrap:anywhere] hover:underline">
-                {line.name}
-              </Link>
-              <p className="price shrink-0 text-price-sm">{formatTRY(line.price * item.qty, locale)}</p>
+        // Narrow (drawer, phones): the price sits under the name and the controls take the full width, so nothing collides.
+        <li key={cartKey(item)} className="@container py-4 first:pt-0">
+          <div className="grid grid-cols-[4rem_minmax(0,1fr)] gap-x-3 gap-y-2 @sm:grid-cols-[5rem_minmax(0,1fr)] @sm:gap-x-4">
+            <Link href={`/urun/${line.slug}`} onClick={onNavigate} tabIndex={-1} aria-hidden className="relative size-16 overflow-hidden rounded-sm @sm:row-span-2 @sm:size-20">
+              <ProductImage src={line.image ?? undefined} alt="" sizes="80px" />
+            </Link>
+            <div className="grid min-w-0 content-start gap-1 @sm:grid-cols-[minmax(0,1fr)_auto] @sm:gap-x-3">
+              <div className="grid min-w-0 content-start gap-1">
+                <Link href={`/urun/${line.slug}`} onClick={onNavigate} className="line-clamp-2 font-semibold leading-snug no-underline [overflow-wrap:anywhere] hover:underline">
+                  {line.name}
+                </Link>
+                {option ? <p className="text-sm font-bold text-muted [overflow-wrap:anywhere]">{t('option', { option })}</p> : null}
+              </div>
+              <p className="price text-price-sm [overflow-wrap:anywhere]">{formatTRY(line.price * item.qty, locale)}</p>
             </div>
-            {option ? <p className="-mt-1 text-sm font-bold text-muted [overflow-wrap:anywhere]">{t('option', { option })}</p> : null}
-            <div className="flex items-center justify-between gap-1">
+            <div className="col-span-2 flex items-center justify-between gap-2 @sm:col-span-1 @sm:col-start-2">
               <NumberStepper
                 label={<span className="sr-only">{tp('quantity')}</span>}
                 value={item.qty}
@@ -136,7 +140,7 @@ export function CartLines({ view, onNavigate, className }: { view: CartView; onN
                 max={Math.max(1, Math.min(line.stock - others, 99))}
                 onValueChange={(n) => view.cart.setQty(item.productId, n, item.option)}
                 labels={{ decrease: tp('decrease'), increase: tp('increase') }}
-                className="w-36 sm:w-44"
+                className="w-40 @sm:w-44"
               />
               <IconButton aria-label={t('remove', { name })} onClick={() => removeLine(item, name)} className="shrink-0 text-muted hover:text-danger">
                 <TrashIcon />

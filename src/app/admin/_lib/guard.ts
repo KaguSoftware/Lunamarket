@@ -1,5 +1,5 @@
 import 'server-only'
-import { revalidatePath, updateTag } from 'next/cache'
+import { updateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { connection } from 'next/server'
 import { cache } from 'react'
@@ -31,10 +31,11 @@ export async function assertAdmin() {
   if ((await getAdminState()) !== 'ok') throw new Error('forbidden')
 }
 
-/** After a write: refresh every page (shop and admin) and the tags the shop may cache by. */
+// Every cached read is tagged, so expiring the tags refreshes the pages that used them; updateTag also re-renders the
+// current screen and drops the browser's route cache. No revalidatePath('/'): it threw away every prerendered page.
+/** After a write. */
 export function refreshShop(...tags: ('products' | 'categories' | 'brands' | 'settings' | 'orders')[]) {
   tags.forEach((t) => updateTag(t))
-  revalidatePath('/', 'layout')
 }
 
 export type ActionResult<T = undefined> = { ok: true; data: T } | { ok: false; error: string }

@@ -1,9 +1,16 @@
+import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { getTranslations } from 'next-intl/server'
 import { AccountNav } from '@/components/account/account-nav'
 import { Skeleton } from '@/components/ui'
 
 // Each page guards itself with requireUser (server side); the Suspense lets this shell render instantly.
+export async function generateMetadata({ params }: LayoutProps<'/[locale]/hesap'>): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'account' })
+  return { title: t('title') }
+}
+
 export default async function AccountLayout({ children, params }: LayoutProps<'/[locale]/hesap'>) {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'account' })

@@ -16,7 +16,7 @@
     "cartCount": "Mon panier, {count, plural, =0 {vide} one {# article} other {# articles}}",
     "menu": "Ouvrir le menu",
     "menuTitle": "Menu",
-    "language": "Langue : {current}",
+    "language": "Langue : {language}",
     "allCategories": "Toutes les catégories",
     "categoriesNav": "Catégories"
   },
@@ -225,12 +225,10 @@
   "contactPage": {
     "phone": "Téléphone",
     "email": "E-mail",
-    "address": "Adresse",
     "hours": "Horaires",
     "hoursValue": "En semaine, de 9 h à 18 h",
     "bank": "Coordonnées bancaires",
     "whatsapp": "Envoyer un message",
-    "addressValue": "[ADRESSE]",
     "faqLink": "La réponse est peut-être ici : Questions fréquentes"
   },
   "legal": {

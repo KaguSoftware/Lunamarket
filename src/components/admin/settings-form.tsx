@@ -6,32 +6,62 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useState, useTransition, type ReactNode } from 'react'
 import { saveSettings, setAdminLocale } from '@/app/admin/(panel)/ayarlar/actions'
 import { Badge, Button, Input, NumberStepper, RadioGroup, Switch, Textarea, toast } from '@/components/ui'
+import { emailOk, phoneOk } from '@/lib/contact'
 import type { SiteSettings } from '@/lib/types'
 import { parseTL, toTL } from './tl'
+import { useUnsaved } from './use-unsaved'
+
+const DRAFT = 'lunamarket-admin:ayarlar'
+
+// The form keeps the two amounts as typed; the wheel fields belong to the wheel screen.
+function toForm(settings: SiteSettings) {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- the wheel fields are dropped on purpose
+  const { wheel_enabled, wheel_slices, shipping_flat_kurus, free_shipping_over_kurus, ...s } = settings
+  return { ...s, flat: toTL(shipping_flat_kurus), freeOver: toTL(free_shipping_over_kurus) }
+}
 
 export function SettingsForm({ settings }: { settings: SiteSettings }) {
   const t = useTranslations('admin.settings')
   const tc = useTranslations('admin.common')
   const tb = useTranslations('bb')
+  const tw = useTranslations('admin.wheel')
   const locale = useLocale()
   const router = useRouter()
-  const [s, setS] = useState(settings)
-  const [flat, setFlat] = useState(toTL(settings.shipping_flat_kurus))
-  const [freeOver, setFreeOver] = useState(toTL(settings.free_shipping_over_kurus))
+  const [saved, setSaved] = useState(() => toForm(settings))
+  const [s, setS] = useState(saved)
   const [tried, setTried] = useState(false)
   const [pending, start] = useTransition()
   const [langPending, startLang] = useTransition()
+  const { dirty, clear, leaveDialog } = useUnsaved(DRAFT, saved, s, setS)
 
-  const flatKurus = parseTL(flat || '0')
-  const freeKurus = parseTL(freeOver || '0')
-  const emailOk = !s.contact_email.trim() || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.contact_email.trim())
+  const flatKurus = parseTL(s.flat || '0')
+  const freeKurus = parseTL(s.freeOver || '0')
+  // In page order, so the first one gets the focus.
+  const errors = [
+    { id: 'shipping-flat', message: flatKurus === null ? t('errAmount') : undefined },
+    { id: 'free-over', message: freeKurus === null ? t('errAmount') : undefined },
+    { id: 'contact-phone', message: phoneOk(s.contact_phone) ? undefined : t('errPhone') },
+    { id: 'contact-email', message: emailOk(s.contact_email) ? undefined : t('errEmail') },
+  ]
+  const error = (id: string) => (tried ? errors.find((e) => e.id === id)?.message : undefined)
 
   const save = () => {
     setTried(true)
-    if (flatKurus === null || freeKurus === null || !emailOk) return toast({ tone: 'error', message: t('errAmount') })
+    const first = errors.find((e) => e.message)
+    if (first || flatKurus === null || freeKurus === null) {
+      document.getElementById(first!.id)?.focus()
+      return toast({ tone: 'error', message: first!.message! })
+    }
+    const next = { ...s, contact_phone: s.contact_phone.trim(), contact_email: s.contact_email.trim(), bank_info: s.bank_info.trim(), flat: toTL(flatKurus), freeOver: toTL(freeKurus) }
     start(async () => {
-      const res = await saveSettings({ ...s, contact_email: s.contact_email.trim(), shipping_flat_kurus: flatKurus, free_shipping_over_kurus: freeKurus }).catch(() => null)
-      toast(res?.ok ? { tone: 'success', message: t('saved') } : { tone: 'error', message: tc('error') })
+      // The action drops the two typed amounts (unknown keys).
+      const res = await saveSettings({ ...next, shipping_flat_kurus: flatKurus, free_shipping_over_kurus: freeKurus }).catch(() => null)
+      if (!res?.ok) return void toast({ tone: 'error', message: tc('error') })
+      clear()
+      setSaved(next)
+      setS(next)
+      setTried(false)
+      toast({ tone: 'success', message: t('saved') })
     })
   }
 
@@ -74,24 +104,30 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
 
       <Section title={t('shippingTitle')}>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Input label={t('shippingFlat')} hint={t('shippingFlatHint')} inputMode="decimal" suffix="₺" value={flat} onChange={(e) => setFlat(e.target.value)} error={tried && flatKurus === null ? t('errAmount') : undefined} className="tabular" />
-          <Input label={t('freeOver')} hint={t('freeOverHint')} inputMode="decimal" suffix="₺" value={freeOver} onChange={(e) => setFreeOver(e.target.value)} error={tried && freeKurus === null ? t('errAmount') : undefined} className="tabular" />
+          <Input label={t('shippingFlat')} hint={t('shippingFlatHint')} inputMode="decimal" suffix="₺" id="shipping-flat" value={s.flat} onChange={(e) => setS({ ...s, flat: e.target.value })} error={error('shipping-flat')} className="tabular" />
+          <Input label={t('freeOver')} hint={t('freeOverHint')} inputMode="decimal" suffix="₺" id="free-over" value={s.freeOver} onChange={(e) => setS({ ...s, freeOver: e.target.value })} error={error('free-over')} className="tabular" />
         </div>
       </Section>
 
       <Section title={t('contactTitle')}>
         <div className="grid gap-5 sm:grid-cols-2">
-          <Input label={t('phone')} type="tel" autoComplete="off" maxLength={40} value={s.contact_phone} onChange={(e) => setS({ ...s, contact_phone: e.target.value })} />
-          <Input label={t('email')} type="email" autoComplete="off" maxLength={254} value={s.contact_email} onChange={(e) => setS({ ...s, contact_email: e.target.value })} error={tried && !emailOk ? t('errEmail') : undefined} />
+          <Input label={t('phone')} type="tel" autoComplete="off" maxLength={40} id="contact-phone" value={s.contact_phone} onChange={(e) => setS({ ...s, contact_phone: e.target.value })} error={error('contact-phone')} />
+          <Input label={t('email')} type="email" autoComplete="off" maxLength={254} id="contact-email" value={s.contact_email} onChange={(e) => setS({ ...s, contact_email: e.target.value })} error={error('contact-email')} />
         </div>
         <Textarea label={t('bankInfo')} hint={t('bankInfoHint')} rows={4} maxLength={500} autoComplete="off" spellCheck={false} dir="ltr" value={s.bank_info} onChange={(e) => setS({ ...s, bank_info: e.target.value })} />
       </Section>
 
-      <div data-action-bar className="sticky bottom-[var(--tabbar,0px)] z-10 -mx-5 border-t-[1.5px] border-line bg-bg/95 px-5 py-4 backdrop-blur-md sm:mx-0 sm:rounded-xl sm:border-[1.5px] sm:px-6">
+      <div data-action-bar className="sticky bottom-[var(--tabbar,0px)] z-10 -mx-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t-[1.5px] border-line bg-bg/95 px-5 py-3 backdrop-blur-md sm:mx-0 sm:rounded-xl sm:border-[1.5px] sm:px-6">
+        <p className="min-w-0">
+          <span className="text-muted">{tw('editing')} </span>
+          <strong>{t('title')}</strong>
+          {dirty ? <span className="block text-sm text-warning">{tw('unsaved')}</span> : null}
+        </p>
         <Button variant="confirm" size="lg" className="w-full sm:w-fit sm:min-w-56" loading={pending} onClick={save}>
           {t('save')}
         </Button>
       </div>
+      {leaveDialog}
 
       <Section title={t('languageTitle')}>
         <RadioGroup

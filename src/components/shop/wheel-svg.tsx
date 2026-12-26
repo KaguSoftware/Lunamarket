@@ -6,6 +6,7 @@ const C = 100
 const R = 94
 const INNER = 27
 const OUTER = 89
+const MIN_SIZE = 7 // about 11px on a phone; longer labels are cut with an ellipsis instead of shrinking
 
 const navy = { fill: 'var(--color-brand)', ink: 'var(--color-white)' }
 const red = { fill: 'var(--color-action)', ink: 'var(--color-white)' }
@@ -49,8 +50,17 @@ function fit(label: string, n: number) {
     const size = Math.min(11, (OUTER - INNER) / (longest * 0.6), height / (lines.length * 1.12))
     if (size > best.size) best = { lines, size }
   }
-  return { ...best, size: round(best.size) }
+  if (best.size >= MIN_SIZE) return { lines: best.lines, size: round(best.size), cut: false }
+  // Too long to read: cut it at the smallest size. Narrow slices (9 or 10) have room for two lines.
+  const all = wrap(label, Math.floor((OUTER - INNER) / (MIN_SIZE * 0.6)))
+  const lines = all.slice(0, n > 8 ? 2 : 3)
+  const cut = all.length > lines.length
+  if (cut) lines.push(`${lines.pop()!.slice(0, 13).trimEnd()}…`)
+  return { lines, size: MIN_SIZE, cut }
 }
+
+/** Whether the wheel has to shorten this label (the list and the result always show it whole). */
+export const labelCut = (label: string, slices: number) => !!label.trim() && fit(label.trim(), slices).cut
 
 /**
  * The wheel: equal slices, slice 0 starting at 12 o'clock and going clockwise, with a fixed pointer at the top.

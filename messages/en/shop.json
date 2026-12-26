@@ -16,7 +16,7 @@
     "cartCount": "My cart, {count, plural, =0 {empty} one {# item} other {# items}}",
     "menu": "Open menu",
     "menuTitle": "Menu",
-    "language": "Language: {current}",
+    "language": "Language: {language}",
     "allCategories": "All categories",
     "categoriesNav": "Categories"
   },
@@ -225,12 +225,10 @@
   "contactPage": {
     "phone": "Phone",
     "email": "Email",
-    "address": "Address",
     "hours": "Opening hours",
     "hoursValue": "Weekdays 09.00–18.00",
     "bank": "Bank details",
     "whatsapp": "Send a message",
-    "addressValue": "[ADDRESS]",
     "faqLink": "Your answer may be here: Frequently asked questions"
   },
   "legal": {

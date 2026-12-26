@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { MailIcon, MapPinIcon, PhoneIcon, InfoIcon, WhatsAppIcon } from '@/components/icons'
+import { MailIcon, PhoneIcon, InfoIcon, WhatsAppIcon } from '@/components/icons'
 import { Skeleton } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import { getSettings } from '@/lib/data/settings'
 import { alternates, waLink } from '@/components/shop/lib'
-import { WithPlaceholders } from '@/components/shop/prose'
 
 export async function generateMetadata(): Promise<Metadata> {
   const [t, locale] = await Promise.all([getTranslations('shop.contact'), getLocale()])
@@ -32,11 +31,10 @@ export default async function ContactPage() {
 async function Details() {
   const [t, s] = await Promise.all([getTranslations('shop.contactPage'), getSettings()])
   const rows = [
-    { icon: <PhoneIcon />, label: t('phone'), value: <a href={`tel:${s.contact_phone.replace(/\s/g, '')}`} dir="ltr" className="tabular inline-flex min-h-12 items-center font-bold text-brand">{s.contact_phone}</a> },
+    ...(s.contact_phone ? [{ icon: <PhoneIcon />, label: t('phone'), value: <a href={`tel:${s.contact_phone.replace(/\s/g, '')}`} dir="ltr" className="tabular inline-flex min-h-12 items-center font-bold text-brand">{s.contact_phone}</a> }] : []),
     ...(waLink(s.contact_phone) ? [{ icon: <WhatsAppIcon />, label: 'WhatsApp', value: <a href={waLink(s.contact_phone)} target="_blank" rel="noopener" className="inline-flex min-h-12 items-center font-bold text-brand">{t('whatsapp')}</a> }] : []),
-    { icon: <MailIcon />, label: t('email'), value: <a href={`mailto:${s.contact_email}`} className="font-bold text-brand [overflow-wrap:anywhere]">{s.contact_email}</a> },
+    ...(s.contact_email ? [{ icon: <MailIcon />, label: t('email'), value: <a href={`mailto:${s.contact_email}`} className="font-bold text-brand [overflow-wrap:anywhere]">{s.contact_email}</a> }] : []),
     { icon: <InfoIcon />, label: t('hours'), value: t('hoursValue') },
-    { icon: <MapPinIcon />, label: t('address'), value: <WithPlaceholders text={t('addressValue')} /> },
   ]
   return (
     <>

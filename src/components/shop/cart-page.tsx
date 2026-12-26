@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import { buttonClass } from '@/components/ui'
+import { buttonClass, cn } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import { formatTRY } from '@/lib/money'
 import { CartLines, CartSummary, useCartView } from './cart-view'
@@ -13,7 +13,8 @@ export function CartPageView() {
   const locale = useLocale()
   const hasRows = view.rows.length > 0
   return (
-    <div className={hasRows ? 'pb-24 lg:pb-0' : undefined}>
+    // At least a screen tall before and after the cart is read, so the footer never jumps on screen.
+    <div className={cn('min-h-svh', hasRows && 'pb-24 lg:pb-0')}>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
         <div className="rounded-xl bg-surface p-4 shadow-card sm:p-7">
           <CartLines view={view} />

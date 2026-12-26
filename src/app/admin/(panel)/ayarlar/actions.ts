@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import * as store from '@/lib/data/admin-mock-store'
 import { mockSettings } from '@/lib/data/mock'
+import { phoneOk } from '@/lib/contact'
 import { hasSupabase } from '@/lib/supabase/env'
 import { createServerSupabase } from '@/lib/supabase/server'
 import type { SiteSettings } from '@/lib/types'
@@ -17,7 +18,7 @@ const settingsSchema = z.object({
   bb_enabled: z.boolean(),
   bb_discount_percent: z.int().min(0).max(100),
   bb_text: localized(200),
-  contact_phone: z.string().trim().max(40),
+  contact_phone: z.string().trim().max(40).refine(phoneOk),
   contact_email: z.union([z.literal(''), z.email().max(254)]),
   shipping_flat_kurus: kurus,
   free_shipping_over_kurus: kurus,

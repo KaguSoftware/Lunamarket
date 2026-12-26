@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { Breadcrumbs } from '@/components/shop/breadcrumbs'
@@ -21,7 +22,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: doc.title, description: doc.description, alternates: alternates(`/yasal/${slug}`, locale) }
 }
 
-export default async function LegalPage({ params }: Props) {
+// params is read inside Suspense: after a tag or time revalidation Next also renders a shell with the slug unknown,
+// and reading it above the boundary fails that render (500 on every legal page).
+export default function LegalPage({ params }: Props) {
+  return (
+    <Suspense fallback={<div aria-busy className="min-h-svh" />}>
+      <Legal params={params} />
+    </Suspense>
+  )
+}
+
+async function Legal({ params }: Pick<Props, 'params'>) {
   const { locale, slug } = await params
   if (!isLegal(slug)) notFound()
   const t = await getTranslations({ locale, namespace: 'shop' })

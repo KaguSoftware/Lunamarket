@@ -2,13 +2,14 @@
 
 import { useRouter } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useRef, useState, useTransition } from 'react'
+import { useState, useTransition } from 'react'
 import { saveWheel } from '@/app/admin/(panel)/cark/actions'
 import { PlusIcon, TrashIcon } from '@/components/icons'
 import { loc } from '@/components/shop/lib'
-import { WheelSvg } from '@/components/shop/wheel-svg'
+import { labelCut, WheelSvg } from '@/components/shop/wheel-svg'
 import { Button, ConfirmDialog, Input, RadioGroup, Switch, toast } from '@/components/ui'
 import type { WheelSlice } from '@/lib/types'
+import { useUnsaved } from './use-unsaved'
 
 const MIN = 3
 const MAX = 10
@@ -38,63 +39,11 @@ export function WheelForm({ enabled, slices, locked }: { enabled: boolean; slice
   const [form, setForm] = useState(saved)
   const [tried, setTried] = useState(false)
   const [removing, setRemoving] = useState<Row | null>(null)
-  const [leave, setLeave] = useState<string | null>(null)
   const [pending, start] = useTransition()
-  const json = JSON.stringify(form)
-  const dirty = json !== JSON.stringify(saved)
+  const { dirty, clear, leaveDialog } = useUnsaved(DRAFT, saved, form, setForm)
   const { rows } = form
 
   const patch = (id: number, change: Partial<Row>) => setForm((f) => ({ ...f, rows: f.rows.map((r) => (r.id === id ? { ...r, ...change } : r)) }))
-
-  // Bring back an unsaved draft from this browser, once.
-  const restored = useRef(false)
-  useEffect(() => {
-    if (restored.current) return
-    restored.current = true
-    try {
-      const raw = localStorage.getItem(DRAFT)
-      if (!raw) return
-      const draft = JSON.parse(raw) as { base: string; form: Form }
-      // A draft made on an older version of the wheel would undo the newer one.
-      if (draft.base !== JSON.stringify(saved)) return localStorage.removeItem(DRAFT)
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from localStorage after hydration
-      setForm(draft.form)
-      toast({ message: t('restored') })
-    } catch {}
-  }, [saved, t])
-
-  // Autosave the draft a moment after each change.
-  useEffect(() => {
-    if (!restored.current) return
-    const timer = setTimeout(() => {
-      try {
-        if (dirty) localStorage.setItem(DRAFT, JSON.stringify({ base: JSON.stringify(saved), form: JSON.parse(json) }))
-        else localStorage.removeItem(DRAFT)
-      } catch {}
-    }, 500)
-    return () => clearTimeout(timer)
-  }, [json, dirty, saved])
-
-  // Warn before leaving with unsaved changes: our own dialog for links, the browser's prompt for closing the tab.
-  useEffect(() => {
-    if (!dirty) return
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
-      if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
-      const url = new URL(a.href, location.href)
-      if (url.origin !== location.origin || url.pathname === location.pathname) return
-      e.preventDefault()
-      e.stopPropagation()
-      setLeave(url.pathname + url.search)
-    }
-    const onUnload = (e: BeforeUnloadEvent) => e.preventDefault()
-    window.addEventListener('click', onClick, true)
-    window.addEventListener('beforeunload', onUnload)
-    return () => {
-      window.removeEventListener('click', onClick, true)
-      window.removeEventListener('beforeunload', onUnload)
-    }
-  }, [dirty])
 
   const remove = () => {
     const row = removing!
@@ -121,9 +70,7 @@ export function WheelForm({ enabled, slices, locked }: { enabled: boolean; slice
     start(async () => {
       const res = await saveWheel({ wheel_enabled: form.enabled, wheel_slices: rows.map(toSlice) }).catch(() => null)
       if (!res?.ok) return void toast({ tone: 'error', message: tc('error') })
-      try {
-        localStorage.removeItem(DRAFT)
-      } catch {}
+      clear()
       const next = toForm(form.enabled, rows.map(toSlice))
       setSaved(next)
       setForm(next)
@@ -151,8 +98,8 @@ export function WheelForm({ enabled, slices, locked }: { enabled: boolean; slice
               <li key={r.id} className="grid gap-4 rounded-xl border-[1.5px] border-line bg-surface p-5 shadow-sm">
                 <h2 className="text-xl">{t('slice', { n: i + 1 })}</h2>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <Input id={`slice-${r.id}`} label={t('label')} maxLength={40} value={r.tr} onChange={(e) => patch(r.id, { tr: e.target.value })} error={tried && !r.tr.trim() ? t('errLabel') : undefined} />
-                  <Input label={t('labelEn')} lang="en" maxLength={40} value={r.en} onChange={(e) => patch(r.id, { en: e.target.value })} />
+                  <Input id={`slice-${r.id}`} label={t('label')} maxLength={40} value={r.tr} onChange={(e) => patch(r.id, { tr: e.target.value })} hint={labelCut(r.tr, rows.length) ? t('tooLong') : undefined} error={tried && !r.tr.trim() ? t('errLabel') : undefined} />
+                  <Input label={t('labelEn')} lang="en" maxLength={40} value={r.en} onChange={(e) => patch(r.id, { en: e.target.value })} hint={labelCut(r.en, rows.length) ? t('tooLong') : undefined} />
                 </div>
                 <RadioGroup
                   legend={t('chance')}
@@ -215,21 +162,7 @@ export function WheelForm({ enabled, slices, locked }: { enabled: boolean; slice
         cancelLabel={tc('cancel')}
         closeLabel={tc('close')}
       />
-      <ConfirmDialog
-        open={leave !== null}
-        onClose={() => setLeave(null)}
-        onConfirm={() => {
-          try {
-            localStorage.removeItem(DRAFT)
-          } catch {}
-          router.push(leave!)
-        }}
-        title={t('leaveTitle')}
-        description={t('leaveText')}
-        confirmLabel={t('leaveConfirm')}
-        cancelLabel={tc('cancel')}
-        closeLabel={tc('close')}
-      />
+      {leaveDialog}
     </div>
   )
 }

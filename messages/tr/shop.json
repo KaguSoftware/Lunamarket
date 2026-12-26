@@ -16,7 +16,7 @@
     "cartCount": "Sepetim, {count, plural, =0 {boş} other {# ürün}}",
     "menu": "Menüyü aç",
     "menuTitle": "Menü",
-    "language": "Dil: {current}",
+    "language": "Dil: {language}",
     "allCategories": "Tüm kategoriler",
     "categoriesNav": "Kategoriler"
   },
@@ -225,12 +225,10 @@
   "contactPage": {
     "phone": "Telefon",
     "email": "E-posta",
-    "address": "Adres",
     "hours": "Çalışma saatleri",
     "hoursValue": "Hafta içi 09.00–18.00",
     "bank": "Banka bilgileri",
     "whatsapp": "Mesaj gönderin",
-    "addressValue": "[ADRES]",
     "faqLink": "Sorunuzun cevabı belki burada: Sıkça sorulan sorular"
   },
   "legal": {

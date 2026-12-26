@@ -47,7 +47,7 @@ async function Search({ params, searchParams }: Pick<Props, 'params' | 'searchPa
         ) : products.length ? (
           <ProductGrid products={products.map((p) => toCard(p, locale))} />
         ) : (
-          <div className="grid justify-items-center gap-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-2 [overflow-wrap:anywhere]">
             <EmptyState icon={<SearchIcon />} title={t('emptyTitle', { q })} description={t('emptyText')} />
             <CategoryChips categories={categories} locale={locale} className="justify-center" />
           </div>

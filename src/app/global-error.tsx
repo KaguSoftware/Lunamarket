@@ -19,7 +19,6 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
   return (
     <html lang="tr" className={fontClassName}>
       <body>
-        <title>{`${tr.errors.generic} · Luna`}</title>
         <GlobalFallback
           tone="error"
           code={digest}

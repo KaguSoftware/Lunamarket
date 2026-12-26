@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { getTranslations } from 'next-intl/server'
 import { Link, redirect } from '@/i18n/navigation'
@@ -6,11 +7,20 @@ import { LoginForm } from '@/components/account/auth-forms'
 import { getSessionUser } from '@/components/account/auth'
 import { safeNext } from '@/components/account/shared'
 
+export async function generateMetadata({ params }: PageProps<'/[locale]/giris'>): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'account.auth' })
+  return { title: t('login.title') }
+}
+
 export default function LoginPage({ params, searchParams }: PageProps<'/[locale]/giris'>) {
   return (
-    <Suspense>
-      <Login params={params} searchParams={searchParams} />
-    </Suspense>
+    // A screen tall while it streams and after, so the footer never jumps.
+    <div className="min-h-svh">
+      <Suspense>
+        <Login params={params} searchParams={searchParams} />
+      </Suspense>
+    </div>
   )
 }
 

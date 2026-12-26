@@ -1,17 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useLocale } from "next-intl";
 import { AlertIcon, CheckIcon, CloseIcon, InfoIcon } from "@/components/icons";
 import { localDigits } from "@/lib/fold";
 import { cn } from "./cn";
+import { useTopModal } from "./dialog";
 
 export type ToastInput = {
   message: string;
   description?: string;
   tone?: "info" | "success" | "error";
-  /** e.g. { label: "Geri al", onClick: restore }. Toasts with an action stay 10s by default and show a countdown. */
-  action?: { label: string; onClick: () => void };
+  /** e.g. { label: "Geri al", onClick: restore }. Toasts with an action stay 10s by default.
+   *  The seconds left show beside the label (undo); pass countdown: false for actions like "Sepete git". */
+  action?: { label: string; onClick: () => void; countdown?: false };
+  /** A new toast replaces the one with the same key. */
+  key?: string;
+  /** Below lg, show at the top so it stays off bottom bars and the controls just used. */
+  placement?: "top";
   /** Milliseconds; Infinity keeps it until dismissed. Default 5000, or 10000 with an action. */
   duration?: number;
 };
@@ -31,7 +38,7 @@ const serverSnapshot: Toast[] = [];
 /** Show a toast from anywhere on the client. Returns its id. */
 export function toast(input: ToastInput) {
   const id = nextId++;
-  toasts = [...toasts, { ...input, id, duration: input.duration ?? (input.action ? 10_000 : 5_000) }].slice(-3);
+  toasts = [...toasts.filter((t) => !input.key || t.key !== input.key), { ...input, id, duration: input.duration ?? (input.action ? 10_000 : 5_000) }].slice(-3);
   emit();
   return id;
 }
@@ -42,22 +49,42 @@ toast.dismiss = (id: number) => {
 
 export type ToastLabels = { /** Landmark name, e.g. "Bildirimler". */ region: string; /** × button, e.g. "Kapat". */ dismiss: string };
 
+const showPopover = (el: HTMLElement | null) => {
+  if (el && !el.matches(":popover-open")) el.showPopover();
+};
+const atBottom = "bottom-0 pb-[var(--toast-offset,max(1rem,env(safe-area-inset-bottom)))]";
+
 /** Mount once near the root. Renders children plus the toast stack (bottom centre on phones, bottom end on desktop).
- * An ancestor can set --toast-offset (bottom padding) to lift the stack above a bottom bar. */
+ * An ancestor can set --toast-offset (bottom padding) to lift the stack above a bottom bar.
+ * While a modal dialog is open the stack sits at its top, inside it, so it can still be pressed. Phones show the newest only. */
 export function ToastProvider({ labels, children }: { labels: ToastLabels; children?: ReactNode }) {
   const items = useSyncExternalStore(subscribe, snapshot, () => serverSnapshot);
+  const modal = useTopModal();
+  const stack = (
+    <section
+      ref={modal ? showPopover : undefined}
+      popover={modal ? "manual" : undefined}
+      aria-label={labels.region}
+      aria-live="polite"
+      className={cn(
+        "pointer-events-none fixed inset-x-0 z-50 grid justify-items-center gap-2 p-4 sm:justify-items-end max-sm:[&>*:not(:last-child)]:hidden",
+        // The resets undo the browser's own popover box. In a modal it starts below the header, keeping its close button free.
+        modal
+          ? "top-0 bottom-auto m-0 w-full max-w-full overflow-visible border-0 bg-transparent pt-[calc(5.25rem+env(safe-area-inset-top))]"
+          : items.at(-1)?.placement === "top"
+            ? "max-lg:top-0 max-lg:pt-[max(1rem,env(safe-area-inset-top))] lg:bottom-0 lg:pb-[var(--toast-offset,max(1rem,env(safe-area-inset-bottom)))]"
+            : atBottom,
+      )}
+    >
+      {items.map((t) => (
+        <ToastCard key={t.id} toast={t} dismissLabel={labels.dismiss} />
+      ))}
+    </section>
+  );
   return (
     <>
       {children}
-      <section
-        aria-label={labels.region}
-        aria-live="polite"
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 grid justify-items-center gap-2 p-4 pb-[var(--toast-offset,max(1rem,env(safe-area-inset-bottom)))] sm:justify-items-end"
-      >
-        {items.map((t) => (
-          <ToastCard key={t.id} toast={t} dismissLabel={labels.dismiss} />
-        ))}
-      </section>
+      {modal ? createPortal(stack, modal) : stack}
     </>
   );
 }
@@ -117,7 +144,9 @@ function ToastCard({ toast: t, dismissLabel }: { toast: Toast; dismissLabel: str
           className="inline-flex h-11 shrink-0 items-center gap-2 rounded-md bg-white/12 px-3 font-bold text-white transition-colors hover:bg-white/20 focus-visible:outline-white"
         >
           {t.action.label}
-          <span className="tabular min-w-[2ch] text-white/75">{localDigits(Math.max(Math.ceil(left / 1000), 0), locale)}</span>
+          {t.action.countdown === false ? null : (
+            <span className="tabular min-w-[2ch] text-white/75">{localDigits(Math.max(Math.ceil(left / 1000), 0), locale)}</span>
+          )}
         </button>
       ) : null}
       </div>

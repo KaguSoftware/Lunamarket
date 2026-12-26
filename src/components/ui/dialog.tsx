@@ -1,9 +1,22 @@
 "use client";
 
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { CloseIcon } from "@/components/icons";
 import { Button, IconButton } from "./button";
 import { cn } from "./cn";
+
+// Open modal dialogs, newest last. Everything outside the newest one is inert, so toasts have to render inside it.
+let modals: HTMLDialogElement[] = [];
+const listeners = new Set<() => void>();
+const setModals = (next: HTMLDialogElement[]) => {
+  modals = next;
+  listeners.forEach((l) => l());
+};
+const subscribe = (l: () => void) => {
+  listeners.add(l);
+  return () => void listeners.delete(l);
+};
+export const useTopModal = () => useSyncExternalStore(subscribe, () => modals.at(-1) ?? null, () => null);
 
 /**
  * Drives a native <dialog> from an `open` prop. showModal() gives the focus trap, inert background,
@@ -16,13 +29,24 @@ function useModal(open: boolean, onClose: () => void) {
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (open && !d.open) {
+    if (!open) {
+      if (d.open) d.close();
+      return;
+    }
+    if (!d.open) {
       d.showModal();
       d.querySelector<HTMLElement>("[data-autofocus]")?.focus();
-    } else if (!open && d.open) d.close();
+    }
+    setModals([...modals, d]);
+    return () => setModals(modals.filter((m) => m !== d));
   }, [open]);
   return {
     ref,
+    // Closed without going through `open` (a browser can force it): it no longer holds the toasts.
+    onClose: (e: { currentTarget: HTMLDialogElement }) => {
+      const d = e.currentTarget;
+      if (!d.open) setModals(modals.filter((m) => m !== d));
+    },
     onCancel: (e: { preventDefault: () => void }) => {
       e.preventDefault();
       onClose();

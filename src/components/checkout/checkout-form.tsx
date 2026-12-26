@@ -12,6 +12,7 @@ import { localDigits } from '@/lib/fold'
 import { formatTRY } from '@/lib/money'
 import type { Locale } from '@/lib/types'
 import { BbLine } from './bb-line'
+import { DRAFT_KEY } from './clear-cart'
 import { contactSchema, fieldErrors, type ContactField, type ContactInput, type Quote } from './schema'
 
 const STEPS = ['contact', 'delivery', 'payment'] as const
@@ -29,6 +30,20 @@ const stickyBar =
   'sticky bottom-0 z-10 -mx-5 -mb-5 border-t border-line bg-surface px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-sheet sm:static sm:m-0 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none'
 const HINTS: Partial<Record<ContactField, true>> = { email: true, full_name: true, phone: true, line: true }
 
+const EMPTY_CONTACT: ContactInput = { email: '', full_name: '', phone: '', city: '', district: '', line: '', postal_code: '' }
+
+/** The saved draft, or null when there is none, storage is blocked, or it isn't what we wrote. */
+function readDraft(): { step: number; contact: Partial<ContactInput> } | null {
+  try {
+    const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? 'null')
+    if (!d) return null
+    const contact = Object.fromEntries(FIELDS.flatMap((f) => (typeof d.contact?.[f.name] === 'string' ? [[f.name, d.contact[f.name].slice(0, 250)]] : [])))
+    return { step: [1, 2, 3].includes(d.step) ? d.step : 1, contact }
+  } catch {
+    return null
+  }
+}
+
 /** `bbPercent` is null while BB is switched off. The BB line is information only: no total reads it. */
 export function CheckoutForm({ locale, prefill, signedIn, bbPercent }: { locale: Locale; prefill: Partial<ContactInput>; signedIn: boolean; bbPercent: number | null }) {
   const t = useTranslations('checkout')
@@ -40,7 +55,7 @@ export function CheckoutForm({ locale, prefill, signedIn, bbPercent }: { locale:
   const [quote, setQuote] = useState<Quote | null | undefined>(undefined)
   const [removed, setRemoved] = useState(false)
   const [step, setStep] = useState(1)
-  const [contact, setContact] = useState<ContactInput>({ email: '', full_name: '', phone: '', city: '', district: '', line: '', postal_code: '', ...prefill })
+  const [contact, setContact] = useState<ContactInput>({ ...EMPTY_CONTACT, ...prefill })
   const [errors, setErrors] = useState<Partial<Record<string, true>>>({})
   const [accepted, setAccepted] = useState(false)
   const [acceptError, setAcceptError] = useState(false)
@@ -49,6 +64,28 @@ export function CheckoutForm({ locale, prefill, signedIn, bbPercent }: { locale:
   const [pending, startTransition] = useTransition()
   const [leaving, setLeaving] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
+
+  // Typed fields and the step survive a reload or a language change, in this tab only. The agreement tick is never kept.
+  const [restored, setRestored] = useState(false)
+  useEffect(() => {
+    const id = setTimeout(() => {
+      const draft = readDraft()
+      if (draft) {
+        const merged = { ...EMPTY_CONTACT, ...prefill, ...draft.contact }
+        setContact(merged)
+        // Never resume past step 1 on details that would not pass it.
+        if (contactSchema.safeParse(merged).success) setStep(draft.step)
+      }
+      setRestored(true)
+    })
+    return () => clearTimeout(id)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps -- once, on arrival
+  useEffect(() => {
+    if (!restored) return
+    try {
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ step, contact }))
+    } catch {}
+  }, [restored, step, contact])
 
   const itemsKey = JSON.stringify(cart.items)
   useEffect(() => {
@@ -137,11 +174,11 @@ export function CheckoutForm({ locale, prefill, signedIn, bbPercent }: { locale:
     if (errors[name]) setErrors((x) => ({ ...x, [name]: undefined }))
   }
 
-  const bbLine = bbPercent === null ? null : <BbLine percent={bbPercent} className="sm:col-span-2" />
+  const bbLine = bbPercent === null ? null : <BbLine percent={bbPercent} />
 
   return (
-    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-10">
-      <div className="grid gap-5 sm:gap-6">
+    <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-10">
+      <div className="grid grid-cols-1 gap-5 sm:gap-6">
         <Progress step={step} onPick={goTo} />
 
         {formError || quoteFailed ? (
@@ -151,7 +188,7 @@ export function CheckoutForm({ locale, prefill, signedIn, bbPercent }: { locale:
           </p>
         ) : null}
 
-        <section className="grid gap-5 rounded-xl bg-surface p-5 shadow-card sm:gap-6 sm:p-8 [&_input]:scroll-mb-32" aria-labelledby="step-title">
+        <section className="grid grid-cols-1 gap-5 rounded-xl bg-surface p-5 shadow-card sm:gap-6 sm:p-8 [&_input]:scroll-mb-32" aria-labelledby="step-title">
           <h2 id="step-title" ref={heading} tabIndex={-1} className="text-xl outline-none sm:text-2xl">
             <span className="block text-sm font-bold tracking-wide text-muted uppercase">{t('steps.progress', { current: step, total: STEPS.length })}</span>
             {step === 3 ? t('review.title') : t(`steps.${STEPS[step - 1]}`)}
@@ -196,7 +233,7 @@ export function CheckoutForm({ locale, prefill, signedIn, bbPercent }: { locale:
                     fieldClassName={f.wide ? 'sm:col-span-2' : undefined}
                   />
                 ))}
-                {bbLine}
+                {bbLine ? <div className="sm:col-span-2">{bbLine}</div> : null}
                 <div className={cn(stickyBar, 'grid sm:col-span-2 sm:justify-items-end')}>
                   <Button type="submit" size="lg" className="w-full sm:w-auto">{t('actions.next')}</Button>
                 </div>
@@ -229,7 +266,7 @@ export function CheckoutForm({ locale, prefill, signedIn, bbPercent }: { locale:
 
           {step === 3 ? (
             <>
-              <dl className="grid gap-4 sm:grid-cols-2">
+              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Review title={t('review.contact')} edit={t('review.edit')} onEdit={() => goTo(1)}>
                   <bdi dir="ltr">{contact.email}</bdi><br /><bdi dir="ltr">{contact.phone}</bdi>
                 </Review>
@@ -336,12 +373,12 @@ function StepNav({ onBack, onNext, back, next }: { onBack: () => void; onNext: (
 
 function Review({ title, edit, onEdit, children }: { title: string; edit: string; onEdit: () => void; children: React.ReactNode }) {
   return (
-    <div className="grid content-start gap-1 rounded-lg border border-line p-4">
+    <div className="grid min-w-0 content-start gap-1 rounded-lg border border-line p-4">
       <div className="flex items-center justify-between gap-2">
         <dt className="text-sm font-bold text-muted">{title}</dt>
         <Button variant="ghost" size="sm" onClick={onEdit} aria-label={`${edit}: ${title}`}>{edit}</Button>
       </div>
-      <dd className="break-words">{children}</dd>
+      <dd className="[overflow-wrap:anywhere]">{children}</dd>
     </div>
   )
 }
@@ -384,7 +421,7 @@ function Summary({ quote, money, removed }: { quote: Quote | null | undefined; m
         className="-m-4 flex min-h-14 items-center gap-3 rounded-xl p-4 text-start font-display text-base font-bold select-none active:bg-sunken sm:-m-6 sm:p-6 lg:hidden"
       >
         <BagIcon className="shrink-0 text-brand" />
-        <span className="flex-1 whitespace-nowrap">{t('summary.title')}</span>
+        <span className="min-w-0 flex-1">{t('summary.title')}</span>
         {quote ? <span className="text-price-sm tabular-nums">{money(quote.total)}</span> : null}
         <ChevronDownIcon className={cn('shrink-0 text-muted transition-transform', (open || removed) && 'rotate-180')} />
       </button>

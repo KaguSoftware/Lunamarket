@@ -5,13 +5,14 @@ import { EmptyShelf } from './empty-shelf'
 
 /**
  * Body for the two pages that render outside every layout (global-not-found, global-error):
- * global-fallback.tsx picks the leading language; English follows. No hooks, so it works on server and client.
+ * global-fallback.tsx picks the leading and the second language. No hooks, so it works on server and client.
  */
 export function GlobalPage({
   tone,
   code,
   tr,
   en,
+  secondLang = 'en',
   actions,
   homeHref = '/',
 }: {
@@ -20,6 +21,7 @@ export function GlobalPage({
   tr: { title: string; text?: string }
   en: { title: string; text?: string }
   actions: ReactNode
+  secondLang?: 'tr' | 'en'
   homeHref?: string
 }) {
   return (
@@ -34,7 +36,7 @@ export function GlobalPage({
         {tr.text ? <p className="mx-auto max-w-lg text-lg text-muted">{tr.text}</p> : null}
       </div>
       <div className="flex flex-wrap justify-center gap-3">{actions}</div>
-      <div lang="en" dir="ltr" className="grid max-w-lg gap-1 border-t border-line pt-6">
+      <div lang={secondLang} dir="ltr" className="grid max-w-lg gap-1 border-t border-line pt-6">
         <p className="font-display text-xl font-bold">{en.title}</p>
         {en.text ? <p className="text-muted">{en.text}</p> : null}
       </div>

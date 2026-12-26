@@ -208,7 +208,7 @@ export function ProductEditor({
       toast({
         tone: 'success',
         message: snapshot.active ? t('savedVisible') : t('savedHidden'),
-        action: snapshot.active ? { label: t('viewOnSite'), onClick: () => window.open(shopUrl(productPath(slug)), '_blank', 'noopener') } : undefined,
+        action: snapshot.active ? { label: t('viewOnSite'), onClick: () => window.open(shopUrl(productPath(slug)), '_blank', 'noopener'), countdown: false } : undefined,
       })
       if (!product) router.replace(`/urunler/${res.data.id}`)
     })

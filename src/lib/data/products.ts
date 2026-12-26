@@ -4,9 +4,9 @@ import { fold } from '@/lib/fold'
 import { hasSupabase } from '@/lib/supabase/env'
 import { createPublicSupabase } from '@/lib/supabase/public'
 import { createServerSupabase } from '@/lib/supabase/server'
-import type { Product, ProductFilter, ProductImage, ProductWithRelations } from '@/lib/types'
+import type { Brand, Category, Product, ProductFilter, ProductImage, ProductWithRelations } from '@/lib/types'
 import { mockBrands, mockCategories, mockProducts } from './mock'
-import { searchTerm } from './util'
+import { searchWords, wordForms } from './util'
 
 type Row = Omit<ProductWithRelations, 'images'> & { images: ProductImage[] | null }
 const toProduct = (r: Row): ProductWithRelations => ({ ...r, images: [...(r.images ?? [])].sort((a, b) => a.position - b.position) })
@@ -17,13 +17,18 @@ const withRelations = (p: Product): ProductWithRelations => ({
 })
 
 function mockList(f: ProductFilter, includeInactive: boolean) {
-  const q = fold(searchTerm(f.q))
+  const words = searchWords(f.q).map((w) => wordForms(w).map(fold))
+  // Name, brand and category in every language.
+  const matches = (p: ProductWithRelations) => {
+    const text = fold([...Object.values(p.name), p.brand?.name, ...Object.values(p.category?.name ?? {})].join(' '))
+    return words.every((forms) => forms.some((form) => text.includes(form)))
+  }
   const list = mockProducts
     .map(withRelations)
     .filter((p) => (includeInactive || p.active) && (!f.inStock || p.stock > 0))
     .filter((p) => !f.categorySlug || p.category?.slug === f.categorySlug)
     .filter((p) => !f.brandSlug || p.brand?.slug === f.brandSlug)
-    .filter((p) => !q || Object.values(p.name).some((n) => n && fold(n).includes(q)))
+    .filter(matches)
   const by = f.sort === 'price_asc' ? (a: Product, b: Product) => a.price_kurus - b.price_kurus
     : f.sort === 'price_desc' ? (a: Product, b: Product) => b.price_kurus - a.price_kurus
     : (a: Product, b: Product) => b.created_at.localeCompare(a.created_at)
@@ -50,12 +55,28 @@ async function dbList(f: ProductFilter, includeInactive: boolean) {
   if (f.inStock) query = query.gt('stock', 0)
   if (f.categorySlug) query = query.eq('category.slug', f.categorySlug)
   if (f.brandSlug) query = query.eq('brand.slug', f.brandSlug)
-  const q = searchTerm(f.q)
-  if (q) {
-    // Postgres doesn't pair Turkish İ/ı with I/i, so those letters match any one character. Persian is stored with ی and ک.
-    const latin = q.replace(/[ıİI]/g, '_')
-    const persian = q.replace(/[يى]/g, 'ی').replace(/ك/g, 'ک')
-    query = query.or(`name->>tr.ilike.%${latin}%,name->>en.ilike.%${latin}%,name->>fr.ilike.%${q}%,name->>fa.ilike.%${persian}%`)
+  const words = searchWords(f.q)
+  if (words.length) {
+    // PostgREST can't OR a product's columns with its brand's and category's, so their ids are matched here first.
+    const [brands, categories] = await Promise.all([sb.from('brands').select('id, name'), sb.from('categories').select('id, name')])
+    if (brands.error || categories.error) throw brands.error ?? categories.error
+    // One or() per word; PostgREST ANDs them.
+    for (const word of words) {
+      const forms = wordForms(word)
+      const found = (name: string) => forms.some((form) => fold(name).includes(fold(form)))
+      const brandIds = (brands.data as Pick<Brand, 'id' | 'name'>[]).filter((b) => found(b.name)).map((b) => b.id)
+      const categoryIds = (categories.data as Pick<Category, 'id' | 'name'>[]).filter((c) => found(Object.values(c.name).join(' '))).map((c) => c.id)
+      query = query.or([
+        ...forms.flatMap((form) => {
+          // Postgres doesn't pair Turkish İ/ı with I/i, so those letters match any one character. Persian is stored with ی and ک.
+          const latin = form.replace(/[ıİI]/g, '_')
+          const persian = form.replace(/[يى]/g, 'ی').replace(/ك/g, 'ک')
+          return [`name->>tr.ilike.%${latin}%`, `name->>en.ilike.%${latin}%`, `name->>fr.ilike.%${form}%`, `name->>fa.ilike.%${persian}%`]
+        }),
+        ...(brandIds.length ? [`brand_id.in.(${brandIds.join(',')})`] : []),
+        ...(categoryIds.length ? [`category_id.in.(${categoryIds.join(',')})`] : []),
+      ].join(','))
+    }
   }
   query = f.sort === 'price_asc' ? query.order('price_kurus') : f.sort === 'price_desc' ? query.order('price_kurus', { ascending: false }) : query.order('created_at', { ascending: false })
   const { data, error } = await query

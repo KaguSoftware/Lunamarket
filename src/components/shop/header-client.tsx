@@ -18,7 +18,7 @@ export function LanguageMenu() {
     <Menu
       variant="ghost"
       align="end"
-      aria-label={th('language', { current: localeNames[locale] })}
+      aria-label={th('language', { language: localeNames[locale] })}
       className="gap-1! px-2.5! sm:gap-1.5! sm:px-3!"
       items={locales.map((l) => ({
         label: localeNames[l],
